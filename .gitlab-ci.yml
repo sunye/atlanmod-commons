@@ -10,16 +10,11 @@ cache:
   key: "$CI_BUILD_REF_NAME"
 
 build:
-  stage: compile
+  stage: .pre
   script:
     - java -version
     - mvn -version
     - 'mvn --settings ./.gitlab/maven-settings.xml $MAVEN_OPTS -e $MAVEN_CLI_OPTS compile'
-  artifacts:
-    paths:
-      - target/
-      - salut-common/target
-      - salut-cache/target
 
 package:
   stage: build
