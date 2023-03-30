@@ -59,6 +59,8 @@
     <modules>
         <module>commons-core</module>
         <module>commons-testing</module>
+        <module>commons-modeling</module>
+        <module>commons-assertions</module>
     </modules>
 
     <developers>
