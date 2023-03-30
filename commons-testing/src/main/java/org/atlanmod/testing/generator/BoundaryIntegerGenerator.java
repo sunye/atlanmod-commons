@@ -9,7 +9,9 @@ package org.atlanmod.testing.generator;
 
 public class BoundaryIntegerGenerator extends IntegerGenerator {
 
+    private final static Integer[] VALUES = new Integer[]{Integer.MIN_VALUE, 0, Integer.MAX_VALUE};
+
     protected void initializeValues() {
-        this.setValues(new Integer[]{Integer.MIN_VALUE, 0, Integer.MAX_VALUE});
+        this.setValues(VALUES);
     }
 }
