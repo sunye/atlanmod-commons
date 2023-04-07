@@ -9,8 +9,8 @@
 
     <artifactId>commons-modeling</artifactId>
     <packaging>jar</packaging>
+    <name>Commons Modeling</name>
 
-    <name>commons-modeling</name>
     <dependencies>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

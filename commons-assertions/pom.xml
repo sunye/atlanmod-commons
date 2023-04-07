@@ -10,7 +10,7 @@
     <artifactId>commons-assertions</artifactId>
     <packaging>jar</packaging>
 
-    <name>commons-assertions</name>
+    <name>Commons Assertions</name>
     <dependencies>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

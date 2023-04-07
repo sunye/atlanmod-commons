@@ -2,6 +2,8 @@
 
 == 1.1.2
 
+- *[ADD]* New interface `ObservableList` to create list that can be observed through a `ListListener`.
+
 == 1.1.1
 
 * *[ADD]* Collection predicates for Preconditions, Assertions, and Guards
