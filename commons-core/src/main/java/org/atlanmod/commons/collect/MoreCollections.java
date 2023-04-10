@@ -8,6 +8,7 @@
 
 package org.atlanmod.commons.collect;
 
+import org.atlanmod.commons.Throwables;
 import org.atlanmod.commons.annotation.Static;
 import org.atlanmod.commons.collect.internal.ObservableListDecorator;
 
@@ -17,7 +18,11 @@ import java.util.List;
  * Static utility methods related Collections.
  */
 @Static
-public class Collections {
+public class MoreCollections {
+
+    private MoreCollections() {
+        throw Throwables.notInstantiableClass(getClass());
+    }
 
     /**
      * Returns an observable version of the given list.

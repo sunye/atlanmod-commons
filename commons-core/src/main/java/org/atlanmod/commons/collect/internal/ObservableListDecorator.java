@@ -56,7 +56,7 @@ public class ObservableListDecorator<E> implements ObservableList<E> {
     @NotNull
     @Override
     public Iterator<E> iterator() {
-        return component.iterator();
+        return new ObservableIterator(component.iterator());
     }
 
     @NotNull
@@ -186,15 +186,13 @@ public class ObservableListDecorator<E> implements ObservableList<E> {
     @NotNull
     @Override
     public ListIterator<E> listIterator() {
-        // TODO Implement ObservableListIterator class
-        throw Throwables.notImplementedYet("listIterator");
+        return new ObservableListIterator(component.listIterator());
     }
 
     @NotNull
     @Override
     public ListIterator<E> listIterator(int index) {
-        // TODO Implement ObservableListIterator class
-        throw Throwables.notImplementedYet("listIterator");
+        return new ObservableListIterator(component.listIterator(index),index);
     }
 
     @NotNull
@@ -202,5 +200,86 @@ public class ObservableListDecorator<E> implements ObservableList<E> {
     public List<E> subList(int fromIndex, int toIndex) {
         // TODO Implement ObservableSubList class
         throw Throwables.notImplementedYet("subList");
+    }
+
+    private class ObservableIterator<I extends Iterator<E>> implements Iterator<E> {
+
+        final I decoratedIterator;
+
+        public ObservableIterator(I decoratedIterator) {
+            this.decoratedIterator = decoratedIterator;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return decoratedIterator.hasNext();
+        }
+
+        @Override
+        public E next() {
+            return decoratedIterator.next();
+        }
+    }
+
+    private class ObservableListIterator
+            extends ObservableIterator<ListIterator<E>>
+            implements ListIterator<E> {
+
+        private int lastIndex;
+
+        public ObservableListIterator(ListIterator<E> decorated) {
+            this(decorated, -1);
+        }
+
+        public ObservableListIterator(ListIterator<E> decorated, int index) {
+            super(decorated);
+            lastIndex = index;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return decoratedIterator.hasNext();
+        }
+
+        @Override
+        public E next() {
+            return decoratedIterator.next();
+        }
+
+        @Override
+        public boolean hasPrevious() {
+            return decoratedIterator.hasPrevious();
+        }
+
+        @Override
+        public E previous() {
+            return decoratedIterator.previous();
+        }
+
+        @Override
+        public int nextIndex() {
+            return decoratedIterator.nextIndex();
+        }
+
+        @Override
+        public int previousIndex() {
+            return decoratedIterator.previousIndex();
+        }
+
+        @Override
+        public void remove() {
+            ObservableListDecorator.this.remove(lastIndex);
+            lastIndex = -1;
+        }
+
+        @Override
+        public void set(E e) {
+            ObservableListDecorator.this.set(lastIndex,e);
+        }
+
+        @Override
+        public void add(E e) {
+            ObservableListDecorator.this.add(lastIndex,e);
+        }
     }
 }

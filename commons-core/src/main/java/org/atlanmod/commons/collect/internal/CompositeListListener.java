@@ -15,11 +15,12 @@ import java.util.LinkedList;
 
 public class CompositeListListener<E> implements ListListener<E> {
 
-    private final LinkedList<ListListener<E> > listeners = new LinkedList<>();
+    private final LinkedList<ListListener<E>> listeners = new LinkedList<>();
 
     public void addListener(ListListener<E> listener) {
         listeners.add(listener)
-;    }
+        ;
+    }
 
     public void removeListener(ListListener<E> listener) {
         listeners.remove(listener);

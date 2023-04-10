@@ -174,26 +174,6 @@ class ObservableListDecoratorTest {
     }
 
     /**
-     * Method under test: {@link ObservableListDecorator#listIterator()}
-     */
-    @Test
-    void testListIterator() {
-        assertThrows(UnsupportedOperationException.class, () -> {
-            observable.listIterator();
-        });
-    }
-
-    /**
-     * Method under test: {@link ObservableListDecorator#listIterator(int)}
-     */
-    @Test
-    void testListIteratorOneArgument() {
-        assertThrows(UnsupportedOperationException.class, () -> {
-            observable.listIterator(2);
-        });
-    }
-
-    /**
      * Method under test: {@link ObservableListDecorator#subList(int, int)}
      */
     @Test
