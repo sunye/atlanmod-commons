@@ -208,7 +208,7 @@ public class Guards {
 
     /**
      * Ensures that a {@code collection} passed as a parameter to the calling method is not {@code null} and does not
-     * contains any {@code null} element.
+     * contain any {@code null} element.
      *
      * @param collection a collection
      *
