@@ -8,18 +8,23 @@
 
 package org.atlanmod.commons.collect.internal;
 
+import org.atlanmod.commons.Guards;
 import org.atlanmod.commons.collect.ListListener;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
 import java.util.LinkedList;
+
+import static org.atlanmod.commons.Guards.checkThat;
 
 public class CompositeListListener<E> implements ListListener<E> {
 
     private final LinkedList<ListListener<E>> listeners = new LinkedList<>();
 
-    public void addListener(ListListener<E> listener) {
-        listeners.add(listener)
-        ;
+    public void addListener(@NotNull ListListener<E> listener) {
+        checkThat(listener).isNotNull();
+
+        listeners.add(listener);
     }
 
     public void removeListener(ListListener<E> listener) {
