@@ -113,7 +113,7 @@ public interface IntRange {
      */
     @Nonnull
     static IntRange atLeast(int lower) {
-        return v -> v >= 0;
+        return v -> v >= lower;
     }
 
     /**
