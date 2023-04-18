@@ -120,6 +120,8 @@
 
 ### Others
 
+**/machinet.conf
+
 # Visual Paradigm
 **/*.vpp*
 **/*.vux
