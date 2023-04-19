@@ -6,25 +6,25 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
 
     private T value;
 
-    private ObjectAssertion(T obj)
+    ObjectAssertion(T obj)
     {
         super();
         value = obj;
     }
 
-    @Override
-    public Assertion assertThat(T actual) {
+    public static ObjectAssertion assertThat(Object actual) {
+
+
+
+        Assertion.assertion = new ObjectAssertion<ObjectAssertion,Object>(actual);
 
         try {
-            lock.acquire();
+            assertion.lock.acquire();
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
 
-        if (Objects.isNull(Assertion.assertion))
-            Assertion.assertion = new ObjectAssertion<Myself,T>(actual);
-
-        return  Assertion.assertion;
+        return  (ObjectAssertion) Assertion.assertion;
     }
 
     @Override
@@ -60,7 +60,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     @Override
     public Myself isInstanceOf(Class<T> expected)
     {
-        if(Objects.equals(value.getClass(), expected))
+        if(!Objects.equals(value.getClass(), expected))
         {
             check = false;
             message += String.format("\nExpecting %s to an instance of %s , but it is an instance of (%s)", value, expected.getClass().getName(), value.getClass().getName());
@@ -97,7 +97,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     @Override
     public Myself isNotEqualTo(T expected)
     {
-        if(!value.equals(expected))
+        if(value.equals(expected))
         {
             check = false;
             message += String.format("\nExpecting value (%s) to be different than %s (%s)", value, expected, "");
