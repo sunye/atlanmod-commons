@@ -18,13 +18,18 @@ public abstract class Assertion implements AssertionInterface {
 
     }
 
-    @Override
+
     public String message()
     {
         String msg = this.message;
         lock.release();
         Assertion.assertion = null;
         return msg;
+    }
+
+    public boolean check()
+    {
+        return check;
     }
 
 }
