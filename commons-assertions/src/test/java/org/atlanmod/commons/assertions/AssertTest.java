@@ -31,11 +31,11 @@ class AssertTest {
 
     @Test
     public void test2() {
-        Integer a = 7;
-        Integer b = 10;
+        int a = 7;
+        int b = 10;
 
 
-        assert assertThat(a).isInstanceOf(Long.TYPE).isNull().isEqualTo(b).check() : assertion().message();
+        assert assertThat(a).isGreaterThan(b) : assertion().message();
     }
 
 

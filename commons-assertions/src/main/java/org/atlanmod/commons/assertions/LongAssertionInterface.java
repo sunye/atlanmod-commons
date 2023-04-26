@@ -2,7 +2,10 @@ package org.atlanmod.commons.assertions;
 
 public interface LongAssertionInterface extends AssertionInterface{
 
-    public LongAssertionInterface assertThat(long actual);
+    public static LongAssertionInterface longAssertThat(long actual) {
+        return null;
+    }
+
     public LongAssertionInterface isEqualTo(long expected);
     public LongAssertionInterface isNotEqualTo(long expected);
     public LongAssertionInterface isGreaterThan(long other);

@@ -12,11 +12,7 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
 
 
     public static IntAssertion intAssertThat(int actual) {
-
-
-
         new IntAssertion(actual);
-
         return  (IntAssertion) Assertion.assertion();
     }
 
