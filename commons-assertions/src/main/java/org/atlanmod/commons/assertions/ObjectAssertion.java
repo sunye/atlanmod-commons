@@ -16,15 +16,10 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
 
 
 
-        Assertion.assertion = new ObjectAssertion<ObjectAssertion,Object>(actual);
+        new ObjectAssertion<ObjectAssertion,Object>(actual);
 
-        try {
-            assertion.lock.acquire();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
 
-        return  (ObjectAssertion) Assertion.assertion;
+        return  (ObjectAssertion) Assertion.assertion();
     }
 
     @Override

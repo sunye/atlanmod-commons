@@ -1,11 +1,12 @@
 package org.atlanmod.commons.assertions;
 
+import java.util.HashMap;
 import java.util.concurrent.Semaphore;
 
 public abstract class Assertion implements AssertionInterface {
 
-    public static Assertion assertion;
-    final Semaphore lock = new Semaphore(1);
+    public static HashMap<Thread,Assertion>  assertions = new HashMap<Thread,Assertion>();
+
     protected boolean check;
     protected String message;
 
@@ -13,17 +14,22 @@ public abstract class Assertion implements AssertionInterface {
 
     Assertion()
     {
+        assertions.put(Thread.currentThread(),this);
         check = true;
-        message = "Assertion failures : \n";
+        message = String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName());
 
+    }
+
+    public static Assertion assertion()
+    {
+        return assertions.get(Thread.currentThread());
     }
 
 
     public String message()
     {
         String msg = this.message;
-        lock.release();
-        Assertion.assertion = null;
+        Assertion.assertions.remove(Thread.currentThread());
         return msg;
     }
 

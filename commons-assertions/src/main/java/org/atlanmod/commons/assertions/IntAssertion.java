@@ -15,15 +15,9 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
 
 
 
-        Assertion.assertion = new IntAssertion(actual);
+        new IntAssertion(actual);
 
-        try {
-            assertion.lock.acquire();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-
-        return  (IntAssertion) Assertion.assertion;
+        return  (IntAssertion) Assertion.assertion();
     }
 
     @Override
