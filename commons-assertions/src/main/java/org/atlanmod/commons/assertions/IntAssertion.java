@@ -10,8 +10,8 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
        value = actual;
    }
 
-    @Override
-    public IntAssertionInterface assertThat(int actual) {
+
+    public static IntAssertion intAssertThat(int actual) {
 
 
 

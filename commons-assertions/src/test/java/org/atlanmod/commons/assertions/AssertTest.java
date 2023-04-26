@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.atlanmod.commons.assertions.Assertion.assertion;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.atlanmod.commons.assertions.ObjectAssertion.assertThat;
+import static org.atlanmod.commons.assertions.Assertion.*;
 
 class AssertTest {
 
@@ -75,7 +75,8 @@ class AssertTest {
     @Test
     public void boolTest()
     {
-        assert  BooleanAssertion.assertThat(true).isFalse().check() : assertion().message();
+        assert  assertThat(true).isFalse().check() : assertion().message();
+        assert  assertThat(false).isTrue().check() : assertion().message();
     }
 
 }

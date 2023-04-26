@@ -3,8 +3,10 @@ package org.atlanmod.commons.assertions;
 public interface FloatAssertionInterface extends AssertionInterface{
 
 
+    public static FloatAssertionInterface floatAssertThat(float actual) {
+        return null;
+    }
 
-    public FloatAssertionInterface assertThat(float actual);
     public FloatAssertionInterface usingToleranceOf(float tolerance);
     public FloatAssertionInterface isEqualTo(float expected);
     public FloatAssertionInterface isNotEqualTo(float expected);

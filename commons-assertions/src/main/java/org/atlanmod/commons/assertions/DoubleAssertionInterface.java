@@ -1,8 +1,11 @@
 package org.atlanmod.commons.assertions;
 
 public interface DoubleAssertionInterface extends AssertionInterface{
-    
-    public DoubleAssertionInterface assertThat(double actual);
+
+    public static DoubleAssertionInterface doubleAssertThat(double actual) {
+        return null;
+    }
+
     public DoubleAssertionInterface usingToleranceOf(double tolerance);
     public DoubleAssertionInterface isEqualTo(double expected);
     public DoubleAssertionInterface isNotEqualTo(double expected);

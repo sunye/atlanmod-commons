@@ -12,7 +12,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
         value = obj;
     }
 
-    public static ObjectAssertion assertThat(Object actual) {
+    public static ObjectAssertion ObjectAssertThat(Object actual) {
 
 
 

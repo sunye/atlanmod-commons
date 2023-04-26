@@ -3,7 +3,10 @@ package org.atlanmod.commons.assertions;
 public interface IntAssertionInterface extends AssertionInterface{
 
 
-    public IntAssertionInterface assertThat(int actual);
+    public static IntAssertionInterface intAssertThat(int actual) {
+        return null;
+    }
+
     public IntAssertionInterface isEqualTo(int expected);
     public IntAssertionInterface isNotEqualTo(int expected);
     public IntAssertionInterface isGreaterThan(int other);

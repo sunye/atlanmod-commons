@@ -38,4 +38,20 @@ public class Assertion implements AssertionInterface {
         return check;
     }
 
+
+    public static BooleanAssertion assertThat(boolean actual)
+    {
+        return BooleanAssertion.boolAssertThat(actual);
+    }
+
+    public static IntAssertion assertThat(int actual)
+    {
+        return IntAssertion.intAssertThat(actual);
+    }
+
+    public static ObjectAssertion assertThat(Object actual)
+    {
+        return ObjectAssertion.ObjectAssertThat(actual);
+    }
+
 }

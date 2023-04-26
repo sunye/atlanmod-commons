@@ -2,7 +2,10 @@ package org.atlanmod.commons.assertions;
 
 public interface ComparableAssertionInterface<Myself, T extends Comparable> extends ObjectAssertionInterface{
 
-    public Assertion assertThat(T actual);
+    public static Assertion comparableAssertThat(Comparable<?> actual) {
+        return null;
+    }
+
     public Myself isEqualTo(T expected);
     public Myself isNotEqualTo(T expected);
     public Myself isGreaterThan(T other);

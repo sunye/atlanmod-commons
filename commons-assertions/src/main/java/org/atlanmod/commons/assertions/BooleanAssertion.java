@@ -10,7 +10,7 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
     }
 
 
-    public static BooleanAssertion assertThat(boolean actual) {
+    public static BooleanAssertion boolAssertThat(boolean actual) {
         new BooleanAssertion(actual);
         return (BooleanAssertion) assertion();
     }
