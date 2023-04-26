@@ -4,10 +4,15 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
 
     private T value;
 
-    private ComparableAssertion(T actual)
+    ComparableAssertion(T actual)
     {
         super(actual);
         value = actual;
+    }
+    static ComparableAssertion comparableAssertThat(Comparable<?> actual)
+    {
+        new ComparableAssertion<>(actual);
+        return (ComparableAssertion) assertion();
     }
 
 

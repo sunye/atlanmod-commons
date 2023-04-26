@@ -1,7 +1,6 @@
 package org.atlanmod.commons.assertions;
 
 import java.util.HashMap;
-import java.util.concurrent.Semaphore;
 
 public class Assertion implements AssertionInterface {
 
@@ -52,6 +51,11 @@ public class Assertion implements AssertionInterface {
     public static LongAssertion assertThat(long actual)
     {
         return LongAssertion.longAssertThat(actual);
+    }
+
+    public static ComparableAssertion assertThat(Comparable<?> actual)
+    {
+        return ComparableAssertion.comparableAssertThat(actual);
     }
 
     public static ObjectAssertion assertThat(Object actual)
