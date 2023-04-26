@@ -6,8 +6,6 @@ public interface ComparableAssertionInterface<Myself, T extends Comparable> exte
         return null;
     }
 
-    public Myself isEqualTo(T expected);
-    public Myself isNotEqualTo(T expected);
     public Myself isGreaterThan(T other);
     public Myself isLessThan(T other);
     public Myself isGreaterOrEqualThan(T other);

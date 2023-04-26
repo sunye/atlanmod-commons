@@ -35,7 +35,7 @@ class AssertTest {
         int b = 10;
 
 
-        assert assertThat(a).isGreaterThan(b) : assertion().message();
+        assert assertThat(a).isGreaterThan(b).check() : assertion().message();
     }
 
 

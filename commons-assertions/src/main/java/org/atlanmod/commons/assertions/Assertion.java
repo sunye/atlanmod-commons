@@ -49,6 +49,11 @@ public class Assertion implements AssertionInterface {
         return IntAssertion.intAssertThat(actual);
     }
 
+    public static LongAssertion assertThat(long actual)
+    {
+        return LongAssertion.longAssertThat(actual);
+    }
+
     public static ObjectAssertion assertThat(Object actual)
     {
         return ObjectAssertion.ObjectAssertThat(actual);
