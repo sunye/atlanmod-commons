@@ -3,7 +3,7 @@ package org.atlanmod.commons.assertions;
 import java.util.HashMap;
 import java.util.concurrent.Semaphore;
 
-public abstract class Assertion implements AssertionInterface {
+public class Assertion implements AssertionInterface {
 
     public static HashMap<Thread,Assertion>  assertions = new HashMap<Thread,Assertion>();
 

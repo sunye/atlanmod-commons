@@ -72,5 +72,10 @@ class AssertTest {
         }
     }
 
+    @Test
+    public void boolTest()
+    {
+        assert  BooleanAssertion.assertThat(true).isFalse().check() : assertion().message();
+    }
 
 }

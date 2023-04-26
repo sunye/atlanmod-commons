@@ -3,7 +3,10 @@ package org.atlanmod.commons.assertions;
 public interface BooleanAssertionInterface extends AssertionInterface{
 
 
-    public BooleanAssertionInterface assertThat(boolean actual);
+    public static BooleanAssertionInterface assertThat(boolean actual) {
+        return null;
+    }
+
     public BooleanAssertionInterface isTrue();
     public BooleanAssertionInterface isFalse();
 }
