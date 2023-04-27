@@ -2,7 +2,9 @@ package org.atlanmod.commons.assertions;
 
 import org.junit.jupiter.api.Test;
 
+import java.awt.*;
 import java.util.HashSet;
+import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -134,11 +136,44 @@ class AssertTest {
 
     @Test
     public void ObjectAssertionTest() {
+        Color obj1 = new Color(28, 121, 212);
+        Color obj2 = new Color(28, 121, 212);
+        Color obj3 = new Color(196, 41, 119, 226);
+        Color obj4 = null;
+        Color obj5 = obj1;
+
+        assertTrue(assertThat(obj1).isEqualTo(obj2).check());
+        assertTrue(assertThat(obj1).isInstanceOf(Color.class).check());
+        assertTrue(assertThat(obj1).isNotEqualTo(obj3).check());
+        assertTrue(assertThat(obj1).isNotNull().check());
+        assertTrue(assertThat(obj4).isNull().check());
+        assertTrue(assertThat(obj1).isSameInstanceAs(obj5).check());
 
     }
 
     @Test
     public void StringAssertionTest() {
+
+        String str1 = "aa";
+        String str2 = "aa";
+        String str3 = "Aa";
+        String str4 = "ab";
+        String str5 = "john-abe-the-third";
+
+        assertTrue(assertThat(str5).contains(str4).check());
+        assertTrue(assertThat(str1).doesNotcontain(str5).check());
+        assertTrue(assertThat(str5).startsWith("john").check());
+        assertTrue(assertThat(str5).endsWith("third").check());
+        assertTrue(assertThat(str2).DoesNotEndWith(str3).check());
+        assertTrue(assertThat(str2).doesNotStartWith(str3).check());
+        assertTrue(assertThat(str1).matches("a*").check());
+        assertTrue(assertThat(str1).doesNotMatch("b*").check());
+        assertTrue(assertThat(str1).isNotEmpty().check());
+        assertFalse(assertThat(str1).isEmpty().check());
+        assertTrue(assertThat(str1).hasLength(2).check());
+        assertTrue(assertThat(str1).doesNotHaveLength(10).check());
+        assertTrue(assertThat(str1).ignoringCase().contains(str3).check());
+
 
     }
 

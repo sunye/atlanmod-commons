@@ -61,7 +61,7 @@ public class Assertion implements AssertionInterface {
     }
 
     public static StringAssertion assertThat(String actual) {
-        return StringAssertion.assertThat(actual);
+        return StringAssertion.stringAssertThat(actual);
     }
 
     public static CollectionAssertion assertThat(Collection<?> actual) {
