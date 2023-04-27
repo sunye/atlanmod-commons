@@ -7,13 +7,17 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     private double tolerance;
 
     private boolean thresholdCompare(double actual, double expected) {
-        return (Math.abs(actual - expected) < tolerance);
+        if (tolerance == 0.0) {
+            return actual == expected;
+        } else {
+            return (Math.abs(actual - expected) < tolerance);
+        }
     }
 
     private DoubleAssertion(double actual) {
         super();
         value = actual;
-        tolerance = 0f;
+        tolerance = 0.0;
     }
 
     public static DoubleAssertion doubleAssertThat(double actual) {

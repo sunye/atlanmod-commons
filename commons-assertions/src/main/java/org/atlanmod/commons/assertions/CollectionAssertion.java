@@ -53,7 +53,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
     }
 
     public CollectionAssertion contains(Collection collection) {
-        if (!value.contains(collection)) {
+        if (!value.containsAll(collection)) {
             check = false;
             message += String.format("\nExpecting value (%s) to contain %s", value, collection);
         }
@@ -61,7 +61,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
     }
 
     public CollectionAssertion doesNotContain(Collection collection) {
-        if (value.contains(collection)) {
+        if (value.containsAll(collection)) {
             check = false;
             message += String.format("\nExpecting value (%s) not to contain %s", value, collection);
         }
