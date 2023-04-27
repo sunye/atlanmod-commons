@@ -85,6 +85,20 @@ class AssertTest {
 
     @Test
     public void FloatAssertionTest() {
+        float i = 1.0f;
+        float j = 1.0f;
+        float k = 2.0f;
+
+        assertTrue(assertThat(i).isEqualTo(j).check());
+        assertTrue(assertThat(i).isGreaterThan(-1).check());
+        assertTrue(assertThat(i).isGreaterOrEqualThan(j).check());
+        assertTrue(assertThat(i).isLessThan(k).check());
+        assertTrue(assertThat(i).isLessOrEqualThan(i).check());
+        assertTrue(assertThat(i).isIn(-10, 10).check());
+        assertTrue(assertThat(i).isNotIn(-10, -5).check());
+
+
+        assertTrue(assertThat(i).usingToleranceOf(10.0f).isEqualTo(2.0f).check());
 
     }
 

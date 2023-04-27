@@ -7,7 +7,11 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     private float tolerance;
 
     private boolean thresholdCompare(float actual, float expected) {
-        return (Math.abs(actual - expected) < tolerance);
+        if (tolerance == 0.0) {
+            return actual == expected;
+        } else {
+            return (Math.abs(actual - expected) < tolerance);
+        }
     }
 
     private FloatAssertion(float actual) {
