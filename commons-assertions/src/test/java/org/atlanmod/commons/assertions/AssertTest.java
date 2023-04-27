@@ -115,12 +115,21 @@ class AssertTest {
         assertTrue(assertThat(i).isLessOrEqualThan(i).check());
         assertTrue(assertThat(i).isIn(-10, 10).check());
         assertTrue(assertThat(i).isNotIn(-10, -5).check());
-
     }
 
     @Test
     public void LongAssertionTest() {
+        long i = 1;
+        long j = 1;
+        long k = 2;
 
+        assertTrue(assertThat(i).isEqualTo(j).check());
+        assertTrue(assertThat(i).isGreaterThan(-1).check());
+        assertTrue(assertThat(i).isGreaterOrEqualThan(j).check());
+        assertTrue(assertThat(i).isLessThan(k).check());
+        assertTrue(assertThat(i).isLessOrEqualThan(i).check());
+        assertTrue(assertThat(i).isIn(-10, 10).check());
+        assertTrue(assertThat(i).isNotIn(-10, -5).check());
     }
 
     @Test
