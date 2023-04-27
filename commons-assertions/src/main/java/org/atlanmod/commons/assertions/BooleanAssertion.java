@@ -1,10 +1,9 @@
 package org.atlanmod.commons.assertions;
 
-public class BooleanAssertion extends Assertion implements BooleanAssertionInterface{
+public class BooleanAssertion extends Assertion implements BooleanAssertionInterface {
     private boolean value;
 
-    private BooleanAssertion(boolean actual)
-    {
+    private BooleanAssertion(boolean actual) {
         super();
         value = actual;
     }
@@ -17,8 +16,7 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
 
     @Override
     public BooleanAssertion isTrue() {
-        if(value != true)
-        {
+        if (value != true) {
             check = false;
             message += String.format(PATTERN, value, true, "");
         }
@@ -28,8 +26,7 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
 
     @Override
     public BooleanAssertion isFalse() {
-        if(value == true)
-        {
+        if (value == true) {
             check = false;
             message += String.format(PATTERN, value, false, "");
         }

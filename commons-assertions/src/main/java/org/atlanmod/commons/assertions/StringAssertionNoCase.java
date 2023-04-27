@@ -1,13 +1,10 @@
 package org.atlanmod.commons.assertions;
 
-import java.util.regex.Pattern;
-
-public class StringAssertionNoCase extends StringAssertion{
+public class StringAssertionNoCase extends StringAssertion {
 
     private String value;
 
-    StringAssertionNoCase(String str)
-    {
+    StringAssertionNoCase(String str) {
         super(str);
         value = str.toLowerCase();
     }

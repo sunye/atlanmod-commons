@@ -6,8 +6,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
 
     private T value;
 
-    ObjectAssertion(T obj)
-    {
+    ObjectAssertion(T obj) {
         super();
         value = obj;
     }
@@ -15,24 +14,20 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     public static ObjectAssertion ObjectAssertThat(Object actual) {
 
 
+        new ObjectAssertion<ObjectAssertion, Object>(actual);
 
-        new ObjectAssertion<ObjectAssertion,Object>(actual);
 
-
-        return  (ObjectAssertion) Assertion.assertion();
+        return (ObjectAssertion) Assertion.assertion();
     }
 
     @Override
-    public boolean check()
-    {
+    public boolean check() {
         return check;
     }
 
     @Override
-    public Myself isNotNull()
-    {
-        if(Objects.isNull(value))
-        {
+    public Myself isNotNull() {
+        if (Objects.isNull(value)) {
             check = false;
             message += String.format(PATTERN, "null", "non null", "");
         }
@@ -41,10 +36,8 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     }
 
     @Override
-    public Myself isNull()
-    {
-        if(Objects.nonNull(value))
-        {
+    public Myself isNull() {
+        if (Objects.nonNull(value)) {
             check = false;
             message += String.format(PATTERN, value, "null", "");
         }
@@ -53,10 +46,8 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     }
 
     @Override
-    public Myself isInstanceOf(Class<T> expected)
-    {
-        if(!Objects.equals(value.getClass(), expected))
-        {
+    public Myself isInstanceOf(Class<T> expected) {
+        if (!Objects.equals(value.getClass(), expected)) {
             check = false;
             message += String.format("\nExpecting %s to an instance of %s , but it is an instance of (%s)", value, expected.getClass().getName(), value.getClass().getName());
         }
@@ -65,10 +56,8 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     }
 
     @Override
-    public Myself isSameInstanceAs(T other)
-    {
-        if(value != other)
-        {
+    public Myself isSameInstanceAs(T other) {
+        if (value != other) {
             check = false;
             message += String.format(PATTERN, value, other, "");
         }
@@ -78,10 +67,8 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
 
 
     @Override
-    public Myself isEqualTo(T expected)
-    {
-        if(!value.equals(expected))
-        {
+    public Myself isEqualTo(T expected) {
+        if (!value.equals(expected)) {
             check = false;
             message += String.format(PATTERN, value, expected, "");
         }
@@ -90,10 +77,8 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     }
 
     @Override
-    public Myself isNotEqualTo(T expected)
-    {
-        if(value.equals(expected))
-        {
+    public Myself isNotEqualTo(T expected) {
+        if (value.equals(expected)) {
             check = false;
             message += String.format("\nExpecting value (%s) to be different than %s (%s)", value, expected, "");
         }
@@ -102,8 +87,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     }
 
 
-    private Myself me()
-    {
+    private Myself me() {
         return (Myself) this;
     }
 }

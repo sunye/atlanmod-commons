@@ -6,14 +6,12 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
     private String value;
 
-    StringAssertion(String actual)
-    {
+    StringAssertion(String actual) {
         super(actual);
         value = actual;
     }
 
-    public static StringAssertion stringAssertThat(String actual)
-    {
+    public static StringAssertion stringAssertThat(String actual) {
         new StringAssertion(actual);
         return (StringAssertion) assertion();
     }
@@ -25,8 +23,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion contains(String substring) {
-        if(! value.contains(substring))
-        {
+        if (!value.contains(substring)) {
             check = false;
             message += String.format("\nExpecting string (%s) to contain %s but it does not", value, substring);
         }
@@ -36,8 +33,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     }
 
     public StringAssertion doesNotcontain(String substring) {
-        if( value.contains(substring))
-        {
+        if (value.contains(substring)) {
             check = false;
             message += String.format("\nExpecting string (%s) not to contain %s but it does", value, substring);
         }
@@ -48,8 +44,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion startsWith(String start) {
-        if(! value.startsWith(start))
-        {
+        if (!value.startsWith(start)) {
             check = false;
             message += String.format("\nExpecting string (%s) to start with %s but it does not", value, start);
         }
@@ -58,8 +53,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion endsWith(String ends) {
-        if(! value.endsWith(ends))
-        {
+        if (!value.endsWith(ends)) {
             check = false;
             message += String.format("\nExpecting string (%s) to end with %s but it does not", value, ends);
         }
@@ -68,8 +62,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion doesNotStartWith(String start) {
-        if(value.startsWith(start))
-        {
+        if (value.startsWith(start)) {
             check = false;
             message += String.format("\nExpecting string (%s) not to start with %s but it does", value, start);
         }
@@ -78,8 +71,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion DoesNotEndWith(String ends) {
-        if(value.endsWith(ends))
-        {
+        if (value.endsWith(ends)) {
             check = false;
             message += String.format("\nExpecting string (%s) not to end with %s but it does", value, ends);
         }
@@ -88,8 +80,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion matches(Pattern regularExpression) {
-        if(! regularExpression.matcher(value).matches())
-        {
+        if (!regularExpression.matcher(value).matches()) {
             check = false;
             message += String.format("\nExpecting string (%s) to match the following regex: {%s} but it does not", value, regularExpression.toString());
         }
@@ -105,8 +96,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion doesNotMatch(Pattern regularExpression) {
-        if(regularExpression.matcher(value).matches())
-        {
+        if (regularExpression.matcher(value).matches()) {
             check = false;
             message += String.format("\nExpecting string (%s) not to match the following regex: {%s} but it does ", value, regularExpression.toString());
         }
@@ -122,8 +112,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion isEmpty() {
-        if(!value.isEmpty())
-        {
+        if (!value.isEmpty()) {
             check = false;
             message += "\nExpecting string (%s) to be empty";
         }
@@ -133,8 +122,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion isNotEmpty() {
-        if(value.isEmpty())
-        {
+        if (value.isEmpty()) {
             check = false;
             message += "\nExpecting string to not be empty";
         }
@@ -144,8 +132,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion hasLength(int length) {
-        if(value.length() != length)
-        {
+        if (value.length() != length) {
             check = false;
             message += String.format("\nExpecting string (%s) of length $s to have length $s", value, value.length(), length);
         }
@@ -156,8 +143,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion hasLength(long length) {
-        if(value.length() != length)
-        {
+        if (value.length() != length) {
             check = false;
             message += String.format("\nExpecting string (%s) of length $s to have length $s", value, value.length(), length);
         }
@@ -168,8 +154,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion doesNotHaveLength(int length) {
-        if(value.length() == length)
-        {
+        if (value.length() == length) {
             check = false;
             message += String.format("\nExpecting string (%s) of length $s to not have length $s", value, value.length(), length);
         }
@@ -180,8 +165,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertion doesNotHaveLength(long length) {
-        if(value.length() == length)
-        {
+        if (value.length() == length) {
             check = false;
             message += String.format("\nExpecting string (%s) of length $s to not have length $s", value, value.length(), length);
         }

@@ -4,9 +4,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.TimeUnit;
 
+import static org.atlanmod.commons.assertions.Assertion.assertThat;
 import static org.atlanmod.commons.assertions.Assertion.assertion;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.atlanmod.commons.assertions.Assertion.*;
 
 class AssertTest {
 
@@ -73,10 +72,9 @@ class AssertTest {
     }
 
     @Test
-    public void boolTest()
-    {
-        assert  assertThat(true).isFalse().check() : assertion().message();
-        assert  assertThat(false).isTrue().check() : assertion().message();
+    public void boolTest() {
+        assert assertThat(true).isFalse().check() : assertion().message();
+        assert assertThat(false).isTrue().check() : assertion().message();
     }
 
 }
