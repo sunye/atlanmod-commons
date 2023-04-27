@@ -10,6 +10,7 @@ public class Assertion implements AssertionInterface {
     protected String message;
 
     static final String PATTERN = "\nExpecting value (%s) to be %s (%s)";
+    static final String PATTERNFALSE = "\nExpecting value (%s) not to be %s (%s)";
 
     Assertion() {
         assertions.put(Thread.currentThread(), this);
@@ -48,6 +49,18 @@ public class Assertion implements AssertionInterface {
 
     public static ComparableAssertion assertThat(Comparable<?> actual) {
         return ComparableAssertion.comparableAssertThat(actual);
+    }
+
+    public static DoubleAssertion assertThat(double actual) {
+        return DoubleAssertion.doubleAssertThat(actual);
+    }
+
+    public static FloatAssertion assertThat(float actual) {
+        return FloatAssertion.floatAssertThat(actual);
+    }
+
+    public static StringAssertion assertThat(String actual) {
+        return StringAssertion.assertThat(actual);
     }
 
     public static ObjectAssertion assertThat(Object actual) {
