@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 
 import java.awt.*;
 import java.util.HashSet;
-import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -16,6 +15,8 @@ class AssertTest {
     public void AssertionTest() {
 
         assertTrue(new Assertion().check());
+
+        assertTrue(assertion().message().equals(String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName())));
 
     }
 
@@ -44,6 +45,7 @@ class AssertTest {
         assertTrue(assertThat(set).doesNotContain(10).check());
         assertTrue(assertThat(set).isNotEmpty().check());
         assertTrue(assertThat(set).contains(set2).check());
+        assertTrue(assertThat(set2).doesNotContain(set).check());
         assertFalse(assertThat(set).isEmpty().check());
 
 
@@ -56,6 +58,7 @@ class AssertTest {
         Integer k = 2;
 
         assertTrue(assertThat(i).isEqualTo(j).check());
+        assertTrue(assertThat(i).isNotEqualTo(k).check());
         assertTrue(assertThat(i).isGreaterThan(-1).check());
         assertTrue(assertThat(i).isGreaterOrEqualThan(j).check());
         assertTrue(assertThat(i).isLessThan(k).check());
@@ -73,6 +76,7 @@ class AssertTest {
         double k = 2.0;
 
         assertTrue(assertThat(i).isEqualTo(j).check());
+        assertTrue(assertThat(i).isNotEqualTo(k).check());
         assertTrue(assertThat(i).isGreaterThan(-1).check());
         assertTrue(assertThat(i).isGreaterOrEqualThan(j).check());
         assertTrue(assertThat(i).isLessThan(k).check());
@@ -92,6 +96,7 @@ class AssertTest {
         float k = 2.0f;
 
         assertTrue(assertThat(i).isEqualTo(j).check());
+        assertTrue(assertThat(i).isNotEqualTo(k).check());
         assertTrue(assertThat(i).isGreaterThan(-1).check());
         assertTrue(assertThat(i).isGreaterOrEqualThan(j).check());
         assertTrue(assertThat(i).isLessThan(k).check());
@@ -111,6 +116,7 @@ class AssertTest {
         int k = 2;
 
         assertTrue(assertThat(i).isEqualTo(j).check());
+        assertTrue(assertThat(i).isNotEqualTo(k).check());
         assertTrue(assertThat(i).isGreaterThan(-1).check());
         assertTrue(assertThat(i).isGreaterOrEqualThan(j).check());
         assertTrue(assertThat(i).isLessThan(k).check());
@@ -126,6 +132,7 @@ class AssertTest {
         long k = 2;
 
         assertTrue(assertThat(i).isEqualTo(j).check());
+        assertTrue(assertThat(i).isNotEqualTo(k).check());
         assertTrue(assertThat(i).isGreaterThan(-1).check());
         assertTrue(assertThat(i).isGreaterOrEqualThan(j).check());
         assertTrue(assertThat(i).isLessThan(k).check());
@@ -164,15 +171,24 @@ class AssertTest {
         assertTrue(assertThat(str1).doesNotcontain(str5).check());
         assertTrue(assertThat(str5).startsWith("john").check());
         assertTrue(assertThat(str5).endsWith("third").check());
-        assertTrue(assertThat(str2).DoesNotEndWith(str3).check());
+        assertTrue(assertThat(str2).doesNotEndWith(str3).check());
         assertTrue(assertThat(str2).doesNotStartWith(str3).check());
         assertTrue(assertThat(str1).matches("a*").check());
         assertTrue(assertThat(str1).doesNotMatch("b*").check());
         assertTrue(assertThat(str1).isNotEmpty().check());
         assertFalse(assertThat(str1).isEmpty().check());
         assertTrue(assertThat(str1).hasLength(2).check());
+        assertTrue(assertThat(str1).hasLength(new Long(2)).check());
         assertTrue(assertThat(str1).doesNotHaveLength(10).check());
+        assertTrue(assertThat(str1).doesNotHaveLength(new Long(20)).check());
+
+
         assertTrue(assertThat(str1).ignoringCase().contains(str3).check());
+        assertTrue(assertThat(str1).ignoringCase().startsWith("a").check());
+        assertTrue(assertThat(str1).ignoringCase().endsWith("A").check());
+        assertTrue(assertThat(str1).ignoringCase().doesNotcontain(str5).check());
+        assertTrue(assertThat(str2).ignoringCase().doesNotEndWith(str5).check());
+        assertTrue(assertThat(str2).ignoringCase().doesNotStartWith(str5).check());
 
 
     }

@@ -35,7 +35,7 @@ public class StringAssertionNoCase extends StringAssertion {
     }
 
     @Override
-    public StringAssertion DoesNotEndWith(String ends) {
-        return super.DoesNotEndWith(ends.toLowerCase());
+    public StringAssertion doesNotEndWith(String ends) {
+        return super.doesNotEndWith(ends.toLowerCase());
     }
 }

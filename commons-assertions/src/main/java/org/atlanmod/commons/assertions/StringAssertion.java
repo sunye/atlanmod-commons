@@ -18,7 +18,8 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
 
 
     public StringAssertionNoCase ignoringCase() {
-        return new StringAssertionNoCase(this.value);
+        value = value.toLowerCase();
+        return new StringAssertionNoCase(this.value.toLowerCase());
     }
 
 
@@ -70,7 +71,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     }
 
 
-    public StringAssertion DoesNotEndWith(String ends) {
+    public StringAssertion doesNotEndWith(String ends) {
         if (value.endsWith(ends)) {
             check = false;
             message += String.format("\nExpecting string (%s) not to end with %s but it does", value, ends);
