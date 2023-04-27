@@ -15,8 +15,8 @@ class AssertTest {
     public void AssertionTest() {
 
         assertTrue(new Assertion().check());
-
         assertTrue(assertion().message().equals(String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName())));
+        
 
     }
 
