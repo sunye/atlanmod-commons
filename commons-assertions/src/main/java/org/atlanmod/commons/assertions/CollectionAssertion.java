@@ -12,33 +12,60 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
         value = actual;
     }
 
+    public static CollectionAssertion collectionAssertThat(Collection<?> actual) {
+        new CollectionAssertion<>(actual);
+        return (CollectionAssertion) assertion();
+    }
+
     public CollectionAssertion contains(Object element) {
-        return null;
+        if (!value.contains(element)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to contain %s", value, element);
+        }
+        return me();
     }
 
 
     public CollectionAssertion doesNotContain(Object element) {
-        return null;
+        if (value.contains(element)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) not to contain %s", value, element);
+        }
+        return me();
     }
 
 
     public CollectionAssertion isEmpty() {
-        return null;
+        if (!value.isEmpty()) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to be empty", value);
+        }
+        return me();
     }
 
 
     public CollectionAssertion isNotEmpty() {
-        return null;
+        if (value.isEmpty()) {
+            check = false;
+            message += String.format("\nExpecting value (%s) not to be empty", value);
+        }
+        return me();
     }
-
-
-    public CollectionAssertion doesNotContain(Collection collection) {
-        return null;
-    }
-
 
     public CollectionAssertion contains(Collection collection) {
-        return null;
+        if (!value.contains(collection)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to contain %s", value, collection);
+        }
+        return me();
+    }
+
+    public CollectionAssertion doesNotContain(Collection collection) {
+        if (value.contains(collection)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) not to contain %s", value, collection);
+        }
+        return me();
     }
 
 

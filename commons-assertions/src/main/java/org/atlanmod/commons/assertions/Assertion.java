@@ -1,5 +1,6 @@
 package org.atlanmod.commons.assertions;
 
+import java.util.Collection;
 import java.util.HashMap;
 
 public class Assertion implements AssertionInterface {
@@ -61,6 +62,10 @@ public class Assertion implements AssertionInterface {
 
     public static StringAssertion assertThat(String actual) {
         return StringAssertion.assertThat(actual);
+    }
+
+    public static CollectionAssertion assertThat(Collection<?> actual) {
+        return CollectionAssertion.collectionAssertThat(actual);
     }
 
     public static ObjectAssertion assertThat(Object actual) {
