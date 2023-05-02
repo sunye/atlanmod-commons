@@ -14,7 +14,11 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
         return (ComparableAssertion) assertion();
     }
 
-
+    /**
+     * Assert that actual is greater than other
+     *
+     * @param other
+     */
     public Myself isGreaterThan(Comparable other) {
         if (value.compareTo(other) <= 0) {
             check = false;
@@ -25,7 +29,11 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
         return me();
     }
 
-
+    /**
+     * Assert that actual is less than other
+     *
+     * @param other
+     */
     public Myself isLessThan(Comparable other) {
         if (value.compareTo(other) >= 0) {
             check = false;
@@ -36,8 +44,12 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
         return me();
     }
 
-
-    public Myself isGreaterOrEqualThan(Comparable other) {
+    /**
+     * Assert that actual is greater or equal to other
+     *
+     * @param other
+     */
+    public Myself isGreaterOrEqualTo(Comparable other) {
         if (value.compareTo(other) < 0) {
             check = false;
             message += String.format("\nExpecting value (%s) to be greater or equal to %s (%s)", value, other, "");
@@ -47,8 +59,12 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
         return me();
     }
 
-
-    public Myself isLessOrEqualThan(Comparable other) {
+    /**
+     * Assert that actual is less or equal to other
+     *
+     * @param other
+     */
+    public Myself isLessOrEqualTo(Comparable other) {
         if (value.compareTo(other) > 0) {
             check = false;
             message += String.format("\nExpecting value (%s) to be less or equal to %s (%s)", value, other, "");
@@ -56,7 +72,12 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
         return me();
     }
 
-
+    /**
+     * Assert that actual is in a range
+     *
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
+     */
     public Myself isIn(Comparable lowerBound, Comparable upperBound) {
         if ((value.compareTo(lowerBound) < 0) && (value.compareTo(upperBound) > 0)) {
             check = false;
@@ -66,7 +87,12 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
         return me();
     }
 
-
+    /**
+     * Assert that actual is not in a range
+     *
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
+     */
     public Myself isNotIn(Comparable lowerBound, Comparable upperBound) {
         if ((value.compareTo(lowerBound) > 0) && (value.compareTo(upperBound) < 0)) {
             check = false;
