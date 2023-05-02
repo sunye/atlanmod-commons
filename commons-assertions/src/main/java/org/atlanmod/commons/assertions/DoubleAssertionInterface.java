@@ -16,9 +16,9 @@ public interface DoubleAssertionInterface extends AssertionInterface {
 
     public DoubleAssertionInterface isLessThan(double other);
 
-    public DoubleAssertionInterface isGreaterOrEqualThan(double other);
+    public DoubleAssertionInterface isGreaterOrEqualTo(double other);
 
-    public DoubleAssertionInterface isLessOrEqualThan(double other);
+    public DoubleAssertionInterface isLessOrEqualTo(double other);
 
     public DoubleAssertionInterface isIn(double lowerBound, double upperBound);
 

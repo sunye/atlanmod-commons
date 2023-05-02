@@ -15,7 +15,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
     }
 
     /**
-     * Assert that actual is greater than other
+     * Assert that actual is strictly greater than other
      *
      * @param other
      */
@@ -30,7 +30,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
     }
 
     /**
-     * Assert that actual is less than other
+     * Assert that actual is strictly less than other
      *
      * @param other
      */
