@@ -8,12 +8,15 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
         value = actual;
     }
 
-
     public static BooleanAssertion boolAssertThat(boolean actual) {
         new BooleanAssertion(actual);
         return (BooleanAssertion) assertion();
     }
 
+
+    /**
+     * Assert that actual is true
+     */
     @Override
     public BooleanAssertion isTrue() {
         if (value != true) {
@@ -24,6 +27,9 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
         return this;
     }
 
+    /**
+     * Assert that actual is false
+     */
     @Override
     public BooleanAssertion isFalse() {
         if (value == true) {
