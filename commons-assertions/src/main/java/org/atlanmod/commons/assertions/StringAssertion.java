@@ -17,14 +17,18 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     }
 
     /**
-     * Will make all
+     * Will make all further assertion ignore case
      */
     public StringAssertionNoCase ignoringCase() {
         value = value.toLowerCase();
         return new StringAssertionNoCase(this.value.toLowerCase());
     }
 
-
+    /**
+     * Assert that actual contains substring
+     *
+     * @param substring
+     */
     public StringAssertion contains(String substring) {
         if (!value.contains(substring)) {
             check = false;
@@ -35,6 +39,11 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
+    /**
+     * Assert that actual does not contain substring
+     *
+     * @param substring
+     */
     public StringAssertion doesNotcontain(String substring) {
         if (value.contains(substring)) {
             check = false;
@@ -45,7 +54,11 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
+    /**
+     * Assert that actual starts with start
+     *
+     * @param start
+     */
     public StringAssertion startsWith(String start) {
         if (!value.startsWith(start)) {
             check = false;
@@ -54,16 +67,24 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
-    public StringAssertion endsWith(String ends) {
-        if (!value.endsWith(ends)) {
+    /**
+     * Assert that actual ends with end
+     *
+     * @param end
+     */
+    public StringAssertion endsWith(String end) {
+        if (!value.endsWith(end)) {
             check = false;
-            message += String.format("\nExpecting string (%s) to end with %s but it does not", value, ends);
+            message += String.format("\nExpecting string (%s) to end with %s but it does not", value, end);
         }
         return this;
     }
 
-
+    /**
+     * Assert that actual does not start with start
+     *
+     * @param start
+     */
     public StringAssertion doesNotStartWith(String start) {
         if (value.startsWith(start)) {
             check = false;
@@ -73,15 +94,25 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     }
 
 
-    public StringAssertion doesNotEndWith(String ends) {
-        if (value.endsWith(ends)) {
+    /**
+     * Assert that actual does not end with end
+     *
+     * @param end
+     */
+    public StringAssertion doesNotEndWith(String end) {
+        if (value.endsWith(end)) {
             check = false;
-            message += String.format("\nExpecting string (%s) not to end with %s but it does", value, ends);
+            message += String.format("\nExpecting string (%s) not to end with %s but it does", value, end);
         }
         return this;
     }
 
 
+    /**
+     * Assert that actual matches the regularExpression
+     *
+     * @param regularExpression
+     */
     public StringAssertion matches(Pattern regularExpression) {
         if (!regularExpression.matcher(value).matches()) {
             check = false;
@@ -92,12 +123,20 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
+    /**
+     * Assert that actual matches the regularExpression
+     *
+     * @param regularExpression
+     */
     public StringAssertion matches(String regularExpression) {
         return matches(Pattern.compile(regularExpression));
     }
 
-
+    /**
+     * Assert that actual does not match the regularExpression
+     *
+     * @param regularExpression
+     */
     public StringAssertion doesNotMatch(Pattern regularExpression) {
         if (regularExpression.matcher(value).matches()) {
             check = false;
@@ -108,12 +147,18 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
+    /**
+     * Assert that actual does not match the regularExpression
+     *
+     * @param regularExpression
+     */
     public StringAssertion doesNotMatch(String regularExpression) {
         return doesNotMatch(Pattern.compile(regularExpression));
     }
 
-
+    /**
+     * Assert that actual is an empty string
+     */
     public StringAssertion isEmpty() {
         if (!value.isEmpty()) {
             check = false;
@@ -123,7 +168,9 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
+    /**
+     * Assert that actual is not an empty string
+     */
     public StringAssertion isNotEmpty() {
         if (value.isEmpty()) {
             check = false;
@@ -133,7 +180,11 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
+    /**
+     * Assert that actual is of length length
+     *
+     * @param length
+     */
     public StringAssertion hasLength(int length) {
         if (value.length() != length) {
             check = false;
@@ -144,7 +195,11 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
+    /**
+     * Assert that actual is of length length
+     *
+     * @param length
+     */
     public StringAssertion hasLength(long length) {
         if (value.length() != length) {
             check = false;
@@ -155,7 +210,11 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
+    /**
+     * Assert that actual is not of length length
+     *
+     * @param length
+     */
     public StringAssertion doesNotHaveLength(int length) {
         if (value.length() == length) {
             check = false;
@@ -166,7 +225,11 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return this;
     }
 
-
+    /**
+     * Assert that actual is not of length length
+     *
+     * @param length
+     */
     public StringAssertion doesNotHaveLength(long length) {
         if (value.length() == length) {
             check = false;

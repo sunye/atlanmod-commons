@@ -27,8 +27,8 @@ public class StringAssertionNoCase extends StringAssertion {
     }
 
     @Override
-    public StringAssertion endsWith(String ends) {
-        return super.endsWith(ends.toLowerCase());
+    public StringAssertion endsWith(String end) {
+        return super.endsWith(end.toLowerCase());
     }
 
     @Override
@@ -37,8 +37,8 @@ public class StringAssertionNoCase extends StringAssertion {
     }
 
     @Override
-    public StringAssertion doesNotEndWith(String ends) {
-        return super.doesNotEndWith(ends.toLowerCase());
+    public StringAssertion doesNotEndWith(String end) {
+        return super.doesNotEndWith(end.toLowerCase());
     }
 
     @Override
