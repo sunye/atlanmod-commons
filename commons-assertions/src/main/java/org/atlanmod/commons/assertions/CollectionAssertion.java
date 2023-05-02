@@ -12,11 +12,17 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
         value = actual;
     }
 
-    public static CollectionAssertion collectionAssertThat(Collection<?> actual) {
+
+    static CollectionAssertion collectionAssertThat(Collection<?> actual) {
         new CollectionAssertion<>(actual);
         return (CollectionAssertion) assertion();
     }
 
+    /**
+     * Assert that actual contains an element
+     *
+     * @param element the element actual has to contain
+     */
     public CollectionAssertion contains(Object element) {
         if (!value.contains(element)) {
             check = false;
@@ -26,6 +32,11 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
     }
 
 
+    /**
+     * Assert that actual does not contains an element
+     *
+     * @param element the element actual has to not contain
+     */
     public CollectionAssertion doesNotContain(Object element) {
         if (value.contains(element)) {
             check = false;
@@ -35,6 +46,9 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
     }
 
 
+    /**
+     * Assert that actual is empty
+     */
     public CollectionAssertion isEmpty() {
         if (!value.isEmpty()) {
             check = false;
@@ -43,7 +57,9 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
         return me();
     }
 
-
+    /**
+     * Assert that actual is not empty
+     */
     public CollectionAssertion isNotEmpty() {
         if (value.isEmpty()) {
             check = false;
@@ -52,6 +68,11 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
         return me();
     }
 
+    /**
+     * Assert that actual contains all elements from a collection
+     *
+     * @param collection the collection actual has to contain
+     */
     public CollectionAssertion contains(Collection collection) {
         if (!value.containsAll(collection)) {
             check = false;
@@ -60,6 +81,11 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
         return me();
     }
 
+    /**
+     * Assert that actual contains no elements from a collection
+     *
+     * @param collection the collection actual has to contain no element from
+     */
     public CollectionAssertion doesNotContain(Collection collection) {
         if (value.containsAll(collection)) {
             check = false;
