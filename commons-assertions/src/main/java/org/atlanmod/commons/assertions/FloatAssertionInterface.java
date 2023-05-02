@@ -17,9 +17,9 @@ public interface FloatAssertionInterface extends AssertionInterface {
 
     public FloatAssertionInterface isLessThan(float other);
 
-    public FloatAssertionInterface isGreaterOrEqualThan(float other);
+    public FloatAssertionInterface isGreaterOrEqualTo(float other);
 
-    public FloatAssertionInterface isLessOrEqualThan(float other);
+    public FloatAssertionInterface isLessOrEqualTo(float other);
 
     public FloatAssertionInterface isIn(float lowerBound, float upperBound);
 
