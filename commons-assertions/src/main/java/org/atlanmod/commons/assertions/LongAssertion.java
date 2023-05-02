@@ -16,7 +16,11 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
         return (LongAssertion) assertion();
     }
 
-
+    /**
+     * Assert that actual is equal to expected
+     *
+     * @param expected
+     */
     @Override
     public LongAssertionInterface isEqualTo(long expected) {
         if (value != expected) {
@@ -26,6 +30,11 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is not equal to expected
+     *
+     * @param expected
+     */
     @Override
     public LongAssertionInterface isNotEqualTo(long expected) {
         if (value == expected) {
@@ -36,6 +45,11 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is strictly greater than other
+     *
+     * @param other
+     */
     @Override
     public LongAssertionInterface isGreaterThan(long other) {
         if (!(value > other)) {
@@ -45,6 +59,11 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is strictly less than other
+     *
+     * @param other
+     */
     @Override
     public LongAssertionInterface isLessThan(long other) {
         if (!(value < other)) {
@@ -54,6 +73,11 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is greater or equal to other
+     *
+     * @param other
+     */
     @Override
     public LongAssertionInterface isGreaterOrEqualThan(long other) {
         if (!(value >= other)) {
@@ -63,6 +87,11 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is less or equal to other
+     *
+     * @param other
+     */
     @Override
     public LongAssertionInterface isLessOrEqualThan(long other) {
         if (!(value <= other)) {
@@ -72,6 +101,12 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is in a range
+     *
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
+     */
     @Override
     public LongAssertionInterface isIn(long lowerBound, long upperBound) {
         if (!(value >= lowerBound && value <= upperBound)) {
@@ -81,6 +116,12 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is not in a range
+     *
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
+     */
     @Override
     public LongAssertionInterface isNotIn(long lowerBound, long upperBound) {
         if ((value >= lowerBound && value <= upperBound)) {
