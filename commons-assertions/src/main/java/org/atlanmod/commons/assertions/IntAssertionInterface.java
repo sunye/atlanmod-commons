@@ -15,9 +15,9 @@ public interface IntAssertionInterface extends AssertionInterface {
 
     public IntAssertionInterface isLessThan(int other);
 
-    public IntAssertionInterface isGreaterOrEqualThan(int other);
+    public IntAssertionInterface isGreaterOrEqualTo(int other);
 
-    public IntAssertionInterface isLessOrEqualThan(int other);
+    public IntAssertionInterface isLessOrEqualTo(int other);
 
     public IntAssertionInterface isIn(int lowerBound, int upperBound);
 

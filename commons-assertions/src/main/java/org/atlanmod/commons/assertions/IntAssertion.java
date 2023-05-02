@@ -15,6 +15,11 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
         return (IntAssertion) Assertion.assertion();
     }
 
+    /**
+     * Assert that actual is equal to expected
+     *
+     * @param expected
+     */
     @Override
     public IntAssertionInterface isEqualTo(int expected) {
         if (value != expected) {
@@ -24,6 +29,11 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is not equal to expected
+     *
+     * @param expected
+     */
     @Override
     public IntAssertionInterface isNotEqualTo(int expected) {
         if (value == expected) {
@@ -34,6 +44,11 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is strictly greater than other
+     *
+     * @param other
+     */
     @Override
     public IntAssertionInterface isGreaterThan(int other) {
         if (!(value > other)) {
@@ -43,6 +58,11 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is strictly less than other
+     *
+     * @param other
+     */
     @Override
     public IntAssertionInterface isLessThan(int other) {
         if (!(value < other)) {
@@ -52,8 +72,13 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is greater or equal to other
+     *
+     * @param other
+     */
     @Override
-    public IntAssertionInterface isGreaterOrEqualThan(int other) {
+    public IntAssertionInterface isGreaterOrEqualTo(int other) {
         if (!(value >= other)) {
             check = false;
             message += String.format("\nExpecting value (%s) to be greater or equal to %s (%s)", value, other, "");
@@ -61,8 +86,13 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is less or equal to other
+     *
+     * @param other
+     */
     @Override
-    public IntAssertionInterface isLessOrEqualThan(int other) {
+    public IntAssertionInterface isLessOrEqualTo(int other) {
         if (!(value <= other)) {
             check = false;
             message += String.format("\nExpecting value (%s) to be less or equal to %s (%s)", value, other, "");
@@ -70,6 +100,12 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is in a range
+     *
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
+     */
     @Override
     public IntAssertionInterface isIn(int lowerBound, int upperBound) {
         if (!(value >= lowerBound && value <= upperBound)) {
@@ -79,6 +115,12 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
         return this;
     }
 
+    /**
+     * Assert that actual is not in a range
+     *
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
+     */
     @Override
     public IntAssertionInterface isNotIn(int lowerBound, int upperBound) {
         if ((value >= lowerBound && value <= upperBound)) {

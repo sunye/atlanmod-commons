@@ -119,9 +119,9 @@ class AssertTest {
         assertTrue(assertThat(i).isEqualTo(j).check());
         assertTrue(assertThat(i).isNotEqualTo(k).check());
         assertTrue(assertThat(i).isGreaterThan(-1).check());
-        assertTrue(assertThat(i).isGreaterOrEqualThan(j).check());
+        assertTrue(assertThat(i).isGreaterOrEqualTo(j).check());
         assertTrue(assertThat(i).isLessThan(k).check());
-        assertTrue(assertThat(i).isLessOrEqualThan(i).check());
+        assertTrue(assertThat(i).isLessOrEqualTo(i).check());
         assertTrue(assertThat(i).isIn(-10, 10).check());
         assertTrue(assertThat(i).isNotIn(-10, -5).check());
     }
