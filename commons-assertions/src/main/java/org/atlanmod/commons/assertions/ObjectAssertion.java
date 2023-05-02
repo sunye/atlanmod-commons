@@ -20,11 +20,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
         return (ObjectAssertion) Assertion.assertion();
     }
 
-    @Override
-    public boolean check() {
-        return check;
-    }
-
+    /**
+     * Assert that actual is not null
+     */
     @Override
     public Myself isNotNull() {
         if (Objects.isNull(value)) {
@@ -35,6 +33,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
         return me();
     }
 
+    /**
+     * Assert that actual is null
+     */
     @Override
     public Myself isNull() {
         if (Objects.nonNull(value)) {
@@ -45,6 +46,11 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
         return me();
     }
 
+    /**
+     * Asserts that actual is an instance of expected
+     *
+     * @param expected A class (get by using {type}.class; for example: Integer.class)
+     */
     @Override
     public Myself isInstanceOf(Class<T> expected) {
         if (!Objects.equals(value.getClass(), expected)) {
@@ -55,6 +61,11 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
         return me();
     }
 
+    /**
+     * Asserts that actual and other are the same object
+     *
+     * @param other
+     */
     @Override
     public Myself isSameInstanceAs(T other) {
         if (value != other) {
@@ -65,7 +76,11 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
         return me();
     }
 
-
+    /**
+     * Asserts that actual and expected are equal, using the .equals method of actual
+     *
+     * @param expected
+     */
     @Override
     public Myself isEqualTo(T expected) {
         if (!value.equals(expected)) {
@@ -76,6 +91,11 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
         return me();
     }
 
+    /**
+     * Asserts that actual and expected are equal, using the .equals method of actual
+     *
+     * @param expected
+     */
     @Override
     public Myself isNotEqualTo(T expected) {
         if (value.equals(expected)) {
