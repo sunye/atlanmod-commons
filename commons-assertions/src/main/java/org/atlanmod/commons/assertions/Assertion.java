@@ -20,54 +20,113 @@ public class Assertion implements AssertionInterface {
 
     }
 
+    /**
+     * Get the current assertion
+     *
+     * @return current assertion
+     */
     public static Assertion assertion() {
         return assertions.get(Thread.currentThread());
     }
 
-
+    /**
+     * The message associated with the assertion
+     *
+     * @return Assertion message
+     */
     public String message() {
         String msg = this.message;
         Assertion.assertions.remove(Thread.currentThread());
         return msg;
     }
 
+    /**
+     * Wether the assertion failed or not
+     *
+     * @return a boolean, indicating assertion success or failure
+     */
     public boolean check() {
         return check;
     }
 
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static BooleanAssertion assertThat(boolean actual) {
         return BooleanAssertion.boolAssertThat(actual);
     }
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static IntAssertion assertThat(int actual) {
         return IntAssertion.intAssertThat(actual);
     }
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static LongAssertion assertThat(long actual) {
         return LongAssertion.longAssertThat(actual);
     }
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static ComparableAssertion assertThat(Comparable<?> actual) {
         return ComparableAssertion.comparableAssertThat(actual);
     }
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static DoubleAssertion assertThat(double actual) {
         return DoubleAssertion.doubleAssertThat(actual);
     }
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static FloatAssertion assertThat(float actual) {
         return FloatAssertion.floatAssertThat(actual);
     }
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static StringAssertion assertThat(String actual) {
         return StringAssertion.stringAssertThat(actual);
     }
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static CollectionAssertion assertThat(Collection<?> actual) {
         return CollectionAssertion.collectionAssertThat(actual);
     }
 
+    /**
+     * Assert that actual is...
+     *
+     * @param actual the actual value of the variable
+     */
     public static ObjectAssertion assertThat(Object actual) {
         return ObjectAssertion.ObjectAssertThat(actual);
     }

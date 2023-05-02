@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.awt.*;
 import java.util.HashSet;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -16,7 +17,7 @@ class AssertTest {
 
         assertTrue(new Assertion().check());
         assertTrue(assertion().message().equals(String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName())));
-        
+
 
     }
 
@@ -191,6 +192,39 @@ class AssertTest {
         assertTrue(assertThat(str2).ignoringCase().doesNotStartWith(str5).check());
 
 
+    }
+
+    @Test
+    public void threadTest() {
+        Thread thread1 = new Thread(() -> {
+            System.out.println("thread1");
+            Integer a = 7;
+            Integer b = 10;
+
+            assert assertThat(a).isNull().isEqualTo(b).check() : assertion().message();
+            System.out.println("thread1");
+        });
+
+
+        Thread thread2 = new Thread(() -> {
+            System.out.println("thread2");
+            Integer a = 7;
+            Integer b = 10;
+
+
+            assert assertThat(a).isInstanceOf(Long.TYPE).isNull().isEqualTo(b).check() : assertion().message();
+            System.out.println("thread2");
+        });
+
+
+        thread1.start();
+        thread2.start();
+
+        try {
+            TimeUnit.SECONDS.sleep(1);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 
