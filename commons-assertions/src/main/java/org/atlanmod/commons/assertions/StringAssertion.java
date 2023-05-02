@@ -16,7 +16,9 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         return (StringAssertion) assertion();
     }
 
-
+    /**
+     * Will make all
+     */
     public StringAssertionNoCase ignoringCase() {
         value = value.toLowerCase();
         return new StringAssertionNoCase(this.value.toLowerCase());

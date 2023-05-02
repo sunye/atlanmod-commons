@@ -1,5 +1,7 @@
 package org.atlanmod.commons.assertions;
 
+import java.util.regex.Pattern;
+
 public class StringAssertionNoCase extends StringAssertion {
 
     private String value;
@@ -37,5 +39,25 @@ public class StringAssertionNoCase extends StringAssertion {
     @Override
     public StringAssertion doesNotEndWith(String ends) {
         return super.doesNotEndWith(ends.toLowerCase());
+    }
+
+    @Override
+    public StringAssertion matches(Pattern regularExpression) {
+        return super.matches(Pattern.compile(regularExpression.toString().toLowerCase()));
+    }
+
+    @Override
+    public StringAssertion matches(String regularExpression) {
+        return super.matches(regularExpression.toLowerCase());
+    }
+
+    @Override
+    public StringAssertion doesNotMatch(Pattern regularExpression) {
+        return super.doesNotMatch(Pattern.compile(regularExpression.toString().toLowerCase()));
+    }
+
+    @Override
+    public StringAssertion doesNotMatch(String regularExpression) {
+        return super.doesNotMatch(regularExpression.toLowerCase());
     }
 }
