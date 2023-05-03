@@ -3,6 +3,7 @@ package org.atlanmod.commons.assertions;
 import org.junit.jupiter.api.Test;
 
 import java.awt.*;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
 
@@ -215,12 +216,12 @@ class AssertTest {
             System.out.println("thread2");
         });
 
-        HashSet<Throwable> exceptions = new HashSet<>();
+        HashMap<Thread, Throwable> exceptions = new HashMap<>();
 
         Thread.UncaughtExceptionHandler handler = new Thread.UncaughtExceptionHandler() {
             @Override
             public void uncaughtException(Thread thread, Throwable throwable) {
-                exceptions.add(throwable);
+                exceptions.put(thread, throwable);
 
             }
         };
@@ -237,10 +238,8 @@ class AssertTest {
             throw new RuntimeException(e);
         }
 
-        String msg = "";
-        for (Throwable exception : exceptions) {
-            msg += exception.getMessage();
-        }
+        String msg = exceptions.get(thread1).getMessage();
+        msg += exceptions.get(thread2).getMessage();
 
         assertEquals("Assertion failures in thread Thread-0 : \n" +
                 "\n" +
@@ -250,6 +249,7 @@ class AssertTest {
                 "Expecting 7 to an instance of java.lang.Class , but it is an instance of (java.lang.Integer)\n" +
                 "Expecting value (7) to be null ()\n" +
                 "Expecting value (7) to be 10 ()", msg);
+
 
     }
 
