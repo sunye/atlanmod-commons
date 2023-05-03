@@ -6,9 +6,8 @@ import java.awt.*;
 import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.atlanmod.commons.assertions.Assertion.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 class AssertTest {
 
@@ -216,6 +215,18 @@ class AssertTest {
             System.out.println("thread2");
         });
 
+        HashSet<Throwable> exceptions = new HashSet<>();
+
+        Thread.UncaughtExceptionHandler handler = new Thread.UncaughtExceptionHandler() {
+            @Override
+            public void uncaughtException(Thread thread, Throwable throwable) {
+                exceptions.add(throwable);
+
+            }
+        };
+
+        thread1.setUncaughtExceptionHandler(handler);
+        thread2.setUncaughtExceptionHandler(handler);
 
         thread1.start();
         thread2.start();
@@ -225,6 +236,21 @@ class AssertTest {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+
+        String msg = "";
+        for (Throwable exception : exceptions) {
+            msg += exception.getMessage();
+        }
+
+        assertEquals("Assertion failures in thread Thread-0 : \n" +
+                "\n" +
+                "Expecting value (7) to be null ()\n" +
+                "Expecting value (7) to be 10 ()Assertion failures in thread Thread-1 : \n" +
+                "\n" +
+                "Expecting 7 to an instance of java.lang.Class , but it is an instance of (java.lang.Integer)\n" +
+                "Expecting value (7) to be null ()\n" +
+                "Expecting value (7) to be 10 ()", msg);
+
     }
 
 
