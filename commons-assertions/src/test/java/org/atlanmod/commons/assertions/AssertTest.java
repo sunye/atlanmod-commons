@@ -241,10 +241,10 @@ class AssertTest {
         String msg = exceptions.get(thread1).getMessage();
         msg += exceptions.get(thread2).getMessage();
 
-        assertEquals("Assertion failures in thread Thread-0 : \n" +
+        assertEquals("Assertion failures in thread " + thread1.getName() + " : \n" +
                 "\n" +
                 "Expecting value (7) to be null ()\n" +
-                "Expecting value (7) to be 10 ()Assertion failures in thread Thread-1 : \n" +
+                "Expecting value (7) to be 10 ()Assertion failures in thread " + thread2.getName() + " : \n" +
                 "\n" +
                 "Expecting 7 to an instance of java.lang.Class , but it is an instance of (java.lang.Integer)\n" +
                 "Expecting value (7) to be null ()\n" +
