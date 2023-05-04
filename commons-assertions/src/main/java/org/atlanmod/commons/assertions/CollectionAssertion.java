@@ -95,7 +95,8 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
     }
 
 
-    private Myself me() {
+    @Override
+    Myself me() {
         return (Myself) this;
     }
 }

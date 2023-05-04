@@ -102,8 +102,8 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
         return me();
     }
 
-
-    private Myself me() {
+    @Override
+    Myself me() {
         return (Myself) this;
     }
 }

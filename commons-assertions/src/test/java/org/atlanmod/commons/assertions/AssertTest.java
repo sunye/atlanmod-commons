@@ -254,4 +254,12 @@ class AssertTest {
     }
 
 
+    @Test
+    public void test() {
+        HashSet<String> hs = new HashSet<String>();
+
+        System.out.println(assertThat(hs).isNotNull().getClass());
+    }
+
+
 }

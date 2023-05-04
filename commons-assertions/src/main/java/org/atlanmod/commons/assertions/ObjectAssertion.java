@@ -2,7 +2,7 @@ package org.atlanmod.commons.assertions;
 
 import java.util.Objects;
 
-public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertion implements ObjectAssertionInterface<Myself, T> {
+public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertion {
 
     private T value;
 
@@ -23,7 +23,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     /**
      * Assert that actual is not null
      */
-    @Override
+
     public Myself isNotNull() {
         if (Objects.isNull(value)) {
             check = false;
@@ -36,7 +36,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     /**
      * Assert that actual is null
      */
-    @Override
+
     public Myself isNull() {
         if (Objects.nonNull(value)) {
             check = false;
@@ -51,7 +51,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
      *
      * @param expected A class (get by using {type}.class; for example: Integer.class)
      */
-    @Override
+
     public Myself isInstanceOf(Class<T> expected) {
         if (!Objects.equals(value.getClass(), expected)) {
             check = false;
@@ -66,7 +66,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
      *
      * @param other
      */
-    @Override
+
     public Myself isSameInstanceAs(T other) {
         if (value != other) {
             check = false;
@@ -81,7 +81,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
      *
      * @param expected
      */
-    @Override
+
     public Myself isEqualTo(T expected) {
         if (!value.equals(expected)) {
             check = false;
@@ -96,7 +96,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
      *
      * @param expected
      */
-    @Override
+
     public Myself isNotEqualTo(T expected) {
         if (value.equals(expected)) {
             check = false;
@@ -107,7 +107,8 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     }
 
 
-    private Myself me() {
+    Myself me() {
         return (Myself) this;
     }
+
 }
