@@ -2,14 +2,12 @@ package org.atlanmod.commons.assertions;
 
 import java.util.Collection;
 
-public class CollectionAssertion<Myself extends CollectionAssertion, T extends Collection> extends ObjectAssertion<Myself, T> {
+public class CollectionAssertion<Myself extends CollectionAssertion, T extends Collection>
+        extends ObjectAssertion<Myself, T> {
 
-
-    private T value;
 
     private CollectionAssertion(T actual) {
         super(actual);
-        value = actual;
     }
 
 
@@ -94,9 +92,4 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
         return me();
     }
 
-
-    @Override
-    Myself me() {
-        return (Myself) this;
-    }
 }

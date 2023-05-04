@@ -2,9 +2,10 @@ package org.atlanmod.commons.assertions;
 
 import java.util.Objects;
 
-public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertion {
+public class ObjectAssertion<Myself extends ObjectAssertion, T>
+        extends Assertion {
 
-    private T value;
+    final T value;
 
     ObjectAssertion(T obj) {
         super();

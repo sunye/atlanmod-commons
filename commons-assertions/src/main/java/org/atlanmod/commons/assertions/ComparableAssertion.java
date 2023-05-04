@@ -1,12 +1,12 @@
 package org.atlanmod.commons.assertions;
 
-public class ComparableAssertion<Myself extends ComparableAssertion, T extends Comparable> extends ObjectAssertion<Myself, T> {
+@SuppressWarnings("PMD.GenericsNaming")
+public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends Comparable>
+        extends ObjectAssertion<YOURSELF, T> {
 
-    private T value;
 
     ComparableAssertion(T actual) {
         super(actual);
-        value = actual;
     }
 
     static ComparableAssertion comparableAssertThat(Comparable<?> actual) {
@@ -19,7 +19,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
      *
      * @param other
      */
-    public Myself isGreaterThan(Comparable other) {
+    public YOURSELF isGreaterThan(Comparable other) {
         if (value.compareTo(other) <= 0) {
             check = false;
             message += String.format("\nExpecting value (%s) to be strictly greater than %s (%s)", value, other, "");
@@ -34,7 +34,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
      *
      * @param other
      */
-    public Myself isLessThan(Comparable other) {
+    public YOURSELF isLessThan(Comparable other) {
         if (value.compareTo(other) >= 0) {
             check = false;
             message += String.format("\nExpecting value (%s) to be strictly less than %s (%s)", value, other, "");
@@ -49,7 +49,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
      *
      * @param other
      */
-    public Myself isGreaterOrEqualTo(Comparable other) {
+    public YOURSELF isGreaterOrEqualTo(Comparable other) {
         if (value.compareTo(other) < 0) {
             check = false;
             message += String.format("\nExpecting value (%s) to be greater or equal to %s (%s)", value, other, "");
@@ -64,7 +64,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
      *
      * @param other
      */
-    public Myself isLessOrEqualTo(Comparable other) {
+    public YOURSELF isLessOrEqualTo(Comparable other) {
         if (value.compareTo(other) > 0) {
             check = false;
             message += String.format("\nExpecting value (%s) to be less or equal to %s (%s)", value, other, "");
@@ -78,7 +78,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
      * @param lowerBound lower bound of the range
      * @param upperBound upper bound of the range
      */
-    public Myself isIn(Comparable lowerBound, Comparable upperBound) {
+    public YOURSELF isIn(Comparable lowerBound, Comparable upperBound) {
         if ((value.compareTo(lowerBound) < 0) && (value.compareTo(upperBound) > 0)) {
             check = false;
             message += String.format("\nExpecting value (%s) to be between %s and %s", value, lowerBound, upperBound);
@@ -93,7 +93,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
      * @param lowerBound lower bound of the range
      * @param upperBound upper bound of the range
      */
-    public Myself isNotIn(Comparable lowerBound, Comparable upperBound) {
+    public YOURSELF isNotIn(Comparable lowerBound, Comparable upperBound) {
         if ((value.compareTo(lowerBound) > 0) && (value.compareTo(upperBound) < 0)) {
             check = false;
             message += String.format("\nExpecting value (%s) to not be between %s and %s", value, lowerBound, upperBound);
@@ -102,8 +102,4 @@ public class ComparableAssertion<Myself extends ComparableAssertion, T extends C
         return me();
     }
 
-    @Override
-    Myself me() {
-        return (Myself) this;
-    }
 }

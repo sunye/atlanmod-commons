@@ -7,8 +7,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
 
+import static org.atlanmod.commons.Preconditions.requireThat;
+
 import static org.atlanmod.commons.assertions.Assertion.*;
 import static org.junit.jupiter.api.Assertions.*;
+
 
 class AssertTest {
 
@@ -257,8 +260,7 @@ class AssertTest {
     @Test
     public void test() {
         HashSet<String> hs = new HashSet<String>();
-
-        System.out.println(assertThat(hs).isNotNull().getClass());
+        System.out.println(assertThat(hs).doesNotContain(10).isEmpty().isNotNull().getClass());
     }
 
 
