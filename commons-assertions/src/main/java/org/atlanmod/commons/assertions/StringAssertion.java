@@ -27,7 +27,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual contains substring
      *
-     * @param substring
+     * @param substring the substring that actual should contain
      */
     public StringAssertion contains(String substring) {
         if (!value.contains(substring)) {
@@ -42,7 +42,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual does not contain substring
      *
-     * @param substring
+     * @param substring the substring that actual should not contain
      */
     public StringAssertion doesNotcontain(String substring) {
         if (value.contains(substring)) {
@@ -57,7 +57,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual starts with start
      *
-     * @param start
+     * @param start the substring actual should start with
      */
     public StringAssertion startsWith(String start) {
         if (!value.startsWith(start)) {
@@ -70,7 +70,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual ends with end
      *
-     * @param end
+     * @param end the substring actual should end with
      */
     public StringAssertion endsWith(String end) {
         if (!value.endsWith(end)) {
@@ -83,7 +83,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual does not start with start
      *
-     * @param start
+     * @param start the substring actual should not start with
      */
     public StringAssertion doesNotStartWith(String start) {
         if (value.startsWith(start)) {
@@ -97,7 +97,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual does not end with end
      *
-     * @param end
+     * @param end the substring actual should not end with
      */
     public StringAssertion doesNotEndWith(String end) {
         if (value.endsWith(end)) {
@@ -111,7 +111,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual matches the regularExpression
      *
-     * @param regularExpression
+     * @param regularExpression the regular expression actual should match with
      */
     public StringAssertion matches(Pattern regularExpression) {
         if (!regularExpression.matcher(value).matches()) {
@@ -126,7 +126,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual matches the regularExpression
      *
-     * @param regularExpression
+     * @param regularExpression the regular expression actual should match with
      */
     public StringAssertion matches(String regularExpression) {
         return matches(Pattern.compile(regularExpression));
@@ -135,7 +135,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual does not match the regularExpression
      *
-     * @param regularExpression
+     * @param regularExpression the regular expression actual should not match with
      */
     public StringAssertion doesNotMatch(Pattern regularExpression) {
         if (regularExpression.matcher(value).matches()) {
@@ -150,7 +150,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual does not match the regularExpression
      *
-     * @param regularExpression
+     * @param regularExpression the regular expression actual should not match with
      */
     public StringAssertion doesNotMatch(String regularExpression) {
         return doesNotMatch(Pattern.compile(regularExpression));
@@ -183,7 +183,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual is of length length
      *
-     * @param length
+     * @param length the length actual should be
      */
     public StringAssertion hasLength(int length) {
         if (value.length() != length) {
@@ -198,7 +198,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual is of length length
      *
-     * @param length
+     * @param length the length actual should be
      */
     public StringAssertion hasLength(long length) {
         if (value.length() != length) {
@@ -213,7 +213,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual is not of length length
      *
-     * @param length
+     * @param length the length actual should not be
      */
     public StringAssertion doesNotHaveLength(int length) {
         if (value.length() == length) {
@@ -228,7 +228,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     /**
      * Assert that actual is not of length length
      *
-     * @param length
+     * @param length the length actual should not be
      */
     public StringAssertion doesNotHaveLength(long length) {
         if (value.length() == length) {
