@@ -37,7 +37,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     /**
      * Sets a tolerance for equality
      *
-     * @param tolerance
+     * @param tolerance the tolerance to be used
      */
     @Override
     public DoubleAssertionInterface usingToleranceOf(double tolerance) {
@@ -48,7 +48,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     /**
      * Assert that actual and expected are equal, within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param expected
+     * @param expected the double actual should be equal to
      */
     @Override
     public DoubleAssertionInterface isEqualTo(double expected) {
@@ -64,7 +64,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     /**
      * Assert that actual and expected are not equal, within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param expected
+     * @param expected the double actual should not be equal to
      */
     @Override
     public DoubleAssertionInterface isNotEqualTo(double expected) {
@@ -80,7 +80,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     /**
      * Assert that actual is strictly greater than other
      *
-     * @param other
+     * @param other the double actual should be strictly greater than
      */
     @Override
     public DoubleAssertionInterface isGreaterThan(double other) {
@@ -96,7 +96,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     /**
      * Assert that actual is strictly less than other
      *
-     * @param other
+     * @param other the double actual should be strictly lesser than
      */
     @Override
     public DoubleAssertionInterface isLessThan(double other) {
@@ -112,7 +112,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     /**
      * Assert that actual is greater or equal to other within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param other
+     * @param other the double actual should be greater or equal to
      */
     @Override
     public DoubleAssertionInterface isGreaterOrEqualTo(double other) {
@@ -128,7 +128,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     /**
      * Assert that actual is less or equal to other within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param other
+     * @param other the double actual should be lesser or equal to
      */
     @Override
     public DoubleAssertionInterface isLessOrEqualTo(double other) {
