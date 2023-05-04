@@ -1,0 +1,113 @@
+package org.atlanmod.commons.assertions;
+
+import java.util.regex.Pattern;
+
+public class StringAssertionNoCase extends StringAssertion {
+
+    private String value;
+
+    StringAssertionNoCase(String str) {
+        super(str);
+        value = str.toLowerCase();
+    }
+
+    /**
+     * Assert that actual contains substring; ignoring case
+     *
+     * @param substring
+     */
+    @Override
+    public StringAssertion contains(String substring) {
+        return super.contains(substring.toLowerCase());
+    }
+
+    /**
+     * Assert that actual does not contain substring; ignoring case
+     *
+     * @param substring
+     */
+    @Override
+    public StringAssertion doesNotcontain(String substring) {
+        return super.doesNotcontain(substring.toLowerCase());
+    }
+
+    /**
+     * Assert that actual starts with start; ignoring case
+     *
+     * @param start
+     */
+    @Override
+    public StringAssertion startsWith(String start) {
+        return super.startsWith(start.toLowerCase());
+    }
+
+    /**
+     * Assert that actual ends with end; ignoring case
+     *
+     * @param end
+     */
+    @Override
+    public StringAssertion endsWith(String end) {
+        return super.endsWith(end.toLowerCase());
+    }
+
+    /**
+     * Assert that actual does not start with start; ignoring case
+     *
+     * @param start
+     */
+    @Override
+    public StringAssertion doesNotStartWith(String start) {
+        return super.doesNotStartWith(start.toLowerCase());
+    }
+
+    /**
+     * Assert that actual does not end with end; ignoring case
+     *
+     * @param end
+     */
+    @Override
+    public StringAssertion doesNotEndWith(String end) {
+        return super.doesNotEndWith(end.toLowerCase());
+    }
+
+    /**
+     * Assert that actual matches the regularExpression; ignoring case
+     *
+     * @param regularExpression
+     */
+    @Override
+    public StringAssertion matches(Pattern regularExpression) {
+        return super.matches(Pattern.compile(regularExpression.toString().toLowerCase()));
+    }
+
+    /**
+     * Assert that actual matches the regularExpression; ignoring case
+     *
+     * @param regularExpression
+     */
+    @Override
+    public StringAssertion matches(String regularExpression) {
+        return super.matches(regularExpression.toLowerCase());
+    }
+
+    /**
+     * Assert that actual does not match the regularExpression; ignoring case
+     *
+     * @param regularExpression
+     */
+    @Override
+    public StringAssertion doesNotMatch(Pattern regularExpression) {
+        return super.doesNotMatch(Pattern.compile(regularExpression.toString().toLowerCase()));
+    }
+
+    /**
+     * Assert that actual does not match the regularExpression; ignoring case
+     *
+     * @param regularExpression
+     */
+    @Override
+    public StringAssertion doesNotMatch(String regularExpression) {
+        return super.doesNotMatch(regularExpression.toLowerCase());
+    }
+}

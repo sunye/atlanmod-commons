@@ -1,0 +1,177 @@
+package org.atlanmod.commons.assertions;
+
+public class DoubleAssertion extends Assertion implements DoubleAssertionInterface {
+
+
+    private double value;
+    private double tolerance;
+
+    /**
+     * Compares actual and expected, returns true if they are equal or within a tolerance
+     *
+     * @param actual
+     * @param expected
+     * @return boolean, true if within tolerance, false otherwise
+     */
+    private boolean thresholdCompare(double actual, double expected) {
+        if (tolerance == 0.0) {
+            return actual == expected;
+        } else {
+            return (Math.abs(actual - expected) < tolerance);
+        }
+    }
+
+
+    private DoubleAssertion(double actual) {
+        super();
+        value = actual;
+        tolerance = 0.0;
+    }
+
+    public static DoubleAssertion doubleAssertThat(double actual) {
+        new DoubleAssertion(actual);
+        return (DoubleAssertion) assertion();
+    }
+
+
+    /**
+     * Sets a tolerance for equality
+     *
+     * @param tolerance
+     */
+    @Override
+    public DoubleAssertionInterface usingToleranceOf(double tolerance) {
+        this.tolerance = tolerance;
+        return this;
+    }
+
+    /**
+     * Assert that actual and expected are equal, within the set tolerance; or no tolerance if tolerance has not been set
+     *
+     * @param expected
+     */
+    @Override
+    public DoubleAssertionInterface isEqualTo(double expected) {
+        if (!thresholdCompare(value, expected)) {
+            check = false;
+            message += String.format(PATTERN, value, expected, ("within tolerance : " + tolerance));
+        }
+
+
+        return this;
+    }
+
+    /**
+     * Assert that actual and expected are not equal, within the set tolerance; or no tolerance if tolerance has not been set
+     *
+     * @param expected
+     */
+    @Override
+    public DoubleAssertionInterface isNotEqualTo(double expected) {
+        if (thresholdCompare(value, expected)) {
+            check = false;
+            message += String.format(PATTERNFALSE, value, expected, ("within tolerance : " + tolerance));
+        }
+
+
+        return this;
+    }
+
+    /**
+     * Assert that actual is strictly greater than other
+     *
+     * @param other
+     */
+    @Override
+    public DoubleAssertionInterface isGreaterThan(double other) {
+        if (!(value > other)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to greater than %s (%s)", value, other, "");
+        }
+
+
+        return this;
+    }
+
+    /**
+     * Assert that actual is strictly less than other
+     *
+     * @param other
+     */
+    @Override
+    public DoubleAssertionInterface isLessThan(double other) {
+        if (!(value < other)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to less than %s (%s)", value, other, "");
+        }
+
+
+        return this;
+    }
+
+    /**
+     * Assert that actual is greater or equal to other within the set tolerance; or no tolerance if tolerance has not been set
+     *
+     * @param other
+     */
+    @Override
+    public DoubleAssertionInterface isGreaterOrEqualTo(double other) {
+        if (!(value > other || thresholdCompare(value, other))) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to greater or equal to %s (%s)", value, other, "");
+        }
+
+
+        return this;
+    }
+
+    /**
+     * Assert that actual is less or equal to other within the set tolerance; or no tolerance if tolerance has not been set
+     *
+     * @param other
+     */
+    @Override
+    public DoubleAssertionInterface isLessOrEqualTo(double other) {
+        if (!(value < other || thresholdCompare(value, other))) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to less or equal to %s (%s)", value, other, "");
+        }
+
+
+        return this;
+    }
+
+    /**
+     * Assert that actual is in a range
+     *
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
+     */
+    @Override
+    public DoubleAssertionInterface isIn(double lowerBound, double upperBound) {
+        if (!(value > lowerBound && value < upperBound)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to be between $s and $s", value, lowerBound, upperBound);
+        }
+
+
+        return this;
+    }
+
+    /**
+     * Assert that actual is not in a range
+     *
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
+     */
+    @Override
+    public DoubleAssertionInterface isNotIn(double lowerBound, double upperBound) {
+        if ((value > lowerBound && value < upperBound)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) not to be between $s and $s", value, lowerBound, upperBound);
+        }
+
+
+        return this;
+    }
+}
