@@ -64,7 +64,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     /**
      * Asserts that actual and other are the same object
      *
-     * @param other
+     * @param other the object actual should be the same as
      */
 
     public Myself isSameInstanceAs(T other) {
@@ -79,7 +79,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     /**
      * Asserts that actual and expected are equal, using the .equals method of actual
      *
-     * @param expected
+     * @param expected the object actual should be equal to
      */
 
     public Myself isEqualTo(T expected) {
@@ -94,7 +94,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T> extends Assertio
     /**
      * Asserts that actual and expected are equal, using the .equals method of actual
      *
-     * @param expected
+     * @param expected the object actual should not be equal to
      */
 
     public Myself isNotEqualTo(T expected) {
