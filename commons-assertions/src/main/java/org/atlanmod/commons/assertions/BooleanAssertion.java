@@ -9,7 +9,7 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
     /**
      * The actual value of the boolean variable being asserted.
      */
-    private boolean value;
+    private boolean expression;
 
     /**
      * Constructs a new BooleanAssertion object with the specified actual value.
@@ -18,7 +18,7 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
      */
     private BooleanAssertion(boolean actual) {
         super();
-        value = actual;
+        expression = actual;
     }
 
     /**
@@ -39,9 +39,9 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
      */
     @Override
     public BooleanAssertion isTrue() {
-        if (value != true) {
+        if (expression != true) {
             check = false;
-            message += String.format(PATTERN, value, true, "");
+            message += String.format(PATTERN, expression, true, "");
         }
 
         return this;
@@ -54,9 +54,9 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
      */
     @Override
     public BooleanAssertion isFalse() {
-        if (value == true) {
+        if (expression == true) {
             check = false;
-            message += String.format(PATTERN, value, false, "");
+            message += String.format(PATTERN, expression, false, "");
         }
 
         return this;
