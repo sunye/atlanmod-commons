@@ -35,7 +35,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Sets a tolerance for equality
      *
-     * @param tolerance
+     * @param tolerance the tolerance to be used
      */
     @Override
     public FloatAssertionInterface usingToleranceOf(float tolerance) {
@@ -46,7 +46,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Assert that actual and expected are equal, within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param expected
+     * @param expected the float actual should be equal to
      */
     @Override
     public FloatAssertionInterface isEqualTo(float expected) {
@@ -62,7 +62,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Assert that actual and expected are not equal, within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param expected
+     * @param expected the float actual should not be equal to
      */
     @Override
     public FloatAssertionInterface isNotEqualTo(float expected) {
@@ -78,7 +78,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Assert that actual is strictly greater than other
      *
-     * @param other
+     * @param other  the float actual should be strictly greater than
      */
     @Override
     public FloatAssertionInterface isGreaterThan(float other) {
@@ -94,7 +94,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Assert that actual is strictly less than other
      *
-     * @param other
+     * @param other the float actual should be strictly lesser than
      */
     @Override
     public FloatAssertionInterface isLessThan(float other) {
@@ -110,7 +110,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Assert that actual is greater or equal to other within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param other
+     * @param other the float actual should be greater or equal to
      */
     @Override
     public FloatAssertionInterface isGreaterOrEqualTo(float other) {
@@ -126,7 +126,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Assert that actual is greater or equal to other within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param other
+     * @param other the float actual should be lesser or equal to
      */
     @Override
     public FloatAssertionInterface isLessOrEqualTo(float other) {
