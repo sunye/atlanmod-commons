@@ -5,11 +5,11 @@ import java.util.Objects;
 public class ObjectAssertion<Myself extends ObjectAssertion, T>
         extends Assertion {
 
-    final T value;
+    final T actualValue;
 
     ObjectAssertion(T obj) {
         super();
-        value = obj;
+        actualValue = obj;
     }
 
     public static ObjectAssertion ObjectAssertThat(Object actual) {
@@ -26,7 +26,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
      */
 
     public Myself isNotNull() {
-        if (Objects.isNull(value)) {
+        if (Objects.isNull(actualValue)) {
             check = false;
             message += String.format(PATTERN, "null", "non null", "");
         }
@@ -39,9 +39,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
      */
 
     public Myself isNull() {
-        if (Objects.nonNull(value)) {
+        if (Objects.nonNull(actualValue)) {
             check = false;
-            message += String.format(PATTERN, value, "null", "");
+            message += String.format(PATTERN, actualValue, "null", "");
         }
 
         return me();
@@ -54,9 +54,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
      */
 
     public Myself isInstanceOf(Class<T> expected) {
-        if (!Objects.equals(value.getClass(), expected)) {
+        if (!Objects.equals(actualValue.getClass(), expected)) {
             check = false;
-            message += String.format("\nExpecting %s to an instance of %s , but it is an instance of (%s)", value, expected.getClass().getName(), value.getClass().getName());
+            message += String.format("\nExpecting %s to an instance of %s , but it is an instance of (%s)", actualValue, expected.getClass().getName(), actualValue.getClass().getName());
         }
 
         return me();
@@ -69,9 +69,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
      */
 
     public Myself isSameInstanceAs(T other) {
-        if (value != other) {
+        if (actualValue != other) {
             check = false;
-            message += String.format(PATTERN, value, other, "");
+            message += String.format(PATTERN, actualValue, other, "");
         }
 
         return me();
@@ -84,9 +84,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
      */
 
     public Myself isEqualTo(T expected) {
-        if (!value.equals(expected)) {
+        if (!actualValue.equals(expected)) {
             check = false;
-            message += String.format(PATTERN, value, expected, "");
+            message += String.format(PATTERN, actualValue, expected, "");
         }
 
         return me();
@@ -99,9 +99,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
      */
 
     public Myself isNotEqualTo(T expected) {
-        if (value.equals(expected)) {
+        if (actualValue.equals(expected)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be different than %s (%s)", value, expected, "");
+            message += String.format("\nExpecting value (%s) to be different than %s (%s)", actualValue, expected, "");
         }
 
         return me();

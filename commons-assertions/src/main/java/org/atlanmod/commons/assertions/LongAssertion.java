@@ -19,7 +19,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     /**
      * Assert that actual is equal to expected
      *
-     * @param expected
+     * @param expected the long actual should be equal to
      */
     @Override
     public LongAssertionInterface isEqualTo(long expected) {
@@ -33,7 +33,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     /**
      * Assert that actual is not equal to expected
      *
-     * @param expected
+     * @param expected the long actual should not be equal to
      */
     @Override
     public LongAssertionInterface isNotEqualTo(long expected) {
@@ -48,7 +48,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     /**
      * Assert that actual is strictly greater than other
      *
-     * @param other
+     * @param other the long actual should be strictly greater than
      */
     @Override
     public LongAssertionInterface isGreaterThan(long other) {
@@ -62,7 +62,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     /**
      * Assert that actual is strictly less than other
      *
-     * @param other
+     * @param other the long actual should be strictly lesser than
      */
     @Override
     public LongAssertionInterface isLessThan(long other) {
@@ -76,7 +76,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     /**
      * Assert that actual is greater or equal to other
      *
-     * @param other
+     * @param other the long actual should be greater or equal to
      */
     @Override
     public LongAssertionInterface isGreaterOrEqualThan(long other) {
@@ -90,7 +90,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     /**
      * Assert that actual is less or equal to other
      *
-     * @param other
+     * @param other the long actual should be lesser or equal to
      */
     @Override
     public LongAssertionInterface isLessOrEqualThan(long other) {

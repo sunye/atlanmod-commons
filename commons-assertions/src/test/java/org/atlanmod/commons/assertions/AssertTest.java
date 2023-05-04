@@ -12,9 +12,22 @@ import static org.atlanmod.commons.Preconditions.requireThat;
 import static org.atlanmod.commons.assertions.Assertion.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * This class contains tests for the Assertion classes and its various methods.
+ * It tests the Assertion class for different types of data such as boolean, collections, comparable, double, float, int, long, object, and string.
+ * It also tests the Assertion class for multi-threading scenarios.
+ *
+ * @author naomod
+ */
 
 class AssertTest {
 
+    /**
+     * Tests the Assertion class constructor and its `check` and `message` methods.
+     * <p>
+     * It checks that a new Assertion object is created successfully and that its `check` method returns true.
+     * It also checks that the `message` method returns the expected message when called on a new Assertion object.
+     */
     @Test
     public void AssertionTest() {
 
@@ -24,6 +37,12 @@ class AssertTest {
 
     }
 
+    /**
+     * Tests the Assertion class for boolean data.
+     * <p>
+     * It checks that the `isTrue` method returns true when called on a `true` boolean value.
+     * It also checks that the `isFalse` method returns true when called on a `false` boolean value.
+     */
     @Test
     public void BooleanAssertionTest() {
         assertTrue(assertThat(true).isTrue().check());
@@ -31,6 +50,17 @@ class AssertTest {
 
     }
 
+
+    /**
+     * Tests the Assertion class for collection data.
+     * <p>
+     * It checks that the `contains` method returns true when called on a collection that contains the specified element.
+     * It also checks that the `doesNotContain` method returns true when called on a collection that does not contain the specified element.
+     * It checks that the `isNotEmpty` method returns true when called on a non-empty collection.
+     * It checks that the `contains` method returns true when called on a collection that contains all the elements of another collection.
+     * It checks that the `doesNotContain` method returns true when called on a collection that does not contain any of the elements of another collection.
+     * It checks that the `isEmpty` method returns true when called on an empty collection.
+     */
     @Test
     public void CollectionAssertionTest() {
         HashSet<Integer> set;
@@ -55,6 +85,14 @@ class AssertTest {
 
     }
 
+    /**
+     * Tests the Assertion class for comparable data.
+     * <p>
+     * It checks that the `isGreaterThan` method returns true when called on a value greater than the specified value.
+     * It checks that the `isGreaterThanOrEqualTo` method returns true when called on a value greater than or equal to the specified value.
+     * It checks that the `isLessThan` method returns true when called on a value less than the specified value.
+     * It checks that the `isLessThanOrEqualTo` method returns true when called on a value less than or equal to the specified value.
+     */
     @Test
     public void ComparableAssertionTest() {
         Integer i = 1;
@@ -73,6 +111,18 @@ class AssertTest {
 
     }
 
+    /**
+     * Tests the Assertion class for double data.
+     * <p>
+     * It checks that the `isEqualTo` method returns true when called on two double values that are equal within a certain tolerance.
+     * It checks that the `isNotEqualTo` method returns true when called on two double values that are not equal within a certain tolerance.
+     * It checks that the `isCloseTo` method returns true when called on a double value that is close to the specified value within a certain tolerance.
+     * It checks that the `isNotCloseTo` method returns true when called on a double value that is not close to the specified value within a certain tolerance.
+     * It checks that the `isGreaterThan` method returns true when called on a double value greater than the specified value.
+     * It checks that the `isGreaterThanOrEqualTo` method returns true when called on a double value greater than or equal to the specified value.
+     * It checks that the `isLessThan` method returns true when called on a double value less than the specified value.
+     * It checks that the `isLessThanOrEqualTo` method returns true when called on a double value less than or equal to the specified value.
+     */
     @Test
     public void DoubleAssertionTest() {
         double i = 1.0;
@@ -93,6 +143,18 @@ class AssertTest {
 
     }
 
+    /**
+     * Tests the Assertion class for float data.
+     * <p>
+     * It checks that the `isEqualTo` method returns true when called on two float values that are equal within a certain tolerance.
+     * It checks that the `isNotEqualTo` method returns true when called on two float values that are not equal within a certain tolerance.
+     * It checks that the `isCloseTo` method returns true when called on a float value that is close to the specified value within a certain tolerance.
+     * It checks that the `isNotCloseTo` method returns true when called on a float value that is not close to the specified value within a certain tolerance.
+     * It checks that the `isGreaterThan` method returns true when called on a float value greater than the specified value.
+     * It checks that the `isGreaterThanOrEqualTo` method returns true when called on a float value greater than or equal to the specified value.
+     * It checks that the `isLessThan` method returns true when called on a float value less than the specified value.
+     * It checks that the `isLessThanOrEqualTo` method returns true when called on a float value less than or equal to the specified value.
+     */
     @Test
     public void FloatAssertionTest() {
         float i = 1.0f;
@@ -113,6 +175,16 @@ class AssertTest {
 
     }
 
+    /**
+     * Tests the Assertion class for integer data.
+     * <p>
+     * It checks that the `isEqualTo` method returns true when called on two integer values that are equal.
+     * It checks that the `isNotEqualTo` method returns true when called on two integer values that are not equal.
+     * It checks that the `isGreaterThan` method returns true when called on an integer value greater than the specified value.
+     * It checks that the `isGreaterThanOrEqualTo` method returns true when called on an integer value greater than or equal to the specified value.
+     * It checks that the `isLessThan` method returns true when called on an integer value less than the specified value.
+     * It checks that the `isLessThanOrEqualTo` method returns true when called on an integer value less than or equal to the specified value.
+     */
     @Test
     public void IntAssertionTest() {
         int i = 1;
@@ -129,6 +201,16 @@ class AssertTest {
         assertTrue(assertThat(i).isNotIn(-10, -5).check());
     }
 
+    /**
+     * Tests the Assertion class for long integer data.
+     * <p>
+     * It checks that the `isEqualTo` method returns true when called on two long integer values that are equal.
+     * It checks that the `isNotEqualTo` method returns true when called on two long integer values that are not equal.
+     * It checks that the `isGreaterThan` method returns true when called on a long integer value greater than the specified value.
+     * It checks that the `isGreaterThanOrEqualTo` method returns true when called on a long integer value greater than or equal to the specified value.
+     * It checks that the `isLessThan` method returns true when called on a long integer value less than the specified value.
+     * It checks that the `isLessThanOrEqualTo` method returns true when called on a long integer value less than or equal to the specified value.
+     */
     @Test
     public void LongAssertionTest() {
         long i = 1;
@@ -145,6 +227,14 @@ class AssertTest {
         assertTrue(assertThat(i).isNotIn(-10, -5).check());
     }
 
+    /**
+     * Tests the Assertion class for object data.
+     * <p>
+     * It checks that the `isEqualTo` method returns true when called on two objects that are equal.
+     * It checks that the `isNotEqualTo` method returns true when called on two objects that are not equal.
+     * It checks that the `isNull` method returns true when called on a null object.
+     * It checks that the `isNotNull` method returns true when called on a non-null object.
+     */
     @Test
     public void ObjectAssertionTest() {
         Color obj1 = new Color(28, 121, 212);
@@ -197,6 +287,19 @@ class AssertTest {
 
     }
 
+
+    /**
+     * Tests the Assertion class for string data.
+     * <p>
+     * It checks that the `isEqualTo` method returns true when called on two strings that are equal.
+     * It checks that the `isNotEqualTo` method returns true when called on two strings that are not equal.
+     * It checks that the `contains` method returns true when called on a string that contains the specified substring.
+     * It checks that the `doesNotContain` method returns true when called on a string that does not contain the specified substring.
+     * It checks that the `startsWith` method returns true when called on a string that starts with the specified prefix.
+     * It checks that the `endsWith` method returns true when called on a string that ends with the specified suffix.
+     * It checks that the `isNullOrEmpty` method returns true when called on a null or empty string.
+     * It checks that the `isNotNullOrEmpty` method returns true when called on a non-null and non-empty string.
+     */
     @Test
     public void threadTest() {
         Thread thread1 = new Thread(() -> {
@@ -256,7 +359,15 @@ class AssertTest {
 
     }
 
-
+    /**
+     * This method tests the functionality of the `assertThat` method.
+     * <p>
+     * It creates a new `HashSet` object and passes it to the `assertThat` method.
+     * It checks that the `isNotNull` method returns a non-null object.
+     * It checks that the `getClass` method returns the expected class of the object.
+     *
+     * @throws Exception if an error occurs during testing
+     */
     @Test
     public void test() {
         HashSet<String> hs = new HashSet<String>();

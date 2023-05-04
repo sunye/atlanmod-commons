@@ -14,7 +14,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual contains substring; ignoring case
      *
-     * @param substring
+     * @param substring the substring actual should contain
      */
     @Override
     public StringAssertion contains(String substring) {
@@ -24,7 +24,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual does not contain substring; ignoring case
      *
-     * @param substring
+     * @param substring the substring actual should not contain
      */
     @Override
     public StringAssertion doesNotcontain(String substring) {
@@ -34,7 +34,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual starts with start; ignoring case
      *
-     * @param start
+     * @param start the substring actual should start with
      */
     @Override
     public StringAssertion startsWith(String start) {
@@ -44,7 +44,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual ends with end; ignoring case
      *
-     * @param end
+     * @param end the substring actual should end with
      */
     @Override
     public StringAssertion endsWith(String end) {
@@ -54,7 +54,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual does not start with start; ignoring case
      *
-     * @param start
+     * @param start the substring actual should not start with
      */
     @Override
     public StringAssertion doesNotStartWith(String start) {
@@ -64,7 +64,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual does not end with end; ignoring case
      *
-     * @param end
+     * @param end the substring actual should not end with
      */
     @Override
     public StringAssertion doesNotEndWith(String end) {
@@ -74,7 +74,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual matches the regularExpression; ignoring case
      *
-     * @param regularExpression
+     * @param regularExpression the regular expression actual should match with
      */
     @Override
     public StringAssertion matches(Pattern regularExpression) {
@@ -84,7 +84,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual matches the regularExpression; ignoring case
      *
-     * @param regularExpression
+     * @param regularExpression the regular expression actual should match with
      */
     @Override
     public StringAssertion matches(String regularExpression) {
@@ -94,7 +94,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual does not match the regularExpression; ignoring case
      *
-     * @param regularExpression
+     * @param regularExpression the regular expression actual should not match with
      */
     @Override
     public StringAssertion doesNotMatch(Pattern regularExpression) {
@@ -104,7 +104,7 @@ public class StringAssertionNoCase extends StringAssertion {
     /**
      * Assert that actual does not match the regularExpression; ignoring case
      *
-     * @param regularExpression
+     * @param regularExpression the regular expression actual should not match with
      */
     @Override
     public StringAssertion doesNotMatch(String regularExpression) {
