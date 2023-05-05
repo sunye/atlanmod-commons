@@ -1,91 +1,73 @@
 package org.atlanmod.commons.assertions;
 
-/**
- * An interface that provides methods to perform assertions on double values.
- * <p>
- * To create a new instance of this interface, use the {@link #doubleAssertThat(double)} method.
- * <p>
- * To perform an assertion, call one of the methods provided by this interface.
- * Each method returns the same instance of the interface, so you can chain multiple assertions together.
- * <p>
- * To get the result of the assertion, call the {@link AssertionInterface#check()} method.
- * If the assertion fails, you can get a message describing the failure by calling the {@link AssertionInterface#message()} method.
- */
 public interface DoubleAssertionInterface extends AssertionInterface {
 
-    /**
-     * Creates a new instance of {@link DoubleAssertionInterface} to perform assertions on the specified double value.
-     *
-     * @param actual the double value to perform assertions on
-     * @return a new instance of {@link DoubleAssertionInterface}
-     */
     public static DoubleAssertionInterface doubleAssertThat(double actual) {
         return null;
     }
 
     /**
-     * Sets the tolerance to use when comparing the double value to another value.
+     * Sets a tolerance for equality
      *
-     * @param tolerance the tolerance to use
+     * @param tolerance the tolerance to be used
      */
     public DoubleAssertionInterface usingToleranceOf(double tolerance);
 
     /**
-     * Asserts that the double value is equal to the expected value, within the specified tolerance.
+     * Assert that actual and expected are equal, within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param expected the expected value
-     * */
+     * @param expected the double actual should be equal to
+     */
     public DoubleAssertionInterface isEqualTo(double expected);
 
     /**
-     * Asserts that the double value is not equal to the expected value, within the specified tolerance.
+     * Assert that actual and expected are not equal, within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param expected the expected value
+     * @param expected the double actual should not be equal to
      */
-
     public DoubleAssertionInterface isNotEqualTo(double expected);
 
     /**
-     * Asserts that the double value is greater than the specified value.
+     * Assert that actual is strictly greater than other
      *
-     * @param other the value to compare to
+     * @param other the double actual should be strictly greater than
      */
     public DoubleAssertionInterface isGreaterThan(double other);
 
     /**
-     * Asserts that the double value is less than the specified value.
+     * Assert that actual is strictly less than other
      *
-     * @param other the value to compare to
+     * @param other the double actual should be strictly lesser than
      */
     public DoubleAssertionInterface isLessThan(double other);
 
     /**
-     * Asserts that the double value is greater than or equal to the specified value.
+     * Assert that actual is greater or equal to other within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param other the value to compare to
+     * @param other the double actual should be greater or equal to
      */
     public DoubleAssertionInterface isGreaterOrEqualTo(double other);
 
     /**
-     * Asserts that the double value is less than or equal to the specified value.
+     * Assert that actual is less or equal to other within the set tolerance; or no tolerance if tolerance has not been set
      *
-     * @param other the value to compare to
+     * @param other the double actual should be lesser or equal to
      */
     public DoubleAssertionInterface isLessOrEqualTo(double other);
 
     /**
-     * Asserts that the double value is within the specified range.
+     * Assert that actual is in a range
      *
-     * @param lowerBound the lower bound of the range (inclusive)
-     * @param upperBound the upper bound of the range (inclusive)
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
      */
     public DoubleAssertionInterface isIn(double lowerBound, double upperBound);
 
     /**
-     * Asserts that the double value is not within the specified range.
+     * Assert that actual is not in a range
      *
-     * @param lowerBound the lower bound of the range (inclusive)
-     * @param upperBound the upper bound of the range (inclusive)
+     * @param lowerBound lower bound of the range
+     * @param upperBound upper bound of the range
      */
     public DoubleAssertionInterface isNotIn(double lowerBound, double upperBound);
 }
