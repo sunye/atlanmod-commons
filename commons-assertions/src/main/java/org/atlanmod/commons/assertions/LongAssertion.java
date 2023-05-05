@@ -104,14 +104,14 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     /**
      * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
     @Override
-    public LongAssertionInterface isIn(long lowerBound, long upperBound) {
-        if (!(value >= lowerBound && value <= upperBound)) {
+    public LongAssertionInterface isIn(long bound1, long bound2) {
+        if (!((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", value, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
         return this;
     }
@@ -119,14 +119,14 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     /**
      * Assert that actual is not in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
     @Override
-    public LongAssertionInterface isNotIn(long lowerBound, long upperBound) {
-        if ((value >= lowerBound && value <= upperBound)) {
+    public LongAssertionInterface isNotIn(long bound1, long bound2) {
+        if (((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to not be between %s and %s", value, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) to not be between %s and %s", value, bound1, bound2);
         }
 
         return this;

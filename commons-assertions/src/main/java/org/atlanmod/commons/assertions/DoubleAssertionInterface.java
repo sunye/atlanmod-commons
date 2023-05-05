@@ -58,16 +58,16 @@ public interface DoubleAssertionInterface extends AssertionInterface {
     /**
      * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
-    DoubleAssertionInterface isIn(double lowerBound, double upperBound);
+    DoubleAssertionInterface isIn(double bound1, double bound2);
 
     /**
-     * Assert that actual is not in a range
+     * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
-    DoubleAssertionInterface isNotIn(double lowerBound, double upperBound);
+    DoubleAssertionInterface isNotIn(double bound1, double bound2);
 }
