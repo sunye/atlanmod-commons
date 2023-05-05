@@ -72,8 +72,6 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
             check = false;
             message += String.format(PATTERNFALSE, value, expected, ("within tolerance : " + tolerance));
         }
-
-
         return this;
     }
 
@@ -173,5 +171,131 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
 
 
         return this;
+    }
+
+
+    /**
+     * Asserts that the actual value is negative.
+     *
+     * @return this DoubleAssertion object
+     */
+    @Override
+    public DoubleAssertionInterface isNegative() {
+        if (value >= 0) {
+            check = false;
+            message += String.format("\nExpecting double (%f) to be negative",value);
+        }
+        return this;
+
+    }
+
+    /**
+     * Asserts that the specified value is not negative.
+     *
+     * @return this DoubleAssertion object
+     */
+    @Override
+    public DoubleAssertionInterface isNotNegative() {
+        if (value < 0) {
+            check = false;
+            message += String.format("\nExpecting double (%f) to not be negative", value);
+        }
+        return this;
+
+    }
+
+    /**
+     * Asserts that the actual value is NaN (not a number).
+     *
+     * @return this DoubleAssertion object
+     */
+
+    @Override
+    public DoubleAssertionInterface isNaN() {
+        if (!Double.isNaN(value)) {
+            check = false;
+            message += String.format("\nExpecting %f to be NaN", value);
+        }
+        return this;
+
+    }
+
+
+    /**
+     * Asserts that the actual value is not NaN (not a number).
+     *
+     * @return this DoubleAssertion object
+     */
+
+    @Override
+    public DoubleAssertionInterface isNotNaN() {
+        if (Double.isNaN(value)) {
+            check = false;
+            message += String.format("\nExpecting %f to not be NaN", value);
+        }
+        return this;
+
+    }
+
+    /**
+     * Asserts that the actual value is not zero, within the set tolerance; or no tolerance if tolerance has not been set.
+     *
+     * @return this DoubleAssertion object
+     */
+    @Override
+    public DoubleAssertionInterface isNotZero() {
+        if (thresholdCompare(value, 0.0)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to not be zero, within tolerance : %s", value, tolerance);
+        }
+        return this;
+    }
+
+    /**
+     * Asserts that the actual value is not zero, within the set tolerance; or no tolerance if tolerance has not been set.
+     *
+     * @return this DoubleAssertion object
+     */
+    @Override
+    public DoubleAssertionInterface isZero() {
+        if (!thresholdCompare(value, 0.0)) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to be zero, within tolerance : %s", value, tolerance);
+        }
+        return this;
+    }
+
+    /**
+     * Asserts that the actual value is infinite.
+     *
+     * @return this DoubleAssertion object
+     */
+    @Override
+    public DoubleAssertionInterface isInfinite() {
+        if (!Double.isInfinite(value)) {
+            check = false;
+            message = String.format("Expecting a finite value, but found: %f", value);
+        }
+        return this;
+
+    }
+
+    /**
+     * Asserts that the actual value is not infinite.
+     *
+     * @return this DoubleAssertion object
+     */
+    @Override
+    public DoubleAssertionInterface isNotInfinite() {
+        if (Double.isInfinite(value)) {
+            check = false;
+            message = String.format("Expecting an infinite value, but found: %f", value);
+        }
+        return this;
+
+    }
+
+    public double getTolerance() {
+        return this.tolerance;
     }
 }

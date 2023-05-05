@@ -70,4 +70,61 @@ public interface DoubleAssertionInterface extends AssertionInterface {
      * @param bound2 2nd bound of the range
      */
     DoubleAssertionInterface isNotIn(double bound1, double bound2);
+
+    /**
+     * Checks that the actual value is negative.
+     *
+     * @return this assertion object
+     */
+    public DoubleAssertionInterface isNegative();
+
+    /**
+     * Checks that the given value is not negative.
+     *
+     * @return this assertion object
+     */
+    public DoubleAssertionInterface isNotNegative();
+
+    /**
+     * Checks that the actual value is NaN (not a number).
+     *
+     * @return this assertion object
+     */
+    public DoubleAssertionInterface isNaN();
+
+    /**
+     * Checks that the actual value is not NaN (not a number).
+     *
+     * @return this assertion object
+     */
+    public DoubleAssertionInterface isNotNaN();
+
+    /**
+     * Asserts that the actual value is not zero, within the set tolerance; or no tolerance if tolerance has not been set.
+     *
+     * @return this DoubleAssertion object
+     */
+    public DoubleAssertionInterface isNotZero();
+
+    /**
+     * Checks that the actual value is zero, within the set tolerance.
+     *
+     * @return this assertion object
+     */
+    public DoubleAssertionInterface isZero();
+
+    /**
+     * Checks that the actual value is infinite.
+     *
+     * @return this assertion object
+     */
+    public DoubleAssertionInterface isInfinite();
+
+    /**
+     * Checks that the actual value is not infinite.
+     *
+     * @return this assertion object
+     */
+    public DoubleAssertionInterface isNotInfinite();
+
 }
