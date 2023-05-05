@@ -11,7 +11,7 @@ public interface BooleanAssertionInterface extends AssertionInterface {
      *
      * @param actual the actual value of the boolean variable being asserted
      */
-    public static BooleanAssertionInterface boolAssertThat(boolean actual) {
+    static BooleanAssertionInterface boolAssertThat(boolean actual) {
         return null;
     }
 
@@ -19,11 +19,11 @@ public interface BooleanAssertionInterface extends AssertionInterface {
      * Asserts that the actual value is true.
      *
      */
-    public BooleanAssertionInterface isTrue();
+    BooleanAssertionInterface isTrue();
 
     /**
      * Asserts that the actual value is false.
      *
      */
-    public BooleanAssertionInterface isFalse();
+    BooleanAssertionInterface isFalse();
 }
