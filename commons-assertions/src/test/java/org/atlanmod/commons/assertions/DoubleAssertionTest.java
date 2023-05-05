@@ -3,8 +3,7 @@ package org.atlanmod.commons.assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class DoubleAssertionTest {
 
@@ -159,7 +158,7 @@ public class DoubleAssertionTest {
     void usingToleranceOfReturnsSameInstance() {
         DoubleAssertion doubleAssertion = DoubleAssertion.doubleAssertThat(10.0);
         DoubleAssertionInterface doubleAssertionInterface = doubleAssertion.usingToleranceOf(0.1);
-        assertTrue(doubleAssertion == doubleAssertionInterface);
+        assertSame(doubleAssertion, doubleAssertionInterface);
     }
 
     @Test
@@ -168,12 +167,12 @@ public class DoubleAssertionTest {
         DoubleAssertion doubleAssertion = DoubleAssertion.doubleAssertThat(10.0);
         doubleAssertion.usingToleranceOf(0.1);
         double tolerance = doubleAssertion.getTolerance();
-        assertTrue(tolerance == 0.1);
+        assertEquals(0.1, tolerance);
         doubleAssertion.usingToleranceOf(0.2);
         tolerance = doubleAssertion.getTolerance();
-        assertTrue(tolerance == 0.2);
+        assertEquals(0.2, tolerance);
         doubleAssertion.usingToleranceOf(0.0);
         tolerance = doubleAssertion.getTolerance();
-        assertTrue(tolerance == 0.0);
+        assertEquals(0.0, tolerance);
     }
 }

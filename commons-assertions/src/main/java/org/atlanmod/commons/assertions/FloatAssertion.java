@@ -172,4 +172,6 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
 
         return this;
     }
+
+
 }

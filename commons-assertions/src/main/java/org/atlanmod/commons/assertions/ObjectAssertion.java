@@ -73,7 +73,6 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
             check = false;
             message += String.format(PATTERN, actualValue, other, "");
         }
-
         return me();
     }
 
