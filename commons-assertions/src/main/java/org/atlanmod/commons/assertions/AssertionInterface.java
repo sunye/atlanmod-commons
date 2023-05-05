@@ -10,12 +10,12 @@ public interface AssertionInterface {
      *
      * @return the assertion message
      */
-    public String message();
+    String message();
 
     /**
      * Returns true if the assertion passed, false otherwise.
      *
      * @return true if the assertion passed, false otherwise
      */
-    public boolean check();
+    boolean check();
 }

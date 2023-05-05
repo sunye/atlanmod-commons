@@ -188,7 +188,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion hasLength(int length) {
         if (value.length() != length) {
             check = false;
-            message += String.format("\nExpecting string (%s) of length $s to have length $s", value, value.length(), length);
+            message += String.format("\nExpecting string (%s) of length %s to have length %s", value, value.length(), length);
         }
 
 
@@ -203,7 +203,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion hasLength(long length) {
         if (value.length() != length) {
             check = false;
-            message += String.format("\nExpecting string (%s) of length $s to have length $s", value, value.length(), length);
+            message += String.format("\nExpecting string (%s) of length %s to have length %s", value, value.length(), length);
         }
 
 
@@ -218,7 +218,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotHaveLength(int length) {
         if (value.length() == length) {
             check = false;
-            message += String.format("\nExpecting string (%s) of length $s to not have length $s", value, value.length(), length);
+            message += String.format("\nExpecting string (%s) of length %s to not have length %s", value, value.length(), length);
         }
 
 
@@ -233,7 +233,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotHaveLength(long length) {
         if (value.length() == length) {
             check = false;
-            message += String.format("\nExpecting string (%s) of length $s to not have length $s", value, value.length(), length);
+            message += String.format("\nExpecting string (%s) of length %s to not have length %s", value, value.length(), length);
         }
 
 
