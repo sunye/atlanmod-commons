@@ -9,9 +9,69 @@ import java.util.Collection;
 import static org.atlanmod.commons.assertions.Assertion.assertThat;
 import static org.atlanmod.commons.assertions.Assertion.assertion;
 import static org.atlanmod.commons.assertions.CollectionAssertion.collectionAssertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CollectionAssertionTest {
+
+    @Test
+    @DisplayName("Should return true when the index is valid for the collection")
+    void isValidIndexWhenIndexIsValid() {
+        Collection<String> collection = new ArrayList<>();
+        collection.add("element1");
+        collection.add("element2");
+        collection.add("element3");
+
+        CollectionAssertion collectionAssertion = collectionAssertThat(collection);
+        assertTrue(collectionAssertion.isValidIndex(0).check());
+        assertTrue(collectionAssertion.isValidIndex(1).check());
+        assertTrue(collectionAssertion.isValidIndex(2).check());
+    }
+
+    @Test
+    @DisplayName("Should return false when the index is negative")
+    void isValidIndexWhenIndexIsNegative() {
+        Collection<String> collection = new ArrayList<>();
+        collection.add("element1");
+        collection.add("element2");
+        collection.add("element3");
+
+        CollectionAssertion collectionAssertion = collectionAssertThat(collection);
+        collectionAssertion.isValidIndex(-1);
+
+        assertFalse(collectionAssertion.check());
+        assertTrue(collectionAssertion.message().contains("\nExpecting index (-1) to be valid for collection ([element1, element2, element3])"));
+    }
+
+    @Test
+    @DisplayName("Should return false when the index is greater than the collection size")
+    void isValidIndexWhenIndexIsGreaterThanCollectionSize() {
+        Collection<String> collection = new ArrayList<>();
+        collection.add("element1");
+        collection.add("element2");
+        collection.add("element3");
+
+        CollectionAssertion collectionAssertion = collectionAssertThat(collection);
+        collectionAssertion.isValidIndex(5);
+
+        assertFalse(collectionAssertion.check());
+        assertTrue(collectionAssertion.message().contains("Expecting index (5) to be valid for collection ([element1, element2, element3])"));
+    }
+
+    @Test
+    @DisplayName("Should return false when the index is equal to the collection size")
+    void isValidIndexWhenIndexIsEqualToCollectionSize() {
+        Collection<String> collection = new ArrayList<>();
+        collection.add("element1");
+        collection.add("element2");
+        collection.add("element3");
+
+        CollectionAssertion collectionAssertion = collectionAssertThat(collection);
+
+        assertFalse(collectionAssertion.isValidIndex(collection.size()).check);
+        assertTrue(collectionAssertion.message().contains("\nExpecting index (3) to be valid for collection ([element1, element2, element3])")
+        );
+    }
 
     @Test
     @DisplayName(

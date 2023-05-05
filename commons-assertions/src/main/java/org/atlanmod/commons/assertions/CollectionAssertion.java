@@ -1,8 +1,6 @@
 package org.atlanmod.commons.assertions;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * The CollectionAssertion class provides a set of methods for performing assertions on collections.
@@ -120,7 +118,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
             check = false;
             message += String.format("\nExpecting collection (%s) to have size (%s)", actualValue, size);
         }
-        return this;
+        return me();
     }
 
     /**
@@ -144,7 +142,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
             check = false;
             message += String.format("\nExpecting Collection (%s) to have the same number of items as iterator (%s)", actualValue, expected);
         }
-        return this;
+        return me();
     }
 
 
@@ -158,11 +156,11 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
             check = false;
             message += String.format("\nExpecting Collection (%s) to have same size as (%s)", this.actualValue, collection);
         }
-        return this;
+        return me();
     }
 
     /**
-     * Asserts that the collection contains exactly the same elements as the specified collection.
+     * Asserts that the collection contains exactly the same elements as the specified collection, it's an alternative to the use of isEqualTo.
      *
      * @param expected the collection to compare elements with
      */
@@ -187,7 +185,51 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
                 message += String.format("\nExpecting Collection (%s) to contain exactly (%s) elements, but found less", actualValue, expected.size());
             }
         }
-        return this;
+        return me();
+    }
+
+    /**
+     * Asserts that the actual collection contains no duplicate elements.
+     */
+    public CollectionAssertion hasNoDuplicates() {
+        Set<Object> seen = new HashSet<>();
+        for (Object element : actualValue) {
+            if (!seen.add(element)) {
+                check = false;
+                message += String.format("\nExpecting collection (%s) to contain no duplicate elements, but found duplicate element (%s)", actualValue, element);
+                break;
+            }
+        }
+        return me();
+    }
+
+
+    /**
+     * Asserts that the actual collection contains duplicate elements.
+     */
+    public CollectionAssertion hasDuplicates() {
+        Set<Object> seen = new HashSet<>();
+        for (Object element : actualValue) {
+            if (!seen.add(element)) {
+                check = true;
+                message += String.format("\nExpecting collection (%s) to contain duplicate elements, but found duplicate element (%s)", actualValue, element);
+                break;
+            }
+        }
+        return me();
+    }
+
+    /**
+     * Asserts that the index is valid for the actual collection.
+     *
+     * @param index the index to check
+     */
+    public CollectionAssertion isValidIndex(int index) {
+        if (index < 0 || index >= actualValue.size()) {
+            check = false;
+            message += String.format("\nExpecting index (%d) to be valid for collection (%s)", index, actualValue);
+        }
+        return me();
     }
 
 
