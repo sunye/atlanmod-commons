@@ -98,7 +98,7 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      */
 
     public YOURSELF isIn(Comparable lowerBound, Comparable upperBound) {
-        if ((actualValue.compareTo(lowerBound) < 0) && (actualValue.compareTo(upperBound) > 0)) {
+        if ((actualValue.compareTo(lowerBound) < 0) || (actualValue.compareTo(upperBound) > 0)) {
 
             check = false;
             message += String.format("\nExpecting value (%s) to be between %s and %s", actualValue, lowerBound, upperBound);
