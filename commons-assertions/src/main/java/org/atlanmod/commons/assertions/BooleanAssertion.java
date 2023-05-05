@@ -25,7 +25,6 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
      * Returns a new BooleanAssertion object with the specified actual value.
      *
      * @param actual the actual value of the boolean variable being asserted
-     * @return a new BooleanAssertion object
      */
     public static BooleanAssertion boolAssertThat(boolean actual) {
         new BooleanAssertion(actual);
@@ -35,7 +34,6 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
     /**
      * Asserts that the actual value is true.
      *
-     * @return this BooleanAssertion object
      */
     @Override
     public BooleanAssertion isTrue() {
@@ -50,7 +48,6 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
     /**
      * Asserts that the actual value is false.
      *
-     * @return this BooleanAssertion object
      */
     @Override
     public BooleanAssertion isFalse() {

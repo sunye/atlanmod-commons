@@ -46,7 +46,6 @@ public class Assertion implements AssertionInterface {
     /**
      * Returns the current Assertion object associated with the current thread.
      *
-     * @return the current Assertion object
      */
     public static Assertion assertion() {
         return assertions.get(Thread.currentThread());
@@ -55,7 +54,6 @@ public class Assertion implements AssertionInterface {
     /**
      * Returns the message associated with the assertion.
      *
-     * @return the assertion message
      */
     public String message() {
         String msg = this.message;
@@ -76,7 +74,6 @@ public class Assertion implements AssertionInterface {
      * Returns a BooleanAssertion object for performing assertions on boolean values.
      *
      * @param actual the actual value of the variable
-     * @return a BooleanAssertion object
      */
     public static BooleanAssertion assertThat(boolean actual) {
         return BooleanAssertion.boolAssertThat(actual);
@@ -86,7 +83,6 @@ public class Assertion implements AssertionInterface {
      * Returns an IntAssertion object for performing assertions on int values.
      *
      * @param actual the actual value of the variable
-     * @return an IntAssertion object
      */
     public static IntAssertion assertThat(int actual) {
         return IntAssertion.intAssertThat(actual);
@@ -96,7 +92,6 @@ public class Assertion implements AssertionInterface {
      * Returns a LongAssertion object for performing assertions on long values.
      *
      * @param actual the actual value of the variable
-     * @return a LongAssertion object
      */
     public static LongAssertion assertThat(long actual) {
         return LongAssertion.longAssertThat(actual);
@@ -106,7 +101,6 @@ public class Assertion implements AssertionInterface {
      * Returns a ComparableAssertion object for performing assertions on Comparable values.
      *
      * @param actual the actual value of the variable
-     * @return a ComparableAssertion object
      */
     public static ComparableAssertion assertThat(Comparable<?> actual) {
         return ComparableAssertion.comparableAssertThat(actual);
@@ -116,7 +110,6 @@ public class Assertion implements AssertionInterface {
      * Returns a DoubleAssertion object for performing assertions on double values.
      *
      * @param actual the actual value of the variable
-     * @return a DoubleAssertion object
      */
     public static DoubleAssertion assertThat(double actual) {
         return DoubleAssertion.doubleAssertThat(actual);
@@ -126,7 +119,6 @@ public class Assertion implements AssertionInterface {
      * Returns a FloatAssertion object for performing assertions on float values.
      *
      * @param actual the actual value of the variable
-     * @return a FloatAssertion object
      */
     public static FloatAssertion assertThat(float actual) {
         return FloatAssertion.floatAssertThat(actual);
@@ -136,7 +128,6 @@ public class Assertion implements AssertionInterface {
      * Returns a StringAssertion object for performing assertions on String values.
      *
      * @param actual the actual value of the variable
-     * @return a StringAssertion object
      */
     public static StringAssertion assertThat(String actual) {
         return StringAssertion.stringAssertThat(actual);
@@ -146,7 +137,6 @@ public class Assertion implements AssertionInterface {
      * Returns a CollectionAssertion object for performing assertions on Collection values.
      *
      * @param actual the actual value of the variable
-     * @return a CollectionAssertion object
      */
     public static CollectionAssertion assertThat(Collection<?> actual) {
         return CollectionAssertion.collectionAssertThat(actual);
@@ -156,7 +146,6 @@ public class Assertion implements AssertionInterface {
      * Returns an ObjectAssertion object for performing assertions on Object values.
      *
      * @param actual the actual value of the variable
-     * @return an ObjectAssertion object
      */
     public static ObjectAssertion assertThat(Object actual) {
         return ObjectAssertion.ObjectAssertThat(actual);
