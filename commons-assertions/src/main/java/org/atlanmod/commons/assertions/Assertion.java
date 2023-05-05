@@ -152,4 +152,8 @@ public class Assertion implements AssertionInterface {
         return ObjectAssertion.ObjectAssertThat(actual);
     }
 
+    @Override
+    public String toString() {
+        return assertion().message();
+    }
 }

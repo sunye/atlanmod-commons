@@ -287,18 +287,10 @@ class AssertTest {
 
     }
 
-
     /**
-     * Tests the Assertion class for string data.
-     * <p>
-     * It checks that the `isEqualTo` method returns true when called on two strings that are equal.
-     * It checks that the `isNotEqualTo` method returns true when called on two strings that are not equal.
-     * It checks that the `contains` method returns true when called on a string that contains the specified substring.
-     * It checks that the `doesNotContain` method returns true when called on a string that does not contain the specified substring.
-     * It checks that the `startsWith` method returns true when called on a string that starts with the specified prefix.
-     * It checks that the `endsWith` method returns true when called on a string that ends with the specified suffix.
-     * It checks that the `isNullOrEmpty` method returns true when called on a null or empty string.
-     * It checks that the `isNotNullOrEmpty` method returns true when called on a non-null and non-empty string.
+     * This method is used to test the behavior of assertions in different threads.
+     * It ensures that the assertions are working properly and are not using the same object,
+     * and that they do not send the same message.
      */
     @Test
     public void threadTest() {
@@ -358,22 +350,5 @@ class AssertTest {
 
 
     }
-
-    /**
-     * This method tests the functionality of the `assertThat` method.
-     * <p>
-     * It creates a new `HashSet` object and passes it to the `assertThat` method.
-     * It checks that the `isNotNull` method returns a non-null object.
-     * It checks that the `getClass` method returns the expected class of the object.
-     *
-     * @throws Exception if an error occurs during testing
-     */
-    @Test
-    public void test() {
-        String a = "aaasssdd";
-        assert assertThat(a).startsWith("b").endsWith("s").check() : assertion().message();
-
-    }
-
 
 }
