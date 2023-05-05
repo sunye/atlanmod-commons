@@ -149,7 +149,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     public FloatAssertionInterface isIn(float lowerBound, float upperBound) {
         if (!(value > lowerBound && value < upperBound)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be between $s and $s", value, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) to be between %s and %s", value, lowerBound, upperBound);
         }
 
 
@@ -166,7 +166,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     public FloatAssertionInterface isNotIn(float lowerBound, float upperBound) {
         if ((value > lowerBound && value < upperBound)) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be between $s and $s", value, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) not to be between %s and %s", value, lowerBound, upperBound);
         }
 
 
