@@ -370,8 +370,9 @@ class AssertTest {
      */
     @Test
     public void test() {
-        HashSet<String> hs = new HashSet<String>();
-        System.out.println(assertThat(hs).doesNotContain(10).isEmpty().isNotNull().getClass());
+        String a = "aaasssdd";
+        assert assertThat(a).startsWith("b").endsWith("s").check() : assertion().message();
+
     }
 
 

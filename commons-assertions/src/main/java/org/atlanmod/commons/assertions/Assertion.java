@@ -2,6 +2,9 @@ package org.atlanmod.commons.assertions;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 /**
  * The Assertion class provides a set of methods for performing assertions on various types of values.
@@ -12,7 +15,7 @@ public class Assertion implements AssertionInterface {
     /**
      * A map of Assertion objects associated with each thread.
      */
-    public static HashMap<Thread, Assertion> assertions = new HashMap<Thread, Assertion>();
+    public static ConcurrentMap<Thread, Assertion> assertions = new ConcurrentHashMap<>();
 
     /**
      * The result of the assertion check.
@@ -45,7 +48,6 @@ public class Assertion implements AssertionInterface {
 
     /**
      * Returns the current Assertion object associated with the current thread.
-     *
      */
     public static Assertion assertion() {
         return assertions.get(Thread.currentThread());
@@ -53,7 +55,6 @@ public class Assertion implements AssertionInterface {
 
     /**
      * Returns the message associated with the assertion.
-     *
      */
     public String message() {
         String msg = this.message;
