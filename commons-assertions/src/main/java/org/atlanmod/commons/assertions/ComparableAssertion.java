@@ -19,14 +19,12 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      */
     ComparableAssertion(T actual) {
         super(actual);
-
     }
 
     /**
      * Returns a new ComparableAssertion object for the specified actual value.
      *
      * @param actual the actual value being compared
-     * @return a new ComparableAssertion object
      */
     static ComparableAssertion comparableAssertThat(Comparable<?> actual) {
         new ComparableAssertion<>(actual);
@@ -37,7 +35,6 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      * Asserts that the actual value is strictly greater than the specified value.
      *
      * @param other the value to compare against
-     * @return this ComparableAssertion object
      */
 
     public YOURSELF isGreaterThan(Comparable other) {
@@ -52,7 +49,6 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      * Asserts that the actual value is strictly less than the specified value.
      *
      * @param other the value to compare against
-     * @return this ComparableAssertion object
      */
 
     public YOURSELF isLessThan(Comparable other) {
@@ -68,7 +64,6 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      * Asserts that the actual value is greater than or equal to the specified value.
      *
      * @param other the value to compare against
-     * @return this ComparableAssertion object
      */
 
     public YOURSELF isGreaterOrEqualTo(Comparable other) {
@@ -84,7 +79,6 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      * Asserts that the actual value is less than or equal to the specified value.
      *
      * @param other the value to compare against
-     * @return this ComparableAssertion object
      */
 
     public YOURSELF isLessOrEqualTo(Comparable other) {
@@ -101,7 +95,6 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      *
      * @param lowerBound the lower bound of the range
      * @param upperBound the upper bound of the range
-     * @return this ComparableAssertion object
      */
 
     public YOURSELF isIn(Comparable lowerBound, Comparable upperBound) {
@@ -118,7 +111,6 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      *
      * @param lowerBound the lower bound of the range
      * @param upperBound the upper bound of the range
-     * @return this ComparableAssertion object
      */
 
     public YOURSELF isNotIn(Comparable lowerBound, Comparable upperBound) {
