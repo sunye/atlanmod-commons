@@ -93,15 +93,15 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
     /**
      * Asserts that the actual value is within the specified range.
      *
-     * @param lowerBound the lower bound of the range
-     * @param upperBound the upper bound of the range
+     * @param bound1 the 1st bound of the range
+     * @param bound2 the 2nd bound of the range
      */
 
-    public YOURSELF isIn(Comparable lowerBound, Comparable upperBound) {
-        if ((actualValue.compareTo(lowerBound) < 0) || (actualValue.compareTo(upperBound) > 0)) {
+    public YOURSELF isIn(Comparable bound1, Comparable bound2) {
+        if (!((actualValue.compareTo(bound1) >= 0) && (actualValue.compareTo(bound2) <= 0) || (actualValue.compareTo(bound1) <= 0) && (actualValue.compareTo(bound2) >= 0))) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", actualValue, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) to be between %s and %s", actualValue, bound1, bound2);
         }
         return me();
     }
@@ -109,15 +109,15 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
     /**
      * Asserts that the actual value is not within the specified range.
      *
-     * @param lowerBound the lower bound of the range
-     * @param upperBound the upper bound of the range
+     * @param bound1 the 1st bound of the range
+     * @param bound2 the 2nd bound of the range
      */
 
-    public YOURSELF isNotIn(Comparable lowerBound, Comparable upperBound) {
-        if ((actualValue.compareTo(lowerBound) > 0) && (actualValue.compareTo(upperBound) < 0)) {
+    public YOURSELF isNotIn(Comparable bound1, Comparable bound2) {
+        if (((actualValue.compareTo(bound1) >= 0) && (actualValue.compareTo(bound2) <= 0) || (actualValue.compareTo(bound1) <= 0) && (actualValue.compareTo(bound2) >= 0))) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to not be between %s and %s", actualValue, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) to not be between %s and %s", actualValue, bound1, bound2);
         }
         return me();
     }
