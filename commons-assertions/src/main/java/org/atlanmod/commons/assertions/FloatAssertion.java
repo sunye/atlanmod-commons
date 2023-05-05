@@ -142,14 +142,14 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
     @Override
-    public FloatAssertionInterface isIn(float lowerBound, float upperBound) {
-        if (!(value > lowerBound && value < upperBound)) {
+    public FloatAssertionInterface isIn(float bound1, float bound2) {
+        if (!((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", value, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
 
 
@@ -157,16 +157,16 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     }
 
     /**
-     * Assert that actual is not in a range
+     * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
     @Override
-    public FloatAssertionInterface isNotIn(float lowerBound, float upperBound) {
-        if ((value > lowerBound && value < upperBound)) {
+    public FloatAssertionInterface isNotIn(float bound1, float bound2) {
+        if (((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be between %s and %s", value, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) not to be between %s and %s", value, bound1, bound2);
         }
 
 

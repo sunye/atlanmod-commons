@@ -144,14 +144,14 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     /**
      * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
     @Override
-    public DoubleAssertionInterface isIn(double lowerBound, double upperBound) {
-        if (!(value > lowerBound && value < upperBound)) {
+    public DoubleAssertionInterface isIn(double bound1, double bound2) {
+        if (!((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", value, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
 
 
@@ -159,16 +159,16 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     }
 
     /**
-     * Assert that actual is not in a range
+     * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
     @Override
-    public DoubleAssertionInterface isNotIn(double lowerBound, double upperBound) {
-        if ((value > lowerBound && value < upperBound)) {
+    public DoubleAssertionInterface isNotIn(double bound1, double bound2) {
+        if (((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be between %s and %s", value, lowerBound, upperBound);
+            message += String.format("\nExpecting value (%s) not to be between %s and %s", value, bound1, bound2);
         }
 
 

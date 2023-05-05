@@ -59,16 +59,16 @@ public interface FloatAssertionInterface extends AssertionInterface {
     /**
      * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
-    FloatAssertionInterface isIn(float lowerBound, float upperBound);
+    FloatAssertionInterface isIn(float bound1, float bound2);
 
     /**
-     * Assert that actual is not in a range
+     * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
-    FloatAssertionInterface isNotIn(float lowerBound, float upperBound);
+    FloatAssertionInterface isNotIn(float bound1, float bound2);
 }

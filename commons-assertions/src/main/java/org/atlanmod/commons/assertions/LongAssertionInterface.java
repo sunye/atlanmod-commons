@@ -51,16 +51,16 @@ public interface LongAssertionInterface extends AssertionInterface {
     /**
      * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
-    LongAssertionInterface isIn(long lowerBound, long upperBound);
+    LongAssertionInterface isIn(long bound1, long bound2);
 
     /**
-     * Assert that actual is not in a range
+     * Assert that actual is in a range
      *
-     * @param lowerBound lower bound of the range
-     * @param upperBound upper bound of the range
+     * @param bound1 1st bound of the range
+     * @param bound2 2nd bound of the range
      */
-    LongAssertionInterface isNotIn(long lowerBound, long upperBound);
+    LongAssertionInterface isNotIn(long bound1, long bound2);
 }
