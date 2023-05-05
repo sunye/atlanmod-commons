@@ -347,8 +347,7 @@ class AssertTest {
                 "Expecting 7 to an instance of java.lang.Class , but it is an instance of (java.lang.Integer)\n" +
                 "Expecting value (7) to be null ()\n" +
                 "Expecting value (7) to be 10 ()", msg);
-
-
+        
     }
 
 }

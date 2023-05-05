@@ -33,11 +33,10 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
 
     /**
      * Asserts that the actual value is true.
-     *
      */
     @Override
     public BooleanAssertion isTrue() {
-        if (expression != true) {
+        if (!expression) {
             check = false;
             message += String.format(PATTERN, expression, true, "");
         }
@@ -47,11 +46,10 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
 
     /**
      * Asserts that the actual value is false.
-     *
      */
     @Override
     public BooleanAssertion isFalse() {
-        if (expression == true) {
+        if (expression) {
             check = false;
             message += String.format(PATTERN, expression, false, "");
         }

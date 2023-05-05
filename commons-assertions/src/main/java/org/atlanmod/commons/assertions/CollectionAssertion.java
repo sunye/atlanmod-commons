@@ -9,7 +9,7 @@ import java.util.*;
  * @param <Myself> the type of the subclass of CollectionAssertion
  * @param <T>      the type of the collection being asserted
  */
-public class CollectionAssertion<Myself extends CollectionAssertion, T extends Collection>
+public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, T extends Collection>
         extends ObjectAssertion<Myself, T> {
 
 
@@ -27,7 +27,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
      *
      * @param actual the actual value of the collection being asserted
      */
-    static CollectionAssertion collectionAssertThat(Collection<?> actual) {
+    static <T> CollectionAssertion<?, Collection<? extends T>> collectionAssertThat(Collection<?> actual) {
         new CollectionAssertion<>(actual);
         return (CollectionAssertion) assertion();
     }
@@ -60,7 +60,6 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
 
     /**
      * Asserts that the actual collection is empty.
-     *
      */
     public CollectionAssertion isEmpty() {
         if (!actualValue.isEmpty()) {
@@ -72,7 +71,6 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
 
     /**
      * Asserts that the actual collection is not empty.
-     *
      */
     public CollectionAssertion isNotEmpty() {
         if (actualValue.isEmpty()) {
@@ -114,7 +112,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
      * @param size the expected size of the collection
      */
     public CollectionAssertion hasSize(int size) {
-        if (!(this.actualValue.size() == size)){
+        if (!(this.actualValue.size() == size)) {
             check = false;
             message += String.format("\nExpecting collection (%s) to have size (%s)", actualValue, size);
         }
@@ -152,7 +150,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
      * @param collection the collection to compare sizes with
      */
     public CollectionAssertion hasSameSizeAs(Collection collection) {
-        if(this.actualValue.size() != collection.size()){
+        if (this.actualValue.size() != collection.size()) {
             check = false;
             message += String.format("\nExpecting Collection (%s) to have same size as (%s)", this.actualValue, collection);
         }
@@ -231,12 +229,6 @@ public class CollectionAssertion<Myself extends CollectionAssertion, T extends C
         }
         return me();
     }
-
-
-
-
-
-
 
 
 }

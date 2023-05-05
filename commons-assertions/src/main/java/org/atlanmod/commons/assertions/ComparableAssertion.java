@@ -8,7 +8,7 @@ package org.atlanmod.commons.assertions;
  * @param <T>        the type of the object being compared
  */
 @SuppressWarnings("PMD.GenericsNaming")
-public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends Comparable>
+public class ComparableAssertion<YOURSELF extends ComparableAssertion<YOURSELF, T>, T extends Comparable>
         extends ObjectAssertion<YOURSELF, T> {
 
 
@@ -26,7 +26,7 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion, T extends
      *
      * @param actual the actual value being compared
      */
-    static ComparableAssertion comparableAssertThat(Comparable<?> actual) {
+    static ComparableAssertion<?, Comparable> comparableAssertThat(Comparable<?> actual) {
         new ComparableAssertion<>(actual);
         return (ComparableAssertion) assertion();
     }

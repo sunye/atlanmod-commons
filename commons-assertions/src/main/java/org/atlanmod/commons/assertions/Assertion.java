@@ -103,7 +103,7 @@ public class Assertion implements AssertionInterface {
      *
      * @param actual the actual value of the variable
      */
-    public static ComparableAssertion assertThat(Comparable<?> actual) {
+    public static ComparableAssertion<?, Comparable> assertThat(Comparable<?> actual) {
         return ComparableAssertion.comparableAssertThat(actual);
     }
 
@@ -139,7 +139,7 @@ public class Assertion implements AssertionInterface {
      *
      * @param actual the actual value of the variable
      */
-    public static CollectionAssertion assertThat(Collection<?> actual) {
+    public static <T> CollectionAssertion<?, Collection<? extends T>> assertThat(Collection<?> actual) {
         return CollectionAssertion.collectionAssertThat(actual);
     }
 
@@ -148,7 +148,7 @@ public class Assertion implements AssertionInterface {
      *
      * @param actual the actual value of the variable
      */
-    public static ObjectAssertion assertThat(Object actual) {
+    public static <T> ObjectAssertion<?, T> assertThat(Object actual) {
         return ObjectAssertion.ObjectAssertThat(actual);
     }
 
@@ -156,4 +156,5 @@ public class Assertion implements AssertionInterface {
     public String toString() {
         return assertion().message();
     }
+
 }

@@ -2,7 +2,7 @@ package org.atlanmod.commons.assertions;
 
 import java.util.Objects;
 
-public class ObjectAssertion<Myself extends ObjectAssertion, T>
+public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
         extends Assertion {
 
     final T actualValue;
@@ -12,10 +12,10 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
         actualValue = obj;
     }
 
-    public static ObjectAssertion ObjectAssertThat(Object actual) {
+    public static <T> ObjectAssertion<?, T> ObjectAssertThat(Object actual) {
 
 
-        new ObjectAssertion<ObjectAssertion, Object>(actual);
+        new ObjectAssertion(actual);
 
 
         return (ObjectAssertion) Assertion.assertion();
@@ -53,7 +53,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion, T>
      * @param expected A class (get by using {type}.class; for example: Integer.class)
      */
 
-    public Myself isInstanceOf(Class<T> expected) {
+    public Myself isInstanceOf(Class<?> expected) {
         if (!Objects.equals(actualValue.getClass(), expected)) {
             check = false;
             message += String.format("\nExpecting %s to an instance of %s , but it is an instance of (%s)", actualValue, expected.getClass().getName(), actualValue.getClass().getName());
