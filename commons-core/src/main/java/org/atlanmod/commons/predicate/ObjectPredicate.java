@@ -15,7 +15,7 @@ import java.util.Objects;
  * @since 1.1.0
  */
 @SuppressWarnings("PMD.GenericsNaming")
-public class ObjectPredicate<Myself extends ObjectPredicate, T>
+public class ObjectPredicate<Myself extends ObjectPredicate<Myself, T>, T>
         extends Predicate {
     static final String PATTERN = "\nExpecting value (%s) to be %s (%s)";
 

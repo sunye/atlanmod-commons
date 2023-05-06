@@ -1,14 +1,14 @@
 package org.atlanmod.commons.predicate;
 
 @SuppressWarnings("PMD.GenericsNaming")
-public class ComparablePredicate<YOURSELF extends ComparablePredicate, T extends Comparable>
-        extends ObjectPredicate<YOURSELF, T>{
+public class ComparablePredicate<Myself extends ComparablePredicate<Myself, T>, T extends Comparable>
+        extends ObjectPredicate<Myself, T>{
 
     public ComparablePredicate(PredicateContext context, T value) {
         super(context, value);
     }
 
-    public YOURSELF isGreaterThan(T other) {
+    public Myself isGreaterThan(T other) {
         boolean expected = this.value.compareTo(other) > 0;
         if(!expected) {
             context.send(PATTERN, value, "greater than", other);
@@ -16,7 +16,7 @@ public class ComparablePredicate<YOURSELF extends ComparablePredicate, T extends
         return me();
     }
 
-    public YOURSELF isGreaterThanOrEqualTo(T other) {
+    public Myself isGreaterThanOrEqualTo(T other) {
         boolean expected = this.value.compareTo(other) >= 0;
         if(!expected) {
             context.send(PATTERN, value, "greater than", other);
@@ -24,7 +24,7 @@ public class ComparablePredicate<YOURSELF extends ComparablePredicate, T extends
         return me();
     }
 
-    public YOURSELF isLessThan(T other) {
+    public Myself isLessThan(T other) {
         boolean expected = this.value.compareTo(other) < 0;
         if(!expected) {
             context.send(PATTERN, value, "less than", other);
@@ -32,7 +32,7 @@ public class ComparablePredicate<YOURSELF extends ComparablePredicate, T extends
         return me();
     }
 
-    public YOURSELF isLessThanOrEqualTo(T other) {
+    public Myself isLessThanOrEqualTo(T other) {
         boolean expected = this.value.compareTo(other) <= 0;
         if(!expected) {
             context.send(PATTERN, value, "less or equal to", other);
@@ -40,7 +40,7 @@ public class ComparablePredicate<YOURSELF extends ComparablePredicate, T extends
         return me();
     }
 
-    public YOURSELF isEqualTo(T other) {
+    public Myself isEqualTo(T other) {
         boolean expected = this.value.compareTo(other) == 0;
         if(!expected) {
             context.send(PATTERN, value, "equal to", other);

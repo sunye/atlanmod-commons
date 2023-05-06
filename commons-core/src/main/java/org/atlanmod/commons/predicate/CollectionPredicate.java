@@ -2,7 +2,8 @@ package org.atlanmod.commons.predicate;
 
 import java.util.Collection;
 
-public class CollectionPredicate<Myself extends CollectionPredicate, T extends Collection>
+public class CollectionPredicate<Myself extends CollectionPredicate<Myself, T>,
+        T extends Collection>
         extends ObjectPredicate<Myself, T> {
 
     private static final String PATTERN = "\nExpecting collection %s (%s)";

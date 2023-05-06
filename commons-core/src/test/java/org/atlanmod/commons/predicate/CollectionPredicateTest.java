@@ -22,7 +22,7 @@ class CollectionPredicateTest {
     @Test
     void trueContainsDoesNothing() {
         ints.add(42);
-        checkThat(ints).contains(42);
+        checkThat(ints).isNotNull().contains(42);
     }
 
     @Test
