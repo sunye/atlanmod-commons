@@ -1,8 +1,7 @@
 package org.atlanmod.commons.assertions;
 
 import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Date;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
@@ -115,6 +114,16 @@ public class Assertion implements AssertionInterface {
     public static DoubleAssertion assertThat(double actual) {
         return DoubleAssertion.doubleAssertThat(actual);
     }
+
+    /**
+     * Returns a DateAssertion object for performing assertions on Date values.
+     *
+     * @param actual the actual value of the variable
+     */
+    public static DateAssertion assertThat(Date actual) {
+        return DateAssertion.dateAssertThat(actual);
+    }
+
 
     /**
      * Returns a FloatAssertion object for performing assertions on float values.
