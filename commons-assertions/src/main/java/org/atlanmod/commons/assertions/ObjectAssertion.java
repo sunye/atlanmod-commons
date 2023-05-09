@@ -39,7 +39,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      */
 
     public Myself isNull() {
-        if (Objects.nonNull(actualValue)) {
+        if (!Objects.isNull(actualValue)) {
             check = false;
             message += String.format(PATTERN, actualValue, "null", "");
         }

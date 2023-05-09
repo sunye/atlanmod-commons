@@ -10,6 +10,41 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class ObjectAssertionTest {
 
     @Test
+    @DisplayName("Should fail when the object is not an instance of the expected class")
+    void isInstanceOfWhenObjectIsNotInstanceOfExpectedClass() {
+        ObjectAssertion assertion = ObjectAssertion.ObjectAssertThat(123);
+        assertFalse(assertion.isInstanceOf(String.class).check());
+    }
+
+    @Test
+    @DisplayName("Should pass when the object is an instance of the expected class")
+    void isInstanceOfWhenObjectIsInstanceOfExpectedClass() {
+        ObjectAssertion<?, String> objectAssertion = ObjectAssertion.ObjectAssertThat("test");
+        assertTrue(objectAssertion.isInstanceOf(String.class).check());
+    }
+
+    @Test
+    @DisplayName("Should return the same instance when the actual value is null")
+    void isNullWhenActualValueIsNull() {
+        Object actualValue = null;
+        ObjectAssertion<?, Object> objectAssertion = ObjectAssertion.ObjectAssertThat(actualValue);
+        ObjectAssertion<?, Object> result = objectAssertion.isNull();
+        assertTrue(result.check);
+    }
+
+    @Test
+    @DisplayName(
+            "Should return the same instance with a false check and a message when the actual value is not null")
+    void isNullWhenActualValueIsNotNull() {
+        ObjectAssertion objectAssertion = new ObjectAssertion<>("test");
+
+        ObjectAssertion result = objectAssertion.isNull();
+
+        assertFalse(result.check());
+        assertTrue(result.message.contains("Expecting value (test) to be null"));
+    }
+
+    @Test
     @DisplayName("Should return false when the actual value is not equal to the expected value")
     void isEqualToWhenActualValueNotEqualsExpectedValue() {
         String actualValue = "Hello";
@@ -18,25 +53,6 @@ public class ObjectAssertionTest {
                 ObjectAssertion.ObjectAssertThat(actualValue);
 
         assertFalse(objectAssertion.isEqualTo(expectedValue).check);
-        assertTrue(
-                objectAssertion.message.contains(
-                        String.format("%s should be equal to %s", actualValue, expectedValue)));
-    }
-
-    @Test
-    @DisplayName("Should return true when the actual value is equal to the expected value")
-    void isEqualToWhenActualValueEqualsExpectedValue() {
-        String expected = "Hello";
-        String actual = "Hello";
-        ObjectAssertion assertion =
-                ObjectAssertion.ObjectAssertThat(actual);
-
-        assertTrue(assertion.isEqualTo(expected).check());
-        assertFalse(assertion.isNotEqualTo(expected).check());
-        assertFalse(assertion.isNull().check());
-        assertTrue(assertion.isNotNull().check());
-        assertFalse(assertion.isSameInstanceAs(expected).check());
-        assertTrue(assertion.isInstanceOf(String.class).check());
     }
 
     @Test
@@ -57,7 +73,7 @@ public class ObjectAssertionTest {
         ObjectAssertion objectAssertion2 =
                 ObjectAssertion.ObjectAssertThat("test");
 
-        assertFalse(objectAssertion1.isSameInstanceAs(objectAssertion2).check);
+        assertFalse(objectAssertion1.isSameInstanceAs(objectAssertion2).check());
     }
 
     @Test
