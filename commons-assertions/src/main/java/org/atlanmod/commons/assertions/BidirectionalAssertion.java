@@ -27,6 +27,22 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
         return me();
     }
 
+    public YOURSELF hasValue(Object object) {
+        if (actualValue.value() != object) {
+            check = false;
+            message += String.format("\nExpecting value (%s) to be %s (%s)", actualValue, object, "");
+        }
+        return me();
+    }
+
+    public YOURSELF hasNotValue(Object object) {
+        if (actualValue.value() == object) {
+            check = false;
+            message += String.format("\nExpecting value (%s) not to be %s (%s)", actualValue, object, "");
+        }
+        return me();
+    }
+
     public YOURSELF ensureHandshakeWith(BidirectionalWrapper other) {
         if (!(actualValue.value() == other && other.value() == actualValue)) {
             check = false;
