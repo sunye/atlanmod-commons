@@ -1,22 +1,42 @@
 package org.atlanmod.commons.assertions;
 
 import java.time.Duration;
+import java.time.ZoneId;
 import java.util.Date;
 
 public class DateAssertion extends Assertion implements DateAssertionInterface {
 
+    /**
+     * The actual date being asserted.
+     */
     private Date actual;
 
+    /**
+     * Constructs a new {@code DateAssertion} for the given actual date.
+     *
+     * @param actual the actual date being asserted
+     */
     public DateAssertion(Date actual) {
         super();
         this.actual = actual;
     }
 
+    /**
+     * Returns a new {@code DateAssertion} for the given actual date.
+     *
+     * @param actual the actual date being asserted
+     * @return a new {@code DateAssertion} for the given actual date
+     */
     public static DateAssertion dateAssertThat(Date actual) {
         new DateAssertion(actual);
         return (DateAssertion) assertion();
     }
 
+    /**
+     * Checks that the actual date is equal to the expected date.
+     *
+     * @param expected the expected date
+     */
     @Override
     public DateAssertionInterface isEqualTo(Date expected) {
         if (!actual.equals(expected)) {
@@ -26,6 +46,11 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
         return this;
     }
 
+    /**
+     * Checks that the actual date is not equal to the expected date.
+     *
+     * @param expected the expected date
+     */
     @Override
     public DateAssertionInterface isNotEqualTo(Date expected) {
         if (actual.equals(expected)) {
@@ -93,5 +118,176 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
         }
         return this;
     }
+
+    /**
+     * Asserts that the year of the Date object is the same as the year of the given Date object.
+     *
+     * @param other the Date object to compare with
+     */
+    @Override
+    public DateAssertion isSameYearAs(Date other) {
+        int year = this.actual.toInstant().atZone(ZoneId.systemDefault()).getYear();
+        int otherYear = other.toInstant().atZone(ZoneId.systemDefault()).getYear();
+
+        if (year != otherYear) {
+            check = false;
+            message += String.format("\nExpecting Date %s to have same year as %s but year is different",actual,other);
+        }
+
+        return this;
+    }
+
+    /**
+     * Asserts that the month of the Date object is the same as the month of the given Date object.
+     *
+     * @param other the Date object to compare with
+     */
+    @Override
+    public DateAssertion isSameMonthAs(Date other) {
+        int monthValue = this.actual.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
+        int otherMonthValue = other.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
+
+        if (monthValue != otherMonthValue) {
+            check=false;
+            message += String.format("\nExpecting Date %s to have same month as %s but month is different",actual,other);
+        }
+
+        return this;
+    }
+
+    /**
+     * Asserts that the day of the Date object is the same as the day of the given Date object.
+     *
+     * @param other the Date object to compare with
+     */
+    @Override
+    public DateAssertion isSameDayAs(Date other) {
+        int dayOfMonthValue = this.actual.toInstant().atZone(ZoneId.systemDefault()).getDayOfMonth();
+        int otherdayOfMonthValue = other.toInstant().atZone(ZoneId.systemDefault()).getDayOfMonth();
+
+        if (dayOfMonthValue != otherdayOfMonthValue) {
+            check=false;
+            message += String.format("\nExpecting Date %s to have same day as %s but day is different",actual,other);
+        }
+
+        return this;
+    }
+
+    /**
+     * Asserts that the hour of the Date object is the same as the hour of the given Date object.
+     *
+     * @param other the Date object to compare with
+     */
+    @Override
+    public DateAssertion isSameHourAs(Date other) {
+        int hour = this.actual.toInstant().atZone(ZoneId.systemDefault()).getHour();
+        int otherHour = other.toInstant().atZone(ZoneId.systemDefault()).getHour();
+
+        if (hour != otherHour) {
+            check=false;
+            message += String.format("\nExpecting Date %s to have same hour as %s but hour is different",actual,other);
+        }
+
+        return this;
+    }
+
+    /**
+     * Asserts that the year of the Date object is equal to the given year.
+     *
+     * @param year the year to compare with
+     */
+    @Override
+    public DateAssertion hasYear(int year) {
+        int currentYear = this.actual.toInstant().atZone(ZoneId.systemDefault()).getYear();
+
+        if (!(currentYear == year)){
+            check = false;
+            message += String.format("\nExpecting year to be %s but it was %s",year,currentYear);
+        }
+        return this;
+    }
+
+    /**
+     * Asserts that the month of the Date object is equal to the given month.
+     *
+     * @param month the month to compare with
+     */
+    @Override
+    public DateAssertion hasMonth(int month) {
+        int currentMonth = this.actual.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
+
+        if (currentMonth != month){
+            check = false;
+            message += String.format("\nExpecting month to be %s but it was %s",month,currentMonth);
+        }
+        return this;
+    }
+
+    /**
+     * Asserts that the day of the Date object is equal to the given day.
+     *
+     * @param day the day to compare with
+     */
+    @Override
+    public DateAssertion hasDay(int day) {
+        int currentDay = this.actual.toInstant().atZone(ZoneId.systemDefault()).getDayOfYear();
+
+        if (currentDay != day){
+            check = false;
+            message += String.format("\nExpecting day to be %s but it was %s",day,currentDay);
+        }
+        return this;
+    }
+
+    /**
+     * Asserts that the hour of the Date object is equal to the given hour.
+     *
+     * @param hour the hour to compare with
+     */
+    @Override
+    public DateAssertion hasHour(int hour) {
+        int currentHour = this.actual.toInstant().atZone(ZoneId.systemDefault()).getHour();
+
+        if (currentHour != hour){
+            check = false;
+            message += String.format("\nExpecting hour to be %s but it was %s",hour,currentHour);
+        }
+        return this;
+    }
+
+    /**
+     * Asserts that the minute of the Date object is equal to the given minute.
+     *
+     * @param minute the minute to compare with
+     */
+    @Override
+    public DateAssertion hasMinute(int minute) {
+        int currentMinute = this.actual.toInstant().atZone(ZoneId.systemDefault()).getMinute();
+
+        if (currentMinute != minute){
+            check = false;
+            message += String.format("\nExpecting day to be %s but it was %s",minute,currentMinute);
+        }
+        return this;
+    }
+
+    /**
+     * Asserts that the Date object has the given timestamp.
+     *
+     * @param timestamp the timestamp to compare with
+     */
+    @Override
+    public DateAssertion hasTime(long timestamp) {
+        Date expected = new Date(timestamp);
+
+        if (!actual.equals(expected)) {
+            check = false;
+            message += String.format("Expected date to have time %d, but was %d", timestamp, actual.getTime());
+        }
+
+        return this;
+    }
+
+
 
 }

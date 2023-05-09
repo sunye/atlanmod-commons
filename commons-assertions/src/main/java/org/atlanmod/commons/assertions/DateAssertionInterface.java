@@ -9,7 +9,6 @@ public interface DateAssertionInterface extends AssertionInterface {
      * Asserts that the actual date is equal to the expected date.
      *
      * @param expected the expected date
-     * @return this DateAssertion object
      */
     DateAssertionInterface isEqualTo(Date expected);
 
@@ -17,7 +16,6 @@ public interface DateAssertionInterface extends AssertionInterface {
      * Asserts that the actual date is not equal to the expected date.
      *
      * @param expected the expected date
-     * @return this DateAssertion object
      */
     DateAssertionInterface isNotEqualTo(Date expected);
 
@@ -25,7 +23,6 @@ public interface DateAssertionInterface extends AssertionInterface {
      * Asserts that the actual date is before the expected date.
      *
      * @param expected the expected date
-     * @return this DateAssertion object
      */
     DateAssertionInterface isBefore(Date expected);
 
@@ -33,7 +30,6 @@ public interface DateAssertionInterface extends AssertionInterface {
      * Asserts that the actual date is after the expected date.
      *
      * @param expected the expected date
-     * @return this DateAssertion object
      */
     DateAssertionInterface isAfter(Date expected);
 
@@ -42,7 +38,6 @@ public interface DateAssertionInterface extends AssertionInterface {
      *
      * @param lowerBound the lower bound of the range
      * @param upperBound the upper bound of the range
-     * @return this DateAssertion object
      */
     DateAssertionInterface isBetween(Date lowerBound, Date upperBound);
 
@@ -51,7 +46,6 @@ public interface DateAssertionInterface extends AssertionInterface {
      *
      * @param lowerBound the lower bound of the range
      * @param upperBound the upper bound of the range
-     * @return this DateAssertion object
      */
     DateAssertionInterface isNotBetween(Date lowerBound, Date upperBound);
 
@@ -60,7 +54,6 @@ public interface DateAssertionInterface extends AssertionInterface {
      *
      * @param expected the expected date
      * @param duration the duration within which the actual date should be
-     * @return this DateAssertion object
      */
     DateAssertionInterface isWithinDurationOf(Date expected, Duration duration);
 
@@ -69,7 +62,80 @@ public interface DateAssertionInterface extends AssertionInterface {
      *
      * @param expected the expected date
      * @param duration the duration within which the actual date should not be
-     * @return this DateAssertion object
      */
     DateAssertionInterface isNotWithinDurationOf(Date expected, Duration duration);
+
+    /**
+     * Asserts that the date is in the same year as the specified date.
+     *
+     * @param other the date to compare with
+     */
+    DateAssertion isSameYearAs(Date other);
+
+    /**
+     * Asserts that the date is in the same month and year as the specified date.
+     *
+     * @param other the date to compare with
+     */
+    DateAssertion isSameMonthAs(Date other);
+
+    /**
+     * Asserts that the date is on the same day, month, and year as the specified date.
+     *
+     * @param other the date to compare with
+     */
+    DateAssertion isSameDayAs(Date other);
+
+
+    /**
+     * Asserts that the date is at the same hour, day, month, and year as the specified date.
+     *
+     * @param other the date to compare with
+     */
+    DateAssertion isSameHourAs(Date other);
+
+    /**
+     * Asserts that the date has the specified year.
+     *
+     * @param year the expected year
+     */
+    DateAssertion hasYear(int year);
+
+    /**
+     * Asserts that the date has the specified month.
+     *
+     * @param month the expected month
+     */
+    DateAssertion hasMonth(int month);
+
+    /**
+     * Asserts that the date has the specified day.
+     *
+     * @param day the expected day
+     */
+    DateAssertion hasDay(int day);
+
+    /**
+     * Asserts that the date has the specified hour.
+     *
+     * @param hour the expected hour
+     */
+    DateAssertion hasHour(int hour);
+
+    /**
+     * Asserts that the date has the specified minute.
+     *
+     * @param minute the expected minute
+     */
+    DateAssertion hasMinute(int minute);
+
+    //... we can add more precise conditions
+
+    /**
+     * Asserts that the date has the specified timestamp.
+     *
+     * @param timestamp the expected timestamp
+     * @return the implementing class
+     */
+    DateAssertion hasTime(long timestamp);
 }
