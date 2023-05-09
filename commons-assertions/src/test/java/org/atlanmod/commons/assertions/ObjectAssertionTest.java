@@ -10,6 +10,114 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class ObjectAssertionTest {
 
     @Test
+    @DisplayName("Should pass when the object has the specified property")
+    void hasPropertyWhenObjectHasSpecifiedProperty () {
+        class Person {
+            private String name;
+            private int age;
+
+            public String getName() {
+                return name;
+            }
+
+            public void setName(String name) {
+                this.name = name;
+            }
+
+            public int getAge() {
+                return age;
+            }
+
+            public void setAge(int age) {
+                this.age = age;
+            }
+        }
+
+        Person person = new Person();
+        person.setName("John");
+        person.setAge(30);
+
+        ObjectAssertion assertion = ObjectAssertion.ObjectAssertThat(person).hasProperty("name");
+
+        assertTrue(assertion.check, assertion.message);
+    }
+
+    @Test
+    @DisplayName("Should fail when the object does not have the specified property")
+    void hasPropertyWhenObjectDoesNotHaveSpecifiedProperty () {
+        class Person {
+            private String name;
+            private int age;
+
+            public String getName() {
+                return name;
+            }
+
+            public void setName(String name) {
+                this.name = name;
+            }
+
+            public int getAge() {
+                return age;
+            }
+
+            public void setAge(int age) {
+                this.age = age;
+            }
+        }
+
+        Person person = new Person();
+        person.setName("John");
+        person.setAge(30);
+
+        ObjectAssertion<?, Person> assertion = ObjectAssertion.ObjectAssertThat(person);
+        assertion.hasProperty("email");
+
+        assertFalse(assertion.check());
+        assertTrue(assertion.message().contains("Expecting property \"email\" to exist, but it does not"));
+    }
+
+
+    @Test
+    @DisplayName("Should fail when the object has at least one null property")
+    void hasNoNullPropertiesWhenObjectHasNullProperty() {
+        class Person {
+            private String name;
+            private Integer age;
+            private String address;
+
+            public Person(String name, Integer age, String address) {
+                this.name = name;
+                this.age = age;
+                this.address = address;
+            }
+
+            public String getName() {
+                return name;
+            }
+
+            public Integer getAge() {
+                return age;
+            }
+
+            public String getAddress() {
+                return address;
+            }
+        }
+
+        Person person = new Person("John Doe", null, "123 Main St");
+
+        ObjectAssertion assertion =
+                ObjectAssertion.ObjectAssertThat(person).hasNoNullProperties();
+
+        assertFalse(assertion.check());
+        assertTrue(
+                assertion
+                        .message()
+                        .contains("Expecting property \"age\" to be non-null, but it is null"));
+    }
+
+    @Test
     @DisplayName("Should fail when the object is not an instance of the expected class")
     void isInstanceOfWhenObjectIsNotInstanceOfExpectedClass() {
         ObjectAssertion assertion = ObjectAssertion.ObjectAssertThat(123);

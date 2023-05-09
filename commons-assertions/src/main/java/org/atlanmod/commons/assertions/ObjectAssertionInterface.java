@@ -55,4 +55,5 @@ public interface ObjectAssertionInterface<Myself extends ObjectAssertionInterfac
      * @param expected the expected object
      */
     Myself isNotEqualTo(T expected);
+
 }

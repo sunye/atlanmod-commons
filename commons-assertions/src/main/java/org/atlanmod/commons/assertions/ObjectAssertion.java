@@ -1,5 +1,12 @@
 package org.atlanmod.commons.assertions;
 
+import java.beans.BeanInfo;
+import java.beans.IntrospectionException;
+import java.beans.Introspector;
+import java.beans.PropertyDescriptor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.Objects;
 
 public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
@@ -103,6 +110,53 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
             message += String.format("\nExpecting value (%s) to be different than %s (%s)", actualValue, expected, "");
         }
 
+        return me();
+    }
+
+
+    public Myself hasNoNullProperties() {
+        try {
+            BeanInfo beanInfo = Introspector.getBeanInfo(actualValue.getClass());
+            PropertyDescriptor[] propertyDescriptors = beanInfo.getPropertyDescriptors();
+            for (PropertyDescriptor propertyDescriptor : propertyDescriptors) {
+                Method readMethod = propertyDescriptor.getReadMethod();
+                if (readMethod != null && !Modifier.isStatic(readMethod.getModifiers())) {
+                    Object propertyValue = readMethod.invoke(actualValue);
+                    if (propertyValue == null) {
+                        check = false;
+                        message += String.format("\nExpecting property \"%s\" to be non-null, but it is null", propertyDescriptor.getName());
+                    }
+                }
+            }
+        } catch (IllegalAccessException | InvocationTargetException | IntrospectionException e) {
+
+        }
+        return me();
+    }
+
+
+    public Myself hasProperty(String propertyName) {
+        try {
+            BeanInfo beanInfo = Introspector.getBeanInfo(actualValue.getClass());
+            PropertyDescriptor[] propertyDescriptors = beanInfo.getPropertyDescriptors();
+            for (PropertyDescriptor propertyDescriptor : propertyDescriptors) {
+                if (propertyDescriptor.getName().equals(propertyName)) {
+                    Method readMethod = propertyDescriptor.getReadMethod();
+                    if (readMethod != null && !Modifier.isStatic(readMethod.getModifiers())) {
+                        Object propertyValue = readMethod.invoke(actualValue);
+                        if (propertyValue == null) {
+                            check = false;
+                            message += String.format("\nExpecting property \"%s\" to be non-null, but it is null", propertyDescriptor.getName());
+                        }
+                    }
+                    return me();
+                }
+            }
+            // If we got here, the property was not found
+            check = false;
+            message += String.format("\nExpecting property \"%s\" to exist, but it does not", propertyName);
+        } catch (IllegalAccessException | InvocationTargetException | IntrospectionException e) {
+        }
         return me();
     }
 
