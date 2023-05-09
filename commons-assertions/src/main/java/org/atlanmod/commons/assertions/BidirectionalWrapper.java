@@ -41,6 +41,6 @@ public class BidirectionalWrapper<E> {
     }
 
     public Object get () {
-        return other.value();
+        return other;
     }
 }
