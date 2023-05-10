@@ -44,9 +44,9 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     }
 
     public YOURSELF ensureHandshakeWith(BidirectionalWrapper other) {
-        if (!(actualValue.value() == other && other.value() == actualValue)) {
+        if (!(actualValue.get() == other && other.get() == actualValue)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to validate handshake with %s (%s)", actualValue, other, "");
+            message += String.format("\nExpecting value (%s) to validate handshake with (%s)", actualValue, other, "");
         }
         return me();
     }
