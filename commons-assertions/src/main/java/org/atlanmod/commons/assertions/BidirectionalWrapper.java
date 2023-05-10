@@ -23,6 +23,9 @@ public class BidirectionalWrapper<E> {
 
     public void set (BidirectionalWrapper object) {
         if (this.isSet()) {
+            if (other.isSet()) {
+                other.get().basicUnset();
+            }
             other.basicUnset();
         }
         this.basicSet(object);
@@ -40,7 +43,7 @@ public class BidirectionalWrapper<E> {
         return value;
     }
 
-    public Object get () {
+    public BidirectionalWrapper get () {
         return other;
     }
 }
