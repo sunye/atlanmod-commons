@@ -36,6 +36,8 @@ public class Assertion implements AssertionInterface {
      */
     static final String PATTERNFALSE = "\nExpecting value (%s) not to be %s (%s)";
 
+    public static boolean isActive;
+
     /**
      * Constructs a new Assertion object and associates it with the current thread.
      */
@@ -43,6 +45,8 @@ public class Assertion implements AssertionInterface {
         assertions.put(Thread.currentThread(), this);
         check = true;
         message = String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName());
+
+
     }
 
     /**
