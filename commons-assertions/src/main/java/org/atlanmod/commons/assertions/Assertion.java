@@ -161,6 +161,24 @@ public class Assertion implements AssertionInterface {
         return ObjectAssertion.ObjectAssertThat(actual);
     }
 
+    /**
+     * Return a UnidirectionalAssertion object for performing assertions on UnidirectionalWrapper values.
+     *
+     * @param actual the actual value
+     */
+    public static UnidirectionalAssertion<?, UnidirectionalWrapper> assertThat(UnidirectionalWrapper<?> actual) {
+        return UnidirectionalAssertion.assertThatAssociation(actual);
+    }
+
+    /**
+     * Return a BidirectionalAssertion object for performing assertions on BidirectionalWrapper values.
+     *
+     * @param actual the actual value
+     */
+    public static BidirectionalAssertion<?, BidirectionalWrapper> assertThat(BidirectionalWrapper<?> actual) {
+        return BidirectionalAssertion.assertThatAssociation(actual);
+    }
+
     @Override
     public String toString() {
         return assertion().message();
