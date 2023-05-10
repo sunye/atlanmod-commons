@@ -47,7 +47,6 @@ public class BidirectionalAssertionTest {
         BidirectionalWrapper<Integer> wrapper2 = new BidirectionalWrapper<>(2);
 
         wrapper1.set(wrapper2);
-        wrapper2.set(wrapper1);
 
         assertTrue(assertThat(wrapper1).ensureHandshakeWith(wrapper2).check());
     }
