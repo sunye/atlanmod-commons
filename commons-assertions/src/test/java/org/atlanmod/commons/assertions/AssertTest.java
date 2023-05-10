@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 import static org.atlanmod.commons.Preconditions.requireThat;
@@ -330,24 +331,36 @@ class AssertTest {
         thread1.start();
         thread2.start();
 
-        try {
-            TimeUnit.SECONDS.sleep(1);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+        boolean assertions = false;
+
+        assert (assertions = true) == assertions : "";
+
+
+        //This test will always fail if assertions are disabled
+        if (assertions) {
+
+
+            try {
+                TimeUnit.SECONDS.sleep(1);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+
+
+            String msg = exceptions.get(thread1).getMessage();
+            msg += exceptions.get(thread2).getMessage();
+
+            assertEquals("Assertion failures in thread " + thread1.getName() + " : \n" +
+                    "\n" +
+                    "Expecting value (7) to be null ()\n" +
+                    "Expecting value (7) to be 10 ()Assertion failures in thread " + thread2.getName() + " : \n" +
+                    "\n" +
+                    "Expecting 7 to an instance of java.lang.Class , but it is an instance of (java.lang.Integer)\n" +
+                    "Expecting value (7) to be null ()\n" +
+                    "Expecting value (7) to be 10 ()", msg);
         }
 
-        String msg = exceptions.get(thread1).getMessage();
-        msg += exceptions.get(thread2).getMessage();
-
-        assertEquals("Assertion failures in thread " + thread1.getName() + " : \n" +
-                "\n" +
-                "Expecting value (7) to be null ()\n" +
-                "Expecting value (7) to be 10 ()Assertion failures in thread " + thread2.getName() + " : \n" +
-                "\n" +
-                "Expecting 7 to an instance of java.lang.Class , but it is an instance of (java.lang.Integer)\n" +
-                "Expecting value (7) to be null ()\n" +
-                "Expecting value (7) to be 10 ()", msg);
-        
     }
+
 
 }

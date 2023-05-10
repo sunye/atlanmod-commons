@@ -4,12 +4,12 @@ package org.atlanmod.commons.assertions;
 /**
  * A class that provides assertion methods for comparing objects that implement the Comparable interface.
  *
- * @param <YOURSELF> the type of the subclass that extends ComparableAssertion
- * @param <T>        the type of the object being compared
+ * @param <Myself> the type of the subclass that extends ComparableAssertion
+ * @param <T>      the type of the object being compared
  */
 @SuppressWarnings("PMD.GenericsNaming")
-public class ComparableAssertion<YOURSELF extends ComparableAssertion<YOURSELF, T>, T extends Comparable>
-        extends ObjectAssertion<YOURSELF, T> {
+public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, T extends Comparable>
+        extends ObjectAssertion<Myself, T> {
 
 
     /**
@@ -37,7 +37,7 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion<YOURSELF, 
      * @param other the value to compare against
      */
 
-    public YOURSELF isGreaterThan(Comparable other) {
+    public Myself isGreaterThan(Comparable other) {
         if (actualValue.compareTo(other) <= 0) {
             check = false;
             message += String.format("\nExpecting value (%s) to be strictly greater than %s (%s)", actualValue, other, "");
@@ -51,7 +51,7 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion<YOURSELF, 
      * @param other the value to compare against
      */
 
-    public YOURSELF isLessThan(Comparable other) {
+    public Myself isLessThan(Comparable other) {
         if (actualValue.compareTo(other) >= 0) {
 
             check = false;
@@ -66,7 +66,7 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion<YOURSELF, 
      * @param other the value to compare against
      */
 
-    public YOURSELF isGreaterOrEqualTo(Comparable other) {
+    public Myself isGreaterOrEqualTo(Comparable other) {
         if (actualValue.compareTo(other) < 0) {
 
             check = false;
@@ -81,7 +81,7 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion<YOURSELF, 
      * @param other the value to compare against
      */
 
-    public YOURSELF isLessOrEqualTo(Comparable other) {
+    public Myself isLessOrEqualTo(Comparable other) {
         if (actualValue.compareTo(other) > 0) {
 
             check = false;
@@ -97,7 +97,7 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion<YOURSELF, 
      * @param bound2 the 2nd bound of the range
      */
 
-    public YOURSELF isIn(Comparable bound1, Comparable bound2) {
+    public Myself isIn(Comparable bound1, Comparable bound2) {
         if (!((actualValue.compareTo(bound1) >= 0) && (actualValue.compareTo(bound2) <= 0) || (actualValue.compareTo(bound1) <= 0) && (actualValue.compareTo(bound2) >= 0))) {
 
             check = false;
@@ -113,7 +113,7 @@ public class ComparableAssertion<YOURSELF extends ComparableAssertion<YOURSELF, 
      * @param bound2 the 2nd bound of the range
      */
 
-    public YOURSELF isNotIn(Comparable bound1, Comparable bound2) {
+    public Myself isNotIn(Comparable bound1, Comparable bound2) {
         if (((actualValue.compareTo(bound1) >= 0) && (actualValue.compareTo(bound2) <= 0) || (actualValue.compareTo(bound1) <= 0) && (actualValue.compareTo(bound2) >= 0))) {
 
             check = false;
