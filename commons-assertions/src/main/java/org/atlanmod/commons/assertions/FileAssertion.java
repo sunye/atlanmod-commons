@@ -46,7 +46,7 @@ public class FileAssertion extends ObjectAssertion {
      * Asserts that the file does not exist.
      */
     public FileAssertion doesNotExist() {
-        if (!actualValue.exists()) {
+        if (actualValue.exists()) {
             check = false;
             message += String.format("\nExpecting file (%s) not to exist but it does", actualValue);
         }
