@@ -11,6 +11,9 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
         return (UnidirectionalAssertion) assertion();
     }
 
+    /**
+     * Assert that actual is associated to another object
+     */
     public YOURSELF isSet() {
         if (!actualValue.isSet()) {
             check = false;
@@ -19,6 +22,9 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
         return me();
     }
 
+    /**
+     * Assert that actual is not associated to another object
+     */
     public YOURSELF isNotSet() {
         if (actualValue.isSet()) {
             check = false;
@@ -27,6 +33,11 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
         return me();
     }
 
+    /**
+     * Assert that actual is associated to a specified object
+     *
+     * @param object the object actual should be associated with
+     */
     public YOURSELF isAssociatedTo(Object object) {
         if (actualValue.get() != object) {
             check = false;
@@ -35,6 +46,11 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
         return me();
     }
 
+    /**
+     * Assert that actual is not associated to a specified object
+     *
+     * @param object the object actual should not be associated with
+     */
     public YOURSELF isNotAssociatedTo(Object object) {
         if (actualValue.get() == object) {
             check = false;
