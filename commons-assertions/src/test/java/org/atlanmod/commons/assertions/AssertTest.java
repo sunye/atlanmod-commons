@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.atlanmod.commons.Preconditions.requireThat;
 
@@ -295,22 +295,18 @@ class AssertTest {
      */
     @Test
     public void threadTest() {
+
+
         Thread thread1 = new Thread(() -> {
-            System.out.println("thread1");
             Integer a = 7;
             Integer b = 10;
-
             assert assertThat(a).isNull().isEqualTo(b).check() : assertion().message();
-            System.out.println("thread1");
         });
 
 
         Thread thread2 = new Thread(() -> {
-            System.out.println("thread2");
             Integer a = 7;
             Integer b = 10;
-
-
             assert assertThat(a).isInstanceOf(Long.TYPE).isNull().isEqualTo(b).check() : assertion().message();
             System.out.println("thread2");
         });
@@ -340,10 +336,14 @@ class AssertTest {
         if (assertions) {
 
 
-            try {
-                TimeUnit.SECONDS.sleep(1);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+            while (thread1.isAlive() || thread2.isAlive()) {
+
+                try {
+                    TimeUnit.MILLISECONDS.sleep(15);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+
             }
 
 
