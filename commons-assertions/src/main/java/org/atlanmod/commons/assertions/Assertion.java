@@ -4,6 +4,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import java.io.File;
 
 /**
  * The Assertion class provides a set of methods for performing assertions on various types of values.
@@ -185,6 +186,10 @@ public class Assertion implements AssertionInterface {
      */
     public static BidirectionalAssertion<?, BidirectionalWrapper> assertThat(BidirectionalWrapper<?> actual) {
         return BidirectionalAssertion.assertThatAssociation(actual);
+    }
+
+    public static FileAssertion assertThat(File actual) {
+        return FileAssertion.FileAssertThat(actual);
     }
 
     @Override
