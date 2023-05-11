@@ -46,7 +46,7 @@ public class Assertion implements AssertionInterface {
         check = true;
         message = String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName());
 
-
+        assert (isActive = true) == isActive;
     }
 
     /**
