@@ -5,6 +5,7 @@ import java.util.Date;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.io.File;
+import java.util.function.Predicate;
 
 /**
  * The Assertion class provides a set of methods for performing assertions on various types of values.
@@ -37,6 +38,8 @@ public class Assertion implements AssertionInterface {
      */
     static final String PATTERNFALSE = "\nExpecting value (%s) not to be %s (%s)";
 
+
+
     public static boolean isActive;
 
     /**
@@ -50,7 +53,6 @@ public class Assertion implements AssertionInterface {
         if (isActive)
             assertions.put(Thread.currentThread(), this);
     }
-
     /**
      * Returns the current Assertion object associated with the current thread.
      */
@@ -195,6 +197,20 @@ public class Assertion implements AssertionInterface {
     @Override
     public String toString() {
         return assertion().message();
+    }
+
+    public interface Invariant<T> {
+        boolean test(T obj);
+    }
+
+    public static <T> void checkInvariant(T obj, Invariant<T> inv, String message) {
+        if (!inv.test(obj)) {
+            throw new IllegalStateException(message);
+        }
+    }
+
+    public static <T> Invariant<T> createInv(Predicate<T> predicate) {
+        return obj -> predicate.test(obj);
     }
 
 }
