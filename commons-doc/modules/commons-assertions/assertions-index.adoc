@@ -2,7 +2,7 @@
 
 == What is commons-assertions ?
 
-commons-assertions is library for performing assertions in Java code, more specifically, it is built around the `assert` keyword in Java, and allows the assertions to be enabled or disabled based on the `-ea` JVM option :
+commons-assertions is a library for performing assertions in Java code, more specifically, it is built around the `assert` keyword in Java, and allows the assertions to be enabled or disabled based on the `-ea` JVM option :
 
 [source,language = "java"]
 ----
@@ -14,6 +14,50 @@ assert assertThat(setofInts).contains(10).check() : assertion().message() ;
 While other libraries that provide the same functionality exist, the advantage of using commons-assertion over other libraries is the ability to remove all assertions when not using the `-ea` keyword, and thus removing the overhead of allocating new objects and testing if the assertions are enabled or not.
 The code related to assertions will be skipped, and thus production code won't have to be slower if one wants to make it safer using assertions.
 
-Our assertions are also easy to type, easy t understand at a glance and provide clear messages when an error occurs. They also are suitable to use in threaded environments as they were built with the ability to be used on multiple threads without overlapping.
+Our assertions are also easy to type, easy to understand at a glance and provide clear messages when an error occurs.
+They also are suitable to use in threaded environments as they were built with the ability to be used on multiple threads without overlapping.
 
 == How to use assertion-commons
+
+=== 1. Add the AtlanMod Commons dependency in your maven build file :
+
+[source,language='xml']
+----
+<dependencies>
+  <dependency>
+    <groupId>org.atlanmod.commons</groupId>
+    <artifactId>commons-core</artifactId>
+    <version>1.1.0</version>
+  </dependency>
+
+  <dependency>
+    <groupId>org.atlanmod.commons</groupId>
+    <artifactId>commons-testing</artifactId>
+    <version>1.1.0</version>
+  </dependency>
+</dependencies>
+
+----
+
+=== 2. Import the static methods from commons-assertions
+
+[source,language='java']
+----
+import static org.atlanmod.commons.assertions.Assertion.*;
+----
+
+=== 3. Start writing assertions !
+
+[source,language='java']
+----
+String commons = "commons-assertions is a library for performing assertions in Java code"
+
+assert assertThat(commons).startsWith("commons").isNotNull().hasLength(70).check() : assertion().message() ;
+----
+
+== More information :
+
+* The xref:/pages/FAQ.adoc[FAQ] might answer questions.
+* Source code : https://gitlab.univ-nantes.fr/atlanmod/commons/-/tree/master/commons-assertions[GitLab]
+* xref:floats.adoc[Floating point assertions]
+* xref:comparisons.adoc[Why use commons-assertions over other libraries ? A comparison]

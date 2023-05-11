@@ -42,18 +42,22 @@ public class Assertion implements AssertionInterface {
      * Constructs a new Assertion object and associates it with the current thread.
      */
     Assertion() {
-        assertions.put(Thread.currentThread(), this);
+        isActive = false;
+        assert (isActive = true) == isActive;
         check = true;
         message = String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName());
-
-        assert (isActive = true) == isActive;
+        if (isActive)
+            assertions.put(Thread.currentThread(), this);
     }
 
     /**
      * Returns the current Assertion object associated with the current thread.
      */
     public static Assertion assertion() {
-        return assertions.get(Thread.currentThread());
+        if (isActive && assertions.containsKey(Thread.currentThread()))
+            return assertions.get(Thread.currentThread());
+        else
+            return null;
     }
 
     /**
