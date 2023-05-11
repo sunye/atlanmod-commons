@@ -11,6 +11,9 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
         return (BidirectionalAssertion) assertion();
     }
 
+    /**
+     * Assert that actual is associated to another object
+     */
     public YOURSELF isSet() {
         if (!actualValue.isSet()) {
             check = false;
@@ -19,6 +22,9 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
         return me();
     }
 
+    /**
+     * Assert that actual is not associated to another object
+     */
     public YOURSELF isNotSet() {
         if (actualValue.isSet()) {
             check = false;
@@ -27,6 +33,11 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
         return me();
     }
 
+    /**
+     * Assert that actual is associated to a specified object
+     *
+     * @param object the object actual should be associated with
+     */
     public YOURSELF hasValue(Object object) {
         if (actualValue.value() != object) {
             check = false;
@@ -35,6 +46,11 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
         return me();
     }
 
+    /**
+     * Assert that actual is not associated to a specified object
+     *
+     * @param object the object actual should not be associated with
+     */
     public YOURSELF hasNotValue(Object object) {
         if (actualValue.value() == object) {
             check = false;
@@ -43,6 +59,12 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
         return me();
     }
 
+    /**
+     * Assert that actual is correctly linked with another Bidirectional association,
+     * ensuring handshake
+     *
+     * @param other the BidirectionalWrapper actual should validate handshake with
+     */
     public YOURSELF ensureHandshakeWith(BidirectionalWrapper other) {
         if (!(actualValue.get() == other && other.get() == actualValue)) {
             check = false;
