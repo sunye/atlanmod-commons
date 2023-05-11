@@ -16,7 +16,7 @@ public class BidirectionalAssertionTest {
     void hasNotValueWhenActualValueIsNotEqualToGivenObject() {
         BidirectionalWrapper<String> wrapper = new BidirectionalWrapper<>("Hello");
         BidirectionalAssertion<?, BidirectionalWrapper> assertion =
-                assertThatAssociation(wrapper);
+                BidirectionalAssertion.assertThatAssociation(wrapper);
 
         assertion.hasNotValue("World");
 

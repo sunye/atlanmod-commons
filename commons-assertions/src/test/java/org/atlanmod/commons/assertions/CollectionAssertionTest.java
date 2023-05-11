@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import static org.atlanmod.commons.assertions.Assertion.assertThat;
-import static org.atlanmod.commons.assertions.Assertion.assertion;
 import static org.atlanmod.commons.assertions.CollectionAssertion.collectionAssertThat;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -22,7 +21,7 @@ public class CollectionAssertionTest {
         collection.add("element2");
         collection.add("element3");
 
-        CollectionAssertion collectionAssertion = collectionAssertThat(collection);
+        CollectionAssertion<?, Collection<?>> collectionAssertion = collectionAssertThat(collection);
         assertTrue(collectionAssertion.isValidIndex(0).check());
         assertTrue(collectionAssertion.isValidIndex(1).check());
         assertTrue(collectionAssertion.isValidIndex(2).check());
@@ -36,7 +35,7 @@ public class CollectionAssertionTest {
         collection.add("element2");
         collection.add("element3");
 
-        CollectionAssertion collectionAssertion = collectionAssertThat(collection);
+        CollectionAssertion<?, Collection<?>> collectionAssertion = collectionAssertThat(collection);
         collectionAssertion.isValidIndex(-1);
 
         assertFalse(collectionAssertion.check());
@@ -51,7 +50,7 @@ public class CollectionAssertionTest {
         collection.add("element2");
         collection.add("element3");
 
-        CollectionAssertion collectionAssertion = collectionAssertThat(collection);
+        CollectionAssertion<?, Collection<?>> collectionAssertion = collectionAssertThat(collection);
         collectionAssertion.isValidIndex(5);
 
         assertFalse(collectionAssertion.check());
@@ -66,7 +65,7 @@ public class CollectionAssertionTest {
         collection.add("element2");
         collection.add("element3");
 
-        CollectionAssertion collectionAssertion = collectionAssertThat(collection);
+        CollectionAssertion<?, Collection<?>> collectionAssertion = collectionAssertThat(collection);
 
         assertFalse(collectionAssertion.isValidIndex(collection.size()).check);
         assertTrue(collectionAssertion.message().contains("\nExpecting index (3) to be valid for collection ([element1, element2, element3])")
@@ -85,7 +84,7 @@ public class CollectionAssertionTest {
         expected.add("one");
         expected.add("two");
 
-        CollectionAssertion assertion = collectionAssertThat(actual);
+        CollectionAssertion<?, Collection<?>> assertion = collectionAssertThat(actual);
 
         assertion.containsExactly(expected);
 
@@ -109,7 +108,7 @@ public class CollectionAssertionTest {
         expected.add(2);
         expected.add(3);
 
-        CollectionAssertion assertion = collectionAssertThat(actual);
+        CollectionAssertion<?, Collection<?>> assertion = collectionAssertThat(actual);
         assertion.containsExactly(expected);
 
         assertTrue(assertion.check());
@@ -130,7 +129,7 @@ public class CollectionAssertionTest {
         expected.add(3);
         expected.add(4);
 
-        CollectionAssertion assertion = collectionAssertThat(actual);
+        CollectionAssertion<?, Collection<?>> assertion = collectionAssertThat(actual);
 
         assertion.containsExactly(expected);
 
@@ -153,7 +152,7 @@ public class CollectionAssertionTest {
         expected.add(1);
         expected.add(3);
 
-        CollectionAssertion assertion = collectionAssertThat(actual);
+        CollectionAssertion<?, Collection<?>> assertion = collectionAssertThat(actual);
 
         assertion.containsExactly(expected);
 
@@ -180,7 +179,7 @@ public class CollectionAssertionTest {
         expected.add(2);
         expected.add(1);
 
-        CollectionAssertion assertion = collectionAssertThat(actual);
+        CollectionAssertion<?, Collection<?>> assertion = collectionAssertThat(actual);
 
         assertFalse(assertion.containsExactly(expected).check);
         assertTrue(
@@ -208,7 +207,7 @@ public class CollectionAssertionTest {
         expectedCollection.add("two");
         expectedCollection.add("three");
 
-        CollectionAssertion collectionAssertion = collectionAssertThat(actualCollection);
+        CollectionAssertion<?, Collection<?>> collectionAssertion = collectionAssertThat(actualCollection);
         collectionAssertion.hasSameSizeAs(expectedCollection);
 
         assertTrue(collectionAssertion.check());
@@ -227,7 +226,7 @@ public class CollectionAssertionTest {
         givenCollection.add("one");
         givenCollection.add("two");
 
-        CollectionAssertion collectionAssertion = collectionAssertThat(actualCollection);
+        CollectionAssertion<?, Collection<?>> collectionAssertion = collectionAssertThat(actualCollection);
         collectionAssertion.hasSameSizeAs(givenCollection);
 
         assertFalse(collectionAssertion.check());
@@ -268,7 +267,6 @@ public class CollectionAssertionTest {
         expected.add(2);
 
         assertFalse(assertThat(actual).areIteratorsEquals(expected.iterator()).check());
-        System.out.println(assertion().message());
     }
 
     @Test
@@ -286,7 +284,6 @@ public class CollectionAssertionTest {
         expected.add(3);
 
         assertFalse(assertThat(actual).areIteratorsEquals(expected.iterator()).check());
-        System.out.println(assertion().message());
     }
 
     @Test
@@ -302,10 +299,9 @@ public class CollectionAssertionTest {
         expected.add("two");
         expected.add("four");
 
-        CollectionAssertion collectionAssertion = collectionAssertThat(actual);
+        CollectionAssertion<?, Collection<?>> collectionAssertion = collectionAssertThat(actual);
 
         assertFalse(collectionAssertion.areIteratorsEquals(expected.iterator()).check);
-        System.out.println(assertion().message());
     }
 
     @Test
@@ -316,11 +312,10 @@ public class CollectionAssertionTest {
         collection.add("element2");
         collection.add("element3");
 
-        CollectionAssertion collectionAssertion =
+        CollectionAssertion<?, Collection<?>> collectionAssertion =
                 collectionAssertThat(collection);
 
         assertFalse(collectionAssertion.hasSize(2).check);
-        System.out.println(assertion().message());
     }
 
     @Test
@@ -343,7 +338,7 @@ public class CollectionAssertionTest {
         collection.add("element2");
         collection.add("element3");
 
-        CollectionAssertion assertion = collectionAssertThat(collection);
+        CollectionAssertion<?, Collection<?>> assertion = collectionAssertThat(collection);
         assertion.contains("element2");
 
         assertTrue(assertion.check());
@@ -357,10 +352,9 @@ public class CollectionAssertionTest {
         collection.add("element2");
         collection.add("element3");
 
-        CollectionAssertion assertion = collectionAssertThat(collection);
+        CollectionAssertion<?, Collection<?>> assertion = collectionAssertThat(collection);
         assertion.contains("element4");
 
         assertFalse(assertion.check());
-        System.out.println(assertion().message());
     }
 }

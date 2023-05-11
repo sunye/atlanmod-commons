@@ -9,11 +9,11 @@ public class InvariantAssertionTest {
         public Person(int age) {
             this.age = age;
             Assertion.Invariant<Person> inv = Assertion.createInv(p -> p.age > 0);
-            Assertion.checkInvariant(this, inv, "Age must be positive");
+            Assertion.checkInvariant(this, inv);
         }
         public void setAge(int age) {
             Assertion.Invariant<Person> inv = Assertion.createInv(p -> age > 0);
-            Assertion.checkInvariant(this, inv, "Age must be positive");
+            Assertion.checkInvariant(this, inv);
             this.age = age;
         }
         public int getAge(){
@@ -22,7 +22,7 @@ public class InvariantAssertionTest {
     }
 
 
-    Person p1 = new Person(15);
+    Person p1 = new Person(14);
     @Test
     void testInvariantTrue(){
         Assertion.Invariant i;
@@ -30,6 +30,6 @@ public class InvariantAssertionTest {
             boolean b = p1.age == 15;
             return b;
         });
-        Assertion.checkInvariant(p1,i,i.toString());
+        Assertion.checkInvariant(p1,i);
     }
 }

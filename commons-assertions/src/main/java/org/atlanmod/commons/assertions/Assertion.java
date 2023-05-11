@@ -203,9 +203,9 @@ public class Assertion implements AssertionInterface {
         boolean test(T obj);
     }
 
-    public static <T> void checkInvariant(T obj, Invariant<T> inv, String message) {
+    public static <T> void checkInvariant(T obj, Invariant<T> inv) {
         if (!inv.test(obj)) {
-            throw new IllegalStateException(message);
+            throw new AssertionError(assertion().message());
         }
     }
 
