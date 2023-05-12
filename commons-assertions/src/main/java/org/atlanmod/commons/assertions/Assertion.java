@@ -37,9 +37,10 @@ public class Assertion implements AssertionInterface {
      * The pattern used to format assertion messages when the assertion fails.
      */
     static final String PATTERNFALSE = "\nExpecting value (%s) not to be %s (%s)";
-
-
-
+    
+    /**
+     * Ensure that assertions are enabled using {@code -ea} flag in the JVM
+     */
     public static boolean isActive;
 
     /**
@@ -53,6 +54,7 @@ public class Assertion implements AssertionInterface {
         if (isActive)
             assertions.put(Thread.currentThread(), this);
     }
+
     /**
      * Returns the current Assertion object associated with the current thread.
      */
@@ -190,6 +192,11 @@ public class Assertion implements AssertionInterface {
         return BidirectionalAssertion.assertThatAssociation(actual);
     }
 
+    /**
+     * Return a FileAssertion object for performing assertions on File values.
+     *
+     * @param actual the actual value
+     */
     public static FileAssertion assertThat(File actual) {
         return FileAssertion.FileAssertThat(actual);
     }
