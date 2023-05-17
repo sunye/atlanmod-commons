@@ -12,12 +12,12 @@ public class InvariantAssertionTest {
 
         public Person(int age) {
             this.age = age;
-            Assertion.Invariant<Person> inv = Assertion.createInv(p -> p.age > 0);
+            Invariant<Person> inv = Assertions.createInv(p -> p.age > 0);
             assertThat(this).checkInvariant(inv);
         }
 
         public void setAge(int age) {
-            Assertion.Invariant<Person> inv = Assertion.createInv(p -> age > 0);
+            Invariant<Person> inv = Assertions.createInv(p -> age > 0);
             assertThat(this).checkInvariant(inv);
             this.age = age;
         }
@@ -32,8 +32,8 @@ public class InvariantAssertionTest {
 
     @Test
     void testInvariantTrue() {
-        Assertion.Invariant i;
-        i = Assertion.createInv((Person p1) -> {
+        Invariant i;
+        i = Assertions.createInv((Person p1) -> {
             boolean b = p1.age == 14;
             return b;
         });
@@ -44,8 +44,8 @@ public class InvariantAssertionTest {
 
     @Test
     void testInvariantFalse() {
-        Assertion.Invariant i;
-        i = Assertion.createInv((Person p1) -> {
+        Invariant i;
+        i = Assertions.createInv((Person p1) -> {
             boolean b = p1.age == 15;
             return b;
         });

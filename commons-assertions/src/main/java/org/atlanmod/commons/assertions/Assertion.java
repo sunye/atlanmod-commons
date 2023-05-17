@@ -6,7 +6,6 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.io.File;
-import java.util.function.Predicate;
 
 /**
  * The Assertion class provides a set of methods for performing assertions on various types of values.
@@ -41,21 +40,16 @@ public class Assertion implements AssertionInterface {
      */
     static final String PATTERNFALSE = "\nExpecting value (%s) not to be %s (%s)";
 
-    /**
-     * Ensure that assertions are enabled using {@code -ea} flag in the JVM
-     */
-    public static boolean isActive;
+
 
     /**
      * Constructs a new Assertion object and associates it with the current thread.
      */
     Assertion(Object actualValue) {
         this.actualValue = actualValue;
-        isActive = false;
-        assert (isActive = true) == isActive;
         check = true;
         message = String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName());
-        if (isActive)
+        if (Assertions.isActive)
             assertions.put(Thread.currentThread(), this);
     }
 
@@ -63,7 +57,7 @@ public class Assertion implements AssertionInterface {
      * Returns the current Assertion object associated with the current thread.
      */
     public static Assertion assertion() {
-        if (isActive && assertions.containsKey(Thread.currentThread()))
+        if (Assertions.isActive && assertions.containsKey(Thread.currentThread()))
             return assertions.get(Thread.currentThread());
         else
             return null;
@@ -210,19 +204,11 @@ public class Assertion implements AssertionInterface {
         return Objects.requireNonNull(assertion()).message();
     }
 
-    public interface Invariant<T> {
-        boolean test(T obj);
-    }
-
     public <T> void checkInvariant(Invariant<T> inv) {
         if (!inv.test((T) actualValue)) {
             check = false;
             message += String.format("\nExpecting actual (%s) to respect invariant (%s), but it does not", actualValue, inv);
         }
-    }
-
-    public static <T> Invariant<T> createInv(Predicate<T> predicate) {
-        return obj -> predicate.test(obj);
     }
 
 }
