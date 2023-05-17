@@ -2,6 +2,7 @@ package org.atlanmod.commons.assertions;
 
 import java.util.Collection;
 import java.util.Date;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.io.File;
@@ -37,7 +38,7 @@ public class Assertion implements AssertionInterface {
      * The pattern used to format assertion messages when the assertion fails.
      */
     static final String PATTERNFALSE = "\nExpecting value (%s) not to be %s (%s)";
-    
+
     /**
      * Ensure that assertions are enabled using {@code -ea} flag in the JVM
      */
@@ -203,7 +204,7 @@ public class Assertion implements AssertionInterface {
 
     @Override
     public String toString() {
-        return assertion().message();
+        return Objects.requireNonNull(assertion()).message();
     }
 
     public interface Invariant<T> {
