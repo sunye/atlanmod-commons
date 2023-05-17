@@ -17,7 +17,7 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
      * @param actual the actual date being asserted
      */
     public DateAssertion(Date actual) {
-        super();
+        super(actual);
         this.actual = actual;
     }
 
@@ -131,7 +131,7 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
 
         if (year != otherYear) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same year as %s but year is different",actual,other);
+            message += String.format("\nExpecting Date %s to have same year as %s but year is different", actual, other);
         }
 
         return this;
@@ -148,8 +148,8 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
         int otherMonthValue = other.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
 
         if (monthValue != otherMonthValue) {
-            check=false;
-            message += String.format("\nExpecting Date %s to have same month as %s but month is different",actual,other);
+            check = false;
+            message += String.format("\nExpecting Date %s to have same month as %s but month is different", actual, other);
         }
 
         return this;
@@ -166,8 +166,8 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
         int otherdayOfMonthValue = other.toInstant().atZone(ZoneId.systemDefault()).getDayOfMonth();
 
         if (dayOfMonthValue != otherdayOfMonthValue) {
-            check=false;
-            message += String.format("\nExpecting Date %s to have same day as %s but day is different",actual,other);
+            check = false;
+            message += String.format("\nExpecting Date %s to have same day as %s but day is different", actual, other);
         }
 
         return this;
@@ -184,8 +184,8 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
         int otherHour = other.toInstant().atZone(ZoneId.systemDefault()).getHour();
 
         if (hour != otherHour) {
-            check=false;
-            message += String.format("\nExpecting Date %s to have same hour as %s but hour is different",actual,other);
+            check = false;
+            message += String.format("\nExpecting Date %s to have same hour as %s but hour is different", actual, other);
         }
 
         return this;
@@ -200,9 +200,9 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
     public DateAssertion hasYear(int year) {
         int currentYear = this.actual.toInstant().atZone(ZoneId.systemDefault()).getYear();
 
-        if (!(currentYear == year)){
+        if (!(currentYear == year)) {
             check = false;
-            message += String.format("\nExpecting year to be %s but it was %s",year,currentYear);
+            message += String.format("\nExpecting year to be %s but it was %s", year, currentYear);
         }
         return this;
     }
@@ -216,9 +216,9 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
     public DateAssertion hasMonth(int month) {
         int currentMonth = this.actual.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
 
-        if (currentMonth != month){
+        if (currentMonth != month) {
             check = false;
-            message += String.format("\nExpecting month to be %s but it was %s",month,currentMonth);
+            message += String.format("\nExpecting month to be %s but it was %s", month, currentMonth);
         }
         return this;
     }
@@ -232,9 +232,9 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
     public DateAssertion hasDay(int day) {
         int currentDay = this.actual.toInstant().atZone(ZoneId.systemDefault()).getDayOfYear();
 
-        if (currentDay != day){
+        if (currentDay != day) {
             check = false;
-            message += String.format("\nExpecting day to be %s but it was %s",day,currentDay);
+            message += String.format("\nExpecting day to be %s but it was %s", day, currentDay);
         }
         return this;
     }
@@ -248,9 +248,9 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
     public DateAssertion hasHour(int hour) {
         int currentHour = this.actual.toInstant().atZone(ZoneId.systemDefault()).getHour();
 
-        if (currentHour != hour){
+        if (currentHour != hour) {
             check = false;
-            message += String.format("\nExpecting hour to be %s but it was %s",hour,currentHour);
+            message += String.format("\nExpecting hour to be %s but it was %s", hour, currentHour);
         }
         return this;
     }
@@ -264,9 +264,9 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
     public DateAssertion hasMinute(int minute) {
         int currentMinute = this.actual.toInstant().atZone(ZoneId.systemDefault()).getMinute();
 
-        if (currentMinute != minute){
+        if (currentMinute != minute) {
             check = false;
-            message += String.format("\nExpecting day to be %s but it was %s",minute,currentMinute);
+            message += String.format("\nExpecting day to be %s but it was %s", minute, currentMinute);
         }
         return this;
     }
@@ -287,7 +287,6 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
 
         return this;
     }
-
 
 
 }

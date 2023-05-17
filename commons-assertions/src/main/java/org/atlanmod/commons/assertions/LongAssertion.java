@@ -6,7 +6,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
     private long value;
 
     private LongAssertion(long actual) {
-        super();
+        super(actual);
         value = actual;
     }
 
@@ -109,7 +109,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
      */
     @Override
     public LongAssertionInterface isIn(long bound1, long bound2) {
-        if (!((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
+        if (!((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
             message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
@@ -124,7 +124,7 @@ public class LongAssertion extends Assertion implements LongAssertionInterface {
      */
     @Override
     public LongAssertionInterface isNotIn(long bound1, long bound2) {
-        if (((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
+        if (((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
             message += String.format("\nExpecting value (%s) to not be between %s and %s", value, bound1, bound2);
         }

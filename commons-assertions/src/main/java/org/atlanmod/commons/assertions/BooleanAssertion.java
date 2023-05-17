@@ -17,7 +17,7 @@ public class BooleanAssertion extends Assertion implements BooleanAssertionInter
      * @param actual the actual value of the boolean variable being asserted
      */
     private BooleanAssertion(boolean actual) {
-        super();
+        super(actual);
         expression = actual;
     }
 

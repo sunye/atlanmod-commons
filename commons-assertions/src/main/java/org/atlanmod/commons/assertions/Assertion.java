@@ -14,6 +14,8 @@ import java.util.function.Predicate;
  */
 public class Assertion implements AssertionInterface {
 
+    final Object actualValue;
+
     /**
      * A map of Assertion objects associated with each thread.
      */
@@ -47,7 +49,8 @@ public class Assertion implements AssertionInterface {
     /**
      * Constructs a new Assertion object and associates it with the current thread.
      */
-    Assertion() {
+    Assertion(Object actualValue) {
+        this.actualValue = actualValue;
         isActive = false;
         assert (isActive = true) == isActive;
         check = true;
@@ -211,9 +214,10 @@ public class Assertion implements AssertionInterface {
         boolean test(T obj);
     }
 
-    public static <T> void checkInvariant(T obj, Invariant<T> inv) {
-        if (!inv.test(obj)) {
-            throw new AssertionError(assertion().message());
+    public <T> void checkInvariant(Invariant<T> inv) {
+        if (!inv.test((T) actualValue)) {
+            check = false;
+            message += String.format("\nExpecting actual (%s) to respect invariant (%s), but it does not", actualValue, inv);
         }
     }
 

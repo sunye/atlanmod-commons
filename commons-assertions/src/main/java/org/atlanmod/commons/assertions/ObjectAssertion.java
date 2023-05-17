@@ -15,7 +15,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
     final T actualValue;
 
     ObjectAssertion(T obj) {
-        super();
+        super(obj);
         actualValue = obj;
     }
 

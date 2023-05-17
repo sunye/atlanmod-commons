@@ -6,7 +6,6 @@ import java.awt.*;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.atlanmod.commons.Preconditions.requireThat;
 
@@ -32,7 +31,7 @@ class AssertTest {
     @Test
     public void AssertionTest() {
 
-        assertTrue(new Assertion().check());
+        assertTrue(new Assertion(1).check());
         assertTrue(assertion().message().equals(String.format("Assertion failures in thread %s : \n", Thread.currentThread().getName())));
 
 

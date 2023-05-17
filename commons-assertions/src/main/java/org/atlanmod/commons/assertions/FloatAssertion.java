@@ -22,7 +22,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     }
 
     private FloatAssertion(float actual) {
-        super();
+        super(actual);
         value = actual;
         tolerance = 0f;
     }
@@ -78,7 +78,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     /**
      * Assert that actual is strictly greater than other
      *
-     * @param other  the float actual should be strictly greater than
+     * @param other the float actual should be strictly greater than
      */
     @Override
     public FloatAssertionInterface isGreaterThan(float other) {
@@ -147,7 +147,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
      */
     @Override
     public FloatAssertionInterface isIn(float bound1, float bound2) {
-        if (!((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
+        if (!((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
             message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
@@ -164,7 +164,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
      */
     @Override
     public FloatAssertionInterface isNotIn(float bound1, float bound2) {
-        if (((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
+        if (((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
             message += String.format("\nExpecting value (%s) not to be between %s and %s", value, bound1, bound2);
         }

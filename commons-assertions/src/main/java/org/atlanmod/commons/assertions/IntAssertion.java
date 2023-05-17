@@ -5,7 +5,7 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
     private int value;
 
     IntAssertion(int actual) {
-        super();
+        super(actual);
         value = actual;
     }
 
@@ -108,7 +108,7 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
      */
     @Override
     public IntAssertionInterface isIn(int bound1, int bound2) {
-        if (!((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
+        if (!((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
             message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
@@ -123,7 +123,7 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
      */
     @Override
     public IntAssertionInterface isNotIn(int bound1, int bound2) {
-        if (((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
+        if (((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
             message += String.format("\nExpecting value (%s) to not be between %s and %s", value, bound1, bound2);
         }

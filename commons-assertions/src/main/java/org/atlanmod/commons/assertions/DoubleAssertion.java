@@ -23,7 +23,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
 
 
     private DoubleAssertion(double actual) {
-        super();
+        super(actual);
         value = actual;
         tolerance = 0.0;
     }
@@ -147,7 +147,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
      */
     @Override
     public DoubleAssertionInterface isIn(double bound1, double bound2) {
-        if (!((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
+        if (!((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
             message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
@@ -164,7 +164,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
      */
     @Override
     public DoubleAssertionInterface isNotIn(double bound1, double bound2) {
-        if (((value >= bound1 && value <= bound2)||(value <= bound1 && value >= bound2))) {
+        if (((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
             message += String.format("\nExpecting value (%s) not to be between %s and %s", value, bound1, bound2);
         }
@@ -183,7 +183,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     public DoubleAssertionInterface isNegative() {
         if (value >= 0) {
             check = false;
-            message += String.format("\nExpecting double (%f) to be negative",value);
+            message += String.format("\nExpecting double (%f) to be negative", value);
         }
         return this;
 
