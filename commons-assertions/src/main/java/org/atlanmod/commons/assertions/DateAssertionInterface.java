@@ -1,6 +1,8 @@
 package org.atlanmod.commons.assertions;
 
 import java.time.Duration;
+import java.time.Month;
+import java.time.Year;
 import java.util.Date;
 
 public interface DateAssertionInterface extends AssertionInterface {
@@ -99,14 +101,14 @@ public interface DateAssertionInterface extends AssertionInterface {
      *
      * @param year the expected year
      */
-    DateAssertion hasYear(int year);
+    DateAssertion hasYear(Year year);
 
     /**
      * Asserts that the date has the specified month.
      *
      * @param month the expected month
      */
-    DateAssertion hasMonth(int month);
+    DateAssertion hasMonth(Month month);
 
     /**
      * Asserts that the date has the specified day.
