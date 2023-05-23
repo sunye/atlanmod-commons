@@ -683,15 +683,15 @@ public class Guards {
         return new StringPredicate(CONTEXT, expression);
     }
 
-    public static ObjectPredicate<ObjectPredicate, Object> checkThat(Object expression) {
+    public static <T> ObjectPredicate<?, T> checkThat(Object expression) {
         return new ObjectPredicate(CONTEXT, expression);
     }
 
-    public static ComparablePredicate<ComparablePredicate, Comparable> checkThat(Comparable expression) {
+    public static ComparablePredicate<?, Comparable> checkThat(Comparable expression) {
         return new ComparablePredicate(CONTEXT, expression);
     }
 
-    public static CollectionPredicate<CollectionPredicate, Collection> checkThat(Collection<?> expression) {
+    public static <T> CollectionPredicate<?, Collection<? extends T>> checkThat(Collection<?> expression) {
         return new CollectionPredicate(CONTEXT, expression);
     }
 

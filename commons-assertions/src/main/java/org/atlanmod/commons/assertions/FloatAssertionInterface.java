@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Atlanmod.
+ * Copyright (c) 2017-23 Atlanmod.
  *
  * All rights reserved. This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License v2.0 which accompanies
@@ -39,7 +39,7 @@ public interface FloatAssertionInterface extends AssertionInterface {
     /**
      * Assert that actual is strictly greater than other
      *
-     * @param other the float actual should be strictly greater than
+     * @param other  the float actual should be strictly greater than
      */
     FloatAssertionInterface isGreaterThan(float other);
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Atlanmod.
+ * Copyright (c) 2017-23 Atlanmod.
  *
  * All rights reserved. This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License v2.0 which accompanies
@@ -25,11 +25,13 @@ public interface BooleanAssertionInterface extends AssertionInterface {
 
     /**
      * Asserts that the actual value is true.
+     *
      */
     BooleanAssertionInterface isTrue();
 
     /**
      * Asserts that the actual value is false.
+     *
      */
     BooleanAssertionInterface isFalse();
 }

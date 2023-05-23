@@ -8,7 +8,7 @@ import static org.atlanmod.commons.predicate.TestUtility.throwsGuardException;
 
 class ComparablePredicateTest {
 
-    private ComparablePredicate<ComparablePredicate, Comparable> predicate_with_int_10;
+    private ComparablePredicate<?, Comparable> predicate_with_int_10;
 
     @BeforeEach
     void setUp() {

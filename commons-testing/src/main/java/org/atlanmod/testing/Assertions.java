@@ -40,11 +40,11 @@ public class Assertions {
         return new StringPredicate(CONTEXT, actual);
     }
 
-    public static ObjectPredicate<ObjectPredicate, Object> assertThat(Object actual) {
+    public static ObjectPredicate<?, Object> assertThat(Object actual) {
         return new ObjectPredicate(CONTEXT, actual);
     }
 
-    public static ComparablePredicate<ComparablePredicate, Comparable> assertThat(Comparable actual) {
+    public static ComparablePredicate<?, Comparable> assertThat(Comparable actual) {
         return new ComparablePredicate(CONTEXT, actual);
     }
 
