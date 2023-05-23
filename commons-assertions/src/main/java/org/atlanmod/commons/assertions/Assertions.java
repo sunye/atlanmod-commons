@@ -20,9 +20,10 @@ public class Assertions {
     static {
         assert (Assertions.isActive = true);
     }
+
     public static <T> Invariant<T> createInv(Predicate<T> predicate) {
 
-        return isActive ?  obj -> predicate.test(obj) : NULL_INVARIANT;
+        return isActive ? obj -> predicate.test(obj) : NULL_INVARIANT;
 
     }
 

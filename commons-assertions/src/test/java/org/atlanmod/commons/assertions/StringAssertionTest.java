@@ -35,9 +35,9 @@ public class StringAssertionTest {
         assertTrue(assertThat(str1).isNotEmpty().check());
         assertFalse(assertThat(str1).isEmpty().check());
         assertTrue(assertThat(str1).hasLength(2).check());
-        assertTrue(assertThat(str1).hasLength(new Long(2)).check());
+        assertTrue(assertThat(str1).hasLength(Long.valueOf(2)).check());
         assertTrue(assertThat(str1).doesNotHaveLength(10).check());
-        assertTrue(assertThat(str1).doesNotHaveLength(new Long(20)).check());
+        assertTrue(assertThat(str1).doesNotHaveLength(Long.valueOf(20)).check());
 
 
         assertTrue(assertThat(str1).ignoringCase().contains(str3).check());

@@ -39,7 +39,7 @@ public interface FloatAssertionInterface extends AssertionInterface {
     /**
      * Assert that actual is strictly greater than other
      *
-     * @param other  the float actual should be strictly greater than
+     * @param other the float actual should be strictly greater than
      */
     FloatAssertionInterface isGreaterThan(float other);
 

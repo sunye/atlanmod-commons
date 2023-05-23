@@ -11,26 +11,26 @@ package org.atlanmod.commons.assertions;
 
 public class BidirectionalWrapper<E> {
 
-    private BidirectionalWrapper other;
     private final E value;
+    private BidirectionalWrapper other;
 
-    public BidirectionalWrapper (E value) {
+    public BidirectionalWrapper(E value) {
         this.value = value;
     }
 
-    public void basicSet (BidirectionalWrapper object) {
+    public void basicSet(BidirectionalWrapper object) {
         other = object;
     }
 
-    public void  basicUnset () {
+    public void basicUnset() {
         other = null;
     }
 
-    public boolean isSet () {
+    public boolean isSet() {
         return other != null;
     }
 
-    public void set (BidirectionalWrapper object) {
+    public void set(BidirectionalWrapper object) {
         if (this.isSet()) {
             other.unset();
         }
@@ -38,18 +38,18 @@ public class BidirectionalWrapper<E> {
         object.basicSet(this);
     }
 
-    public void unset () {
+    public void unset() {
         if (this.isSet()) {
             other.basicUnset();
         }
         this.basicUnset();
     }
 
-    public E value () {
+    public E value() {
         return value;
     }
 
-    public BidirectionalWrapper get () {
+    public BidirectionalWrapper get() {
         return other;
     }
 }

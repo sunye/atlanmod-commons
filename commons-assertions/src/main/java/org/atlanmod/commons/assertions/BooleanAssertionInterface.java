@@ -25,13 +25,11 @@ public interface BooleanAssertionInterface extends AssertionInterface {
 
     /**
      * Asserts that the actual value is true.
-     *
      */
     BooleanAssertionInterface isTrue();
 
     /**
      * Asserts that the actual value is false.
-     *
      */
     BooleanAssertionInterface isFalse();
 }

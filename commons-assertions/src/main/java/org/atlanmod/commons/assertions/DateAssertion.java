@@ -19,7 +19,7 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
     /**
      * The actual date being asserted.
      */
-    private Date actual;
+    private final Date actual;
 
     /**
      * Constructs a new {@code DateAssertion} for the given actual date.
@@ -200,6 +200,7 @@ public class DateAssertion extends Assertion implements DateAssertionInterface {
 
         return this;
     }
+
     /**
      * Asserts that the year of the Date object is equal to the given year.
      *

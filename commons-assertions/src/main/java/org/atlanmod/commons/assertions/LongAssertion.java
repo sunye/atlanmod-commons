@@ -11,7 +11,7 @@ package org.atlanmod.commons.assertions;
 public class LongAssertion extends Assertion implements LongAssertionInterface {
 
 
-    private long value;
+    private final long value;
 
     private LongAssertion(long actual) {
         super(actual);

@@ -8,12 +8,12 @@
 
 package org.atlanmod.commons.assertions;
 
+import java.io.File;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-import java.io.File;
 
 /**
  * The Assertion class provides a set of methods for performing assertions on various types of values.
@@ -21,33 +21,27 @@ import java.io.File;
  */
 public class Assertion implements AssertionInterface {
 
-    final Object actualValue;
-
-    /**
-     * A map of Assertion objects associated with each thread.
-     */
-    public static ConcurrentMap<Thread, Assertion> assertions = new ConcurrentHashMap<>();
-
-    /**
-     * The result of the assertion check.
-     */
-    protected boolean check;
-
-    /**
-     * The message associated with the assertion.
-     */
-    protected String message;
-
     /**
      * The pattern used to format assertion messages.
      */
     static final String PATTERN = "\nExpecting value (%s) to be %s (%s)";
-
     /**
      * The pattern used to format assertion messages when the assertion fails.
      */
     static final String PATTERNFALSE = "\nExpecting value (%s) not to be %s (%s)";
-
+    /**
+     * A map of Assertion objects associated with each thread.
+     */
+    public static ConcurrentMap<Thread, Assertion> assertions = new ConcurrentHashMap<>();
+    final Object actualValue;
+    /**
+     * The result of the assertion check.
+     */
+    protected boolean check;
+    /**
+     * The message associated with the assertion.
+     */
+    protected String message;
 
 
     /**
@@ -69,24 +63,6 @@ public class Assertion implements AssertionInterface {
             return assertions.get(Thread.currentThread());
         else
             return null;
-    }
-
-    /**
-     * Returns the message associated with the assertion.
-     */
-    public String message() {
-        String msg = this.message;
-        Assertion.assertions.remove(Thread.currentThread());
-        return msg;
-    }
-
-    /**
-     * Returns the result of the assertion check.
-     *
-     * @return true if the assertion passed, false otherwise
-     */
-    public boolean check() {
-        return check;
     }
 
     /**
@@ -142,7 +118,6 @@ public class Assertion implements AssertionInterface {
     public static DateAssertion assertThat(Date actual) {
         return DateAssertion.dateAssertThat(actual);
     }
-
 
     /**
      * Returns a FloatAssertion object for performing assertions on float values.
@@ -205,6 +180,24 @@ public class Assertion implements AssertionInterface {
      */
     public static FileAssertion assertThat(File actual) {
         return FileAssertion.FileAssertThat(actual);
+    }
+
+    /**
+     * Returns the message associated with the assertion.
+     */
+    public String message() {
+        String msg = this.message;
+        Assertion.assertions.remove(Thread.currentThread());
+        return msg;
+    }
+
+    /**
+     * Returns the result of the assertion check.
+     *
+     * @return true if the assertion passed, false otherwise
+     */
+    public boolean check() {
+        return check;
     }
 
     @Override

@@ -10,7 +10,7 @@ package org.atlanmod.commons.assertions;
 
 public class IntAssertion extends Assertion implements IntAssertionInterface {
 
-    private int value;
+    private final int value;
 
     IntAssertion(int actual) {
         super(actual);

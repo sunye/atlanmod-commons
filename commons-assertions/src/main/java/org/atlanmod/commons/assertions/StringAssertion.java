@@ -124,7 +124,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion matches(Pattern regularExpression) {
         if (!regularExpression.matcher(value).matches()) {
             check = false;
-            message += String.format("\nExpecting string (%s) to match the following regex: {%s} but it does not", value, regularExpression.toString());
+            message += String.format("\nExpecting string (%s) to match the following regex: {%s} but it does not", value, regularExpression);
         }
 
 
@@ -148,7 +148,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotMatch(Pattern regularExpression) {
         if (regularExpression.matcher(value).matches()) {
             check = false;
-            message += String.format("\nExpecting string (%s) not to match the following regex: {%s} but it does ", value, regularExpression.toString());
+            message += String.format("\nExpecting string (%s) not to match the following regex: {%s} but it does ", value, regularExpression);
         }
 
 
