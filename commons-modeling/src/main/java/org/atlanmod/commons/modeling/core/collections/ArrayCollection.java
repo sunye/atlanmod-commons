@@ -1,4 +1,6 @@
-package org.atlanmod.commons.modeling.core;
+package org.atlanmod.commons.modeling.core.collections;
+
+import org.atlanmod.commons.modeling.core.Any;
 
 import javax.annotation.Nonnull;
 import javax.annotation.concurrent.Immutable;
@@ -9,7 +11,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 @Immutable
-public class ArrayCollection<E> implements OCLCollection<ArrayCollection<E>, E> {
+public class ArrayCollection<E extends Any<E>> implements OCLCollection<ArrayCollection<E>, E> {
 
     private final E[] data;
 
@@ -35,14 +37,13 @@ public class ArrayCollection<E> implements OCLCollection<ArrayCollection<E>, E> 
         return new ArrayCollection<>(others);
     }
 
-    @Override
-    public <R> OCLCollection<?, R> collect(Function<E, R> function) {
+    public <R extends Any<R>> Bag<R> collect(Function<E, R> function) {
         R[] collected = (R[]) new Object[data.length];
         for (int i = 0; i < data.length; i++) {
             collected[i] = function.apply(data[i]);
         }
 
-        return new ArrayCollection<>(collected);
+        return new ArrayBag<>(collected);
     }
 
     @Override
@@ -88,6 +89,26 @@ public class ArrayCollection<E> implements OCLCollection<ArrayCollection<E>, E> 
     @Override
     public boolean isEmpty() {
         return data.length == 0;
+    }
+
+    @Override
+    public Bag<E> asBag() {
+        return null;
+    }
+
+    @Override
+    public Sequence<E> asSequence() {
+        return null;
+    }
+
+    @Override
+    public Set<E> asSet() {
+        return null;
+    }
+
+    @Override
+    public OrderedSet<E> asOrderedSet() {
+        return null;
     }
 
     @Override

@@ -1,10 +1,13 @@
-package org.atlanmod.commons.modeling.core;
+package org.atlanmod.commons.modeling.core.collections;
+
+import org.atlanmod.commons.modeling.core.Any;
 
 import java.util.function.Function;
 import java.util.function.Predicate;
 
 
-public interface OCLCollection<Myself extends OCLCollection<Myself, E>, E> extends Any {
+public interface OCLCollection<Myself extends OCLCollection<Myself, E>, E extends Any<E>>
+        extends Any<E> {
 
     /**
      * The sub-collection of the source collection for which body is true
@@ -30,9 +33,9 @@ public interface OCLCollection<Myself extends OCLCollection<Myself, E>, E> exten
      * type of source. collectNested is defined individually for each subclass of CollectionType.
      *
      * @param function
-     * @return
+     * @return a Collection
      */
-    <R> OCLCollection<?, R> collect(Function<E, R> function);
+    <R extends Any<R>> Bag<R> collect(Function<E, R> function);
 
     /**
      * Results in true if the body expression evaluates to true for each element in the source collection;
@@ -99,6 +102,35 @@ public interface OCLCollection<Myself extends OCLCollection<Myself, E>, E> exten
     default boolean notEmpty() {
         return !isEmpty();
     }
+
+
+    /**
+     * The Bag that contains all the elements from this Collection.
+     * @return a Bag
+     */
+    Bag<E> asBag();
+
+    /**
+     * A Sequence that contains all the elements from this Collection,
+     * in an order dependent on the particular concrete
+     * collection type.
+     *
+     * @return a Sequence
+     */
+    Sequence<E> asSequence();
+
+    /**
+     * The Set containing all the elements from this Collection, with duplicates removed.
+     * @return a Set
+     */
+    Set<E>  asSet();
+
+    /**
+     * The OrderedSet containing all the elements from this Collection,
+     * with duplicates removed.
+     * @return an OrderedSet
+     */
+    OrderedSet<E>  asOrderedSet();
 
     default boolean isIncludedBy(OCLCollection<?, E> container) {
         return container.includesAll(this);
