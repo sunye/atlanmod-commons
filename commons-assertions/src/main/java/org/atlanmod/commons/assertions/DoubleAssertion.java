@@ -78,7 +78,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isNotEqualTo(double expected) {
         if (thresholdCompare(value, expected)) {
             check = false;
-            message += String.format(PATTERNFALSE, value, expected, ("within tolerance : " + tolerance));
+            message += String.format(PATTERN_FALSE, value, expected, ("within tolerance : " + tolerance));
         }
         return this;
     }

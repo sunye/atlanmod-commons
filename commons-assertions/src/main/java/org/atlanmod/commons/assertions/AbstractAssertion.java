@@ -43,7 +43,7 @@ public abstract class AbstractAssertion implements Assertion {
     /**
      * The pattern used to format assertion messages when the assertion fails.
      */
-    static final String PATTERNFALSE = "\nExpecting value (%s) not to be %s (%s)";
+    static final String PATTERN_FALSE = "\nExpecting value (%s) not to be %s (%s)";
 
 
 
