@@ -10,6 +10,7 @@
     <artifactId>commons-assertions</artifactId>
     <packaging>jar</packaging>
 
+
     <name>Commons Assertions</name>
     <dependencies>
         <dependency>
