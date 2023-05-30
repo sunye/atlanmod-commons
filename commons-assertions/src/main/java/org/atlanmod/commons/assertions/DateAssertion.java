@@ -14,7 +14,7 @@ import java.time.Year;
 import java.time.ZoneId;
 import java.util.Date;
 
-public class DateAssertion extends Assertion implements DateAssertionInterface {
+public class DateAssertion extends AbstractAssertion implements DateAssertionInterface {
 
     /**
      * The actual date being asserted.

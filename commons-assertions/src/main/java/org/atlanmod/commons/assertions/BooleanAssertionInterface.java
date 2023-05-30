@@ -12,7 +12,7 @@ package org.atlanmod.commons.assertions;
  * The BooleanAssertionInterface interface provides a set of methods for performing assertions on boolean values.
  * Assertions are used to check that certain conditions are met during the execution of a program.
  */
-public interface BooleanAssertionInterface extends AssertionInterface {
+public interface BooleanAssertionInterface extends Assertion {
 
     /**
      * Returns a new BooleanAssertion object with the specified actual value.

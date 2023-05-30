@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public class DoubleAssertion extends Assertion implements DoubleAssertionInterface {
+public class DoubleAssertion extends AbstractAssertion implements DoubleAssertionInterface {
 
 
     private double value;

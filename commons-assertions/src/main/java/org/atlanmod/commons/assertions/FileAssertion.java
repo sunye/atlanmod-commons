@@ -11,7 +11,7 @@ package org.atlanmod.commons.assertions;
 import java.io.File;
 
 /**
- * Assertion class for files.
+ * AbstractAssertion class for files.
  */
 public class FileAssertion extends ObjectAssertion {
 

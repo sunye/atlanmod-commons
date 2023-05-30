@@ -11,7 +11,6 @@ package org.atlanmod.commons.assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.atlanmod.commons.assertions.Assertion.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
@@ -35,68 +34,68 @@ public class FileAssertionTest {
 
     @Test
     public void testAssertThat() {
-        assertNotNull(assertThat(existingtestfile));
+        assertNotNull(Assertions.assertThat(existingtestfile));
     }
 
     @Test
     public void testExist() {
 
-        assertTrue(assertThat(existingtestfile).exists().check());
+        assertTrue(Assertions.assertThat(existingtestfile).exists().check());
 
     }
 
     @Test
     public void testDoesNotExist() {
-        assertTrue(assertThat(nonexistenttestfile).doesNotExist().check());
+        assertTrue(Assertions.assertThat(nonexistenttestfile).doesNotExist().check());
     }
 
     @Test
     public void testIsReadable() {
-        assertTrue(assertThat(existingtestfile).isReadable().check());
+        assertTrue(Assertions.assertThat(existingtestfile).isReadable().check());
     }
 
     @Test
     public void testIsNotReadable() {
-        assertFalse(assertThat(existingtestfile).isNotReadable().check());
+        assertFalse(Assertions.assertThat(existingtestfile).isNotReadable().check());
     }
 
     @Test
     public void testIsWriteable() {
-        assertTrue(assertThat(existingtestfile).isWriteable().check());
+        assertTrue(Assertions.assertThat(existingtestfile).isWriteable().check());
     }
 
     @Test
     public void testIsNotWriteable() {
-        assertFalse(assertThat(existingtestfile).isNotWriteable().check());
+        assertFalse(Assertions.assertThat(existingtestfile).isNotWriteable().check());
     }
 
     @Test
     public void testisDirectory() {
-        assertTrue(assertThat(directory).isDirectory().check());
+        assertTrue(Assertions.assertThat(directory).isDirectory().check());
     }
 
     @Test
     public void testIsNotDirectory() {
-        assertTrue(assertThat(existingtestfile).isNotDirectory().check());
+        assertTrue(Assertions.assertThat(existingtestfile).isNotDirectory().check());
     }
 
     @Test
     public void testIsHidden() {
-        assertTrue(assertThat(hiddenTestfile).isHidden().check());
+        assertTrue(Assertions.assertThat(hiddenTestfile).isHidden().check());
     }
 
     @Test
     public void testIsNotHidden() {
-        assertTrue(assertThat(existingtestfile).isNotHidden().check());
+        assertTrue(Assertions.assertThat(existingtestfile).isNotHidden().check());
     }
 
     @Test
     public void testIsAbsolute() {
-        assertFalse(assertThat(existingtestfile).isAbsolute().check());
+        assertFalse(Assertions.assertThat(existingtestfile).isAbsolute().check());
     }
 
     @Test
     public void testIsNotAbsolute() {
-        assertTrue(assertThat(existingtestfile).isNotAbsolute().check());
+        assertTrue(Assertions.assertThat(existingtestfile).isNotAbsolute().check());
     }
 }

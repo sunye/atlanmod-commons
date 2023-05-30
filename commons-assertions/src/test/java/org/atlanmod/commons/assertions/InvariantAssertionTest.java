@@ -10,7 +10,7 @@ package org.atlanmod.commons.assertions;
 
 import org.junit.jupiter.api.Test;
 
-import static org.atlanmod.commons.assertions.Assertion.*;
+import static org.atlanmod.commons.assertions.AbstractAssertion.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -21,12 +21,12 @@ public class InvariantAssertionTest {
         public Person(int age) {
             this.age = age;
             Invariant<Person> inv = Assertions.createInv(p -> p.age > 0);
-            assertThat(this).checkInvariant(inv);
+            Assertions.assertThat(this).checkInvariant(inv);
         }
 
         public void setAge(int age) {
             Invariant<Person> inv = Assertions.createInv(p -> age > 0);
-            assertThat(this).checkInvariant(inv);
+            Assertions.assertThat(this).checkInvariant(inv);
             this.age = age;
         }
 
@@ -45,7 +45,7 @@ public class InvariantAssertionTest {
             boolean b = p1.age == 14;
             return b;
         });
-        assertThat(p1).checkInvariant(i);
+        Assertions.assertThat(p1).checkInvariant(i);
 
         assertTrue(assertion().check());
     }
@@ -57,7 +57,7 @@ public class InvariantAssertionTest {
             boolean b = p1.age == 15;
             return b;
         });
-        assertThat(p1).checkInvariant(i);
+        Assertions.assertThat(p1).checkInvariant(i);
 
         assertFalse(assertion().check());
     }

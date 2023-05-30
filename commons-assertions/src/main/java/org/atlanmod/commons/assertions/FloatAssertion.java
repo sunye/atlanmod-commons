@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public class FloatAssertion extends Assertion implements FloatAssertionInterface {
+public class FloatAssertion extends AbstractAssertion implements FloatAssertionInterface {
 
 
     private float value;

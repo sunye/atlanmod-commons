@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public class IntAssertion extends Assertion implements IntAssertionInterface {
+public class IntAssertion extends AbstractAssertion implements IntAssertionInterface {
 
     private int value;
 
@@ -20,7 +20,7 @@ public class IntAssertion extends Assertion implements IntAssertionInterface {
 
     public static IntAssertion intAssertThat(int actual) {
         new IntAssertion(actual);
-        return (IntAssertion) Assertion.assertion();
+        return (IntAssertion) AbstractAssertion.assertion();
     }
 
     /**

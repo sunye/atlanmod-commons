@@ -14,7 +14,7 @@ package org.atlanmod.commons.assertions;
  * @param <Myself> the type of the subclass that extends ObjectAssertionInterface
  * @param <T>      the type of the object being asserted
  */
-public interface ObjectAssertionInterface<Myself extends ObjectAssertionInterface, T> extends AssertionInterface {
+public interface ObjectAssertionInterface<Myself extends ObjectAssertionInterface, T> extends Assertion {
 
     /**
      * Checks if the assertion is true.

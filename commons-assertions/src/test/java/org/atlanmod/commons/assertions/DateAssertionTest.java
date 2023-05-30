@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Duration;
 import java.util.Date;
 
-import static org.atlanmod.commons.assertions.Assertion.assertThat;
+import static org.atlanmod.commons.assertions.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DateAssertionTest {

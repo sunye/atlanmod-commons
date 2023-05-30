@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public interface LongAssertionInterface extends AssertionInterface {
+public interface LongAssertionInterface extends Assertion {
 
     static LongAssertionInterface longAssertThat(long actual) {
         return null;

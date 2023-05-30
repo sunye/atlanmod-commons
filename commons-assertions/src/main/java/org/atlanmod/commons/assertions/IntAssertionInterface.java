@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public interface IntAssertionInterface extends AssertionInterface {
+public interface IntAssertionInterface extends Assertion {
 
 
     static IntAssertionInterface intAssertThat(int actual) {
