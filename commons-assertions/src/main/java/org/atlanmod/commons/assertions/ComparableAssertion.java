@@ -29,15 +29,6 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
         super(actual);
     }
 
-    /**
-     * Returns a new ComparableAssertion object for the specified actual value.
-     *
-     * @param actual the actual value being compared
-     */
-    static ComparableAssertion<?, Comparable> comparableAssertThat(Comparable<?> actual) {
-        new ComparableAssertion<>(actual);
-        return (ComparableAssertion) assertion();
-    }
 
     /**
      * Asserts that the actual value is strictly greater than the specified value.

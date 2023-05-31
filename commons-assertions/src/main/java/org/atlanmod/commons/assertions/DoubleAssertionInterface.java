@@ -135,4 +135,6 @@ public interface DoubleAssertionInterface extends Assertion {
      */
     DoubleAssertionInterface isNotInfinite();
 
+    double getTolerance();
+
 }

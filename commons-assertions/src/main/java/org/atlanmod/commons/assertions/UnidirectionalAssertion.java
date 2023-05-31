@@ -15,16 +15,6 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
     }
 
     /**
-     * Returns a new UnidirectionalAssertion object for the specified actual value.
-     *
-     * @param actual the actual wrapper being compared
-     */
-    static UnidirectionalAssertion<?, UnidirectionalWrapper> assertThatAssociation(UnidirectionalWrapper<?> actual) {
-        new UnidirectionalAssertion<>(actual);
-        return (UnidirectionalAssertion) assertion();
-    }
-
-    /**
      * Assert that actual is associated to another object
      */
     public YOURSELF isSet() {

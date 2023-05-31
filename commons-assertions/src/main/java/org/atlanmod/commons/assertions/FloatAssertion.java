@@ -14,14 +14,9 @@ public class FloatAssertion extends AbstractAssertion implements FloatAssertionI
     private final float value;
     private float tolerance;
 
-    private FloatAssertion(float actual) {
+    FloatAssertion(float actual) {
         value = actual;
         tolerance = 0f;
-    }
-
-    public static FloatAssertion floatAssertThat(float actual) {
-        new FloatAssertion(actual);
-        return (FloatAssertion) assertion();
     }
 
     /**

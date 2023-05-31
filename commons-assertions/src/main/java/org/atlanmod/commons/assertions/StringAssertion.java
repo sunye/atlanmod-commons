@@ -20,16 +20,6 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     }
 
     /**
-     * Returns a new StringAssertion object for the specified actual value.
-     *
-     * @param actual the actual value being compared
-     */
-    public static StringAssertion stringAssertThat(String actual) {
-        new StringAssertion(actual);
-        return (StringAssertion) assertion();
-    }
-
-    /**
      * Will make all further assertion ignore case
      */
     public StringAssertionNoCase ignoringCase() {

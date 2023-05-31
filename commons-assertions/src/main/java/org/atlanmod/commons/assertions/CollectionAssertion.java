@@ -26,18 +26,8 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
      *
      * @param actual the actual value of the collection being asserted
      */
-    private CollectionAssertion(T actual) {
+     CollectionAssertion(T actual) {
         super(actual);
-    }
-
-    /**
-     * Returns a new CollectionAssertion object with the specified actual value.
-     *
-     * @param actual the actual value of the collection being asserted
-     */
-    static <T> CollectionAssertion<?, Collection<? extends T>> collectionAssertThat(Collection<?> actual) {
-        new CollectionAssertion<>(actual);
-        return (CollectionAssertion) assertion();
     }
 
     /**
