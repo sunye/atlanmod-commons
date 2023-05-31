@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public class FloatAssertion extends Assertion implements FloatAssertionInterface {
+public class FloatAssertion extends AbstractAssertion implements FloatAssertionInterface {
 
 
     private final float value;
@@ -76,7 +76,7 @@ public class FloatAssertion extends Assertion implements FloatAssertionInterface
     public FloatAssertionInterface isNotEqualTo(float expected) {
         if (thresholdCompare(value, expected)) {
             check = false;
-            message += String.format(PATTERNFALSE, value, expected, ("within tolerance : " + tolerance));
+            message += String.format(PATTERN_FALSE, value, expected, ("within tolerance : " + tolerance));
         }
 
 

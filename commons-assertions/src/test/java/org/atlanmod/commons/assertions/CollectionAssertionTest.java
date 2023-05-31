@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import static org.atlanmod.commons.assertions.Assertion.assertThat;
+import static org.atlanmod.commons.assertions.Assertions.assertThat;
 import static org.atlanmod.commons.assertions.CollectionAssertion.collectionAssertThat;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public class LongAssertion extends Assertion implements LongAssertionInterface {
+public class LongAssertion extends AbstractAssertion implements LongAssertionInterface {
 
 
     private final long value;

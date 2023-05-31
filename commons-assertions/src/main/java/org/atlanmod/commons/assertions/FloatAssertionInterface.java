@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public interface FloatAssertionInterface extends AssertionInterface {
+public interface FloatAssertionInterface extends Assertion {
 
 
     static FloatAssertionInterface floatAssertThat(float actual) {

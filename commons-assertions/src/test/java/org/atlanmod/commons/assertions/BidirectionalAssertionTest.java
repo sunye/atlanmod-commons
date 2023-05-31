@@ -12,7 +12,7 @@ package org.atlanmod.commons.assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.atlanmod.commons.assertions.Assertion.assertThat;
+import static org.atlanmod.commons.assertions.Assertions.assertThat;
 import static org.atlanmod.commons.assertions.BidirectionalAssertion.assertThatAssociation;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

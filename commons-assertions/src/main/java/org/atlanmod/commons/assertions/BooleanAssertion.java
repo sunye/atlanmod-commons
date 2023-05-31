@@ -12,7 +12,7 @@ package org.atlanmod.commons.assertions;
  * The BooleanAssertion class provides a set of methods for performing assertions on boolean values.
  * Assertions are used to check that certain conditions are met during the execution of a program.
  */
-public class BooleanAssertion extends Assertion implements BooleanAssertionInterface {
+public class BooleanAssertion extends AbstractAssertion implements BooleanAssertionInterface {
 
     /**
      * The actual value of the boolean variable being asserted.

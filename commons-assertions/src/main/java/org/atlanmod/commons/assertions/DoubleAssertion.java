@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public class DoubleAssertion extends Assertion implements DoubleAssertionInterface {
+public class DoubleAssertion extends AbstractAssertion implements DoubleAssertionInterface {
 
 
     private final double value;
@@ -76,7 +76,7 @@ public class DoubleAssertion extends Assertion implements DoubleAssertionInterfa
     public DoubleAssertionInterface isNotEqualTo(double expected) {
         if (thresholdCompare(value, expected)) {
             check = false;
-            message += String.format(PATTERNFALSE, value, expected, ("within tolerance : " + tolerance));
+            message += String.format(PATTERN_FALSE, value, expected, ("within tolerance : " + tolerance));
         }
         return this;
     }

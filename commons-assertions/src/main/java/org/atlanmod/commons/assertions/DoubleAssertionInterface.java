@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.assertions;
 
-public interface DoubleAssertionInterface extends AssertionInterface {
+public interface DoubleAssertionInterface extends Assertion {
 
     static DoubleAssertionInterface doubleAssertThat(double actual) {
         return null;
