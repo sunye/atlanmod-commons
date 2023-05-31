@@ -15,6 +15,11 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
         super(actual);
     }
 
+    /**
+     * Returns a new BidirectionalAssertion object for the specified actual value.
+     *
+     * @param actual the actual wrapper being compared
+     */
     static BidirectionalAssertion<?, BidirectionalWrapper> assertThatAssociation(BidirectionalWrapper<?> actual) {
         new BidirectionalAssertion<>(actual);
         return (BidirectionalAssertion) assertion();
