@@ -65,7 +65,7 @@ class ComparableAssertionTest {
 
         assertFalse(assertion.check);
         assertTrue(assertion.message.contains(String.format(
-                "\nExpecting value (%s) to be strictly greater than %s (%s)",
+                "%nExpecting value (%s) to be strictly greater than %s (%s)",
                 actualValue, otherValue, "")
         ))
         ;

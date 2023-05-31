@@ -30,7 +30,7 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
     public YOURSELF isSet() {
         if (!actualValue.isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be set (%s)", actualValue, "");
+            message += String.format("%nExpecting value (%s) to be set (%s)", actualValue, "");
         }
         return me();
     }
@@ -41,7 +41,7 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
     public YOURSELF isNotSet() {
         if (actualValue.isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be set (%s)", actualValue, "");
+            message += String.format("%nExpecting value (%s) not to be set (%s)", actualValue, "");
         }
         return me();
     }
@@ -54,7 +54,7 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
     public YOURSELF isAssociatedTo(Object object) {
         if (actualValue.get() != object) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be associated to %s (%s)", actualValue, object, "");
+            message += String.format("%nExpecting value (%s) to be associated to %s (%s)", actualValue, object, "");
         }
         return me();
     }
@@ -67,7 +67,7 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
     public YOURSELF isNotAssociatedTo(Object object) {
         if (actualValue.get() == object) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be associated to %s (%s)", actualValue, object, "");
+            message += String.format("%nExpecting value (%s) not to be associated to %s (%s)", actualValue, object, "");
         }
         return me();
     }

@@ -41,7 +41,7 @@ class AssertTest {
         AbstractAssertion assertion = new AbstractAssertion(1) {
         };
         assertTrue(assertion.check());
-        assertTrue(assertion().message().equals(String.format("AbstractAssertion failures in thread %s : \n", Thread.currentThread().getName())));
+        assertTrue(assertion().message().equals(String.format("AbstractAssertion failures in thread %s : %n", Thread.currentThread().getName())));
     }
 
     /**

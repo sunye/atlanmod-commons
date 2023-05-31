@@ -42,7 +42,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF isNotSet() {
         if (actualValue.isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be set (%s)", actualValue, "");
+            message += String.format("%nExpecting value (%s) not to be set (%s)", actualValue, "");
         }
         return me();
     }
@@ -55,7 +55,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF hasValue(Object object) {
         if (actualValue.value() != object) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be %s (%s)", actualValue, object, "");
+            message += String.format("%nExpecting value (%s) to be %s (%s)", actualValue, object, "");
         }
         return me();
     }
@@ -68,7 +68,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF hasNotValue(Object object) {
         if (actualValue.value() == object) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be %s (%s)", actualValue, object, "");
+            message += String.format("%nExpecting value (%s) not to be %s (%s)", actualValue, object, "");
         }
         return me();
     }
@@ -82,7 +82,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF ensureHandshakeWith(BidirectionalWrapper other) {
         if (!(actualValue.get() == other && other.get() == actualValue)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to validate handshake with (%s)", actualValue, other, "");
+            message += String.format("%nExpecting value (%s) to validate handshake with (%s)", actualValue, other);
         }
         return me();
     }

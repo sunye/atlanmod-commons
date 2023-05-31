@@ -188,7 +188,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
             if (actualIterator.hasNext()) {
                 message += String.format("%nExpecting Collection (%s) to contain exactly (%s) elements, but found more", actualValue, expected.size());
             } else {
-                message += String.format("\nExpecting Collection (%s) to contain exactly (%s) elements, but found less", actualValue, expected.size());
+                message += String.format("%nExpecting Collection (%s) to contain exactly (%s) elements, but found less", actualValue, expected.size());
             }
         }
         return me();
@@ -202,7 +202,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
         for (Object element : actualValue) {
             if (!seen.add(element)) {
                 check = false;
-                message += String.format("\nExpecting collection (%s) to contain no duplicate elements, but found duplicate element (%s)", actualValue, element);
+                message += String.format("%nExpecting collection (%s) to contain no duplicate elements, but found duplicate element (%s)", actualValue, element);
                 break;
             }
         }
@@ -218,7 +218,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
         for (Object element : actualValue) {
             if (!seen.add(element)) {
                 check = true;
-                message += String.format("\nExpecting collection (%s) to contain duplicate elements, but found duplicate element (%s)", actualValue, element);
+                message += String.format("%nExpecting collection (%s) to contain duplicate elements, but found duplicate element (%s)", actualValue, element);
                 break;
             }
         }
@@ -233,7 +233,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion isValidIndex(int index) {
         if (index < 0 || index >= actualValue.size()) {
             check = false;
-            message += String.format("\nExpecting index (%d) to be valid for collection (%s)", index, actualValue);
+            message += String.format("%nExpecting index (%d) to be valid for collection (%s)", index, actualValue);
         }
         return me();
     }
