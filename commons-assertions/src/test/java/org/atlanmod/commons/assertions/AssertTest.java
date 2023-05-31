@@ -38,7 +38,7 @@ class AssertTest {
     @Test
     public void AssertionTest() {
 
-        AbstractAssertion assertion = new AbstractAssertion(1) {
+        AbstractAssertion assertion = new AbstractAssertion() {
         };
         assertTrue(assertion.check());
         assertTrue(assertion().message().equals(String.format("AbstractAssertion failures in thread %s : %n", Thread.currentThread().getName())));

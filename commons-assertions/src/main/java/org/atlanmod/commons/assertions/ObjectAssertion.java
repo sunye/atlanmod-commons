@@ -17,14 +17,12 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Objects;
 
-public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
-        extends AbstractAssertion {
+public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T> extends AbstractAssertion<Myself> {
 
-    final T actualValue;
+    private final T value;
 
     ObjectAssertion(T obj) {
-        super(obj);
-        actualValue = obj;
+        value = obj;
     }
 
     /**
@@ -45,7 +43,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      * Assert that actual is not null
      */
     public Myself isNotNull() {
-        if (Objects.isNull(actualValue)) {
+        if (Objects.isNull(value)) {
             check = false;
             message += String.format(PATTERN, "null", "non null", "");
         }
@@ -57,9 +55,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      * Assert that actual is null
      */
     public Myself isNull() {
-        if (!Objects.isNull(actualValue)) {
+        if (!Objects.isNull(value)) {
             check = false;
-            message += String.format(PATTERN, actualValue, "null", "");
+            message += String.format(PATTERN, value, "null", "");
         }
 
         return me();
@@ -71,9 +69,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      * @param expected A class (get by using {type}.class; for example: Integer.class)
      */
     public Myself isInstanceOf(Class<?> expected) {
-        if (!Objects.equals(actualValue.getClass(), expected)) {
+        if (!Objects.equals(value.getClass(), expected)) {
             check = false;
-            message += String.format("%nExpecting %s to an instance of %s , but it is an instance of (%s)", actualValue, expected.getClass().getName(), actualValue.getClass().getName());
+            message += String.format("%nExpecting %s to an instance of %s , but it is an instance of (%s)", value, expected.getClass().getName(), value.getClass().getName());
         }
 
         return me();
@@ -85,9 +83,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      * @param other the object actual should be the same as
      */
     public Myself isSameInstanceAs(T other) {
-        if (actualValue != other) {
+        if (value != other) {
             check = false;
-            message += String.format(PATTERN, actualValue, other, "");
+            message += String.format(PATTERN, value, other, "");
         }
         return me();
     }
@@ -98,9 +96,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      * @param expected the object actual should be equal to
      */
     public Myself isEqualTo(T expected) {
-        if (!actualValue.equals(expected)) {
+        if (!value.equals(expected)) {
             check = false;
-            message += String.format(PATTERN, actualValue, expected, "");
+            message += String.format(PATTERN, value, expected, "");
         }
 
         return me();
@@ -112,9 +110,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      * @param expected the object actual should not be equal to
      */
     public Myself isNotEqualTo(T expected) {
-        if (actualValue.equals(expected)) {
+        if (value.equals(expected)) {
             check = false;
-            message += String.format("%nExpecting value (%s) to be different than %s (%s)", actualValue, expected, "");
+            message += String.format("%nExpecting value (%s) to be different than %s (%s)", value, expected, "");
         }
 
         return me();
@@ -125,12 +123,12 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      */
     public Myself hasNoNullProperties() {
         try {
-            BeanInfo beanInfo = Introspector.getBeanInfo(actualValue.getClass());
+            BeanInfo beanInfo = Introspector.getBeanInfo(value.getClass());
             PropertyDescriptor[] propertyDescriptors = beanInfo.getPropertyDescriptors();
             for (PropertyDescriptor propertyDescriptor : propertyDescriptors) {
                 Method readMethod = propertyDescriptor.getReadMethod();
                 if (readMethod != null && !Modifier.isStatic(readMethod.getModifiers())) {
-                    Object propertyValue = readMethod.invoke(actualValue);
+                    Object propertyValue = readMethod.invoke(value);
                     if (propertyValue == null) {
                         check = false;
                         message += String.format("%nExpecting property \"%s\" to be non-null, but it is null", propertyDescriptor.getName());
@@ -150,13 +148,13 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      */
     public Myself hasProperty(String propertyName) {
         try {
-            BeanInfo beanInfo = Introspector.getBeanInfo(actualValue.getClass());
+            BeanInfo beanInfo = Introspector.getBeanInfo(value.getClass());
             PropertyDescriptor[] propertyDescriptors = beanInfo.getPropertyDescriptors();
             for (PropertyDescriptor propertyDescriptor : propertyDescriptors) {
                 if (propertyDescriptor.getName().equals(propertyName)) {
                     Method readMethod = propertyDescriptor.getReadMethod();
                     if (readMethod != null && !Modifier.isStatic(readMethod.getModifiers())) {
-                        Object propertyValue = readMethod.invoke(actualValue);
+                        Object propertyValue = readMethod.invoke(value);
                         if (propertyValue == null) {
                             check = false;
                             message += String.format("%nExpecting property \"%s\" to be non-null, but it is null", propertyDescriptor.getName());
@@ -175,8 +173,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
     }
 
 
-    Myself me() {
-        return (Myself) this;
+    T value() {
+        return value;
     }
-
 }

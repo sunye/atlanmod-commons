@@ -15,7 +15,6 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     private double tolerance;
 
     private DoubleAssertion(double actual) {
-        super(actual);
         value = actual;
         tolerance = 0.0;
     }

@@ -13,7 +13,6 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
     private final int value;
 
     IntAssertion(int actual) {
-        super(actual);
         value = actual;
     }
 

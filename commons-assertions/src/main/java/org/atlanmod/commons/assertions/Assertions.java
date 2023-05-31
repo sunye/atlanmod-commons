@@ -110,6 +110,15 @@ public class Assertions {
     }
 
     /**
+     * Returns an ArrayAssertion object for performing assertions on an array of values.
+     *
+     * @param actual the array
+     */
+    public static ArrayAssertion assertThat(Object[] actual) {
+        return new ArrayAssertion(actual);
+    }
+
+    /**
      * Returns an ObjectAssertion object for performing assertions on Object values.
      *
      * @param actual the actual value of the variable

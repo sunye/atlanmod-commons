@@ -14,7 +14,6 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
     private final long value;
 
     private LongAssertion(long actual) {
-        super(actual);
         value = actual;
     }
 

@@ -25,7 +25,6 @@ public class BooleanAssertion extends AbstractAssertion implements BooleanAssert
      * @param actual the actual value of the boolean variable being asserted
      */
     private BooleanAssertion(boolean actual) {
-        super(actual);
         expression = actual;
     }
 

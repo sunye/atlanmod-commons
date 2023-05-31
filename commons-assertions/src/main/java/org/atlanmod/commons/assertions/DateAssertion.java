@@ -19,16 +19,16 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     /**
      * The actual date being asserted.
      */
-    private final Date actual;
+    private final Date value;
 
     /**
      * Constructs a new {@code DateAssertion} for the given actual date.
      *
-     * @param actual the actual date being asserted
+     * @param value the actual date being asserted
      */
-    public DateAssertion(Date actual) {
-        super(actual);
-        this.actual = actual;
+    public DateAssertion(Date value) {
+        super(value);
+        this.value = value;
     }
 
     /**
@@ -47,12 +47,11 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      *
      * @param expected the expected date
      */
-
     @Override
     public DateAssertion isEqualTo(Date expected) {
-        if (!actual.equals(expected)) {
+        if (!value.equals(expected)) {
             check = false;
-            message += String.format("%nExpecting date (%s) to be equal to (%s)", actual, expected);
+            message += String.format("%nExpecting date (%s) to be equal to (%s)", value, expected);
         }
         return this;
     }
@@ -65,9 +64,9 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
     @Override
     public DateAssertion isNotEqualTo(Date expected) {
-        if (actual.equals(expected)) {
+        if (value.equals(expected)) {
             check = false;
-            message += String.format("%nExpecting date (%s) to not be equal to (%s)", actual, expected);
+            message += String.format("%nExpecting date (%s) to not be equal to (%s)", value, expected);
         }
         return this;
     }
@@ -78,54 +77,54 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      * @param expected the expected date
      */
     public DateAssertion isBefore(Date expected) {
-        if (!actual.before(expected)) {
+        if (!value.before(expected)) {
             check = false;
-            message += String.format("%nExpecting date (%s) to be before (%s)", actual, expected);
+            message += String.format("%nExpecting date (%s) to be before (%s)", value, expected);
         }
         return this;
     }
 
 
     public DateAssertion isAfter(Date expected) {
-        if (!actual.after(expected)) {
+        if (!value.after(expected)) {
             check = false;
-            message += String.format("%nExpecting date (%s) to be after (%s)", actual, expected);
+            message += String.format("%nExpecting date (%s) to be after (%s)", value, expected);
         }
         return this;
     }
 
 
     public DateAssertion isBetween(Date lowerBound, Date upperBound) {
-        if (actual.before(lowerBound) || actual.after(upperBound)) {
+        if (value.before(lowerBound) || value.after(upperBound)) {
             check = false;
-            message += String.format("%nExpecting date (%s) to be between (%s) and (%s)", actual, lowerBound, upperBound);
+            message += String.format("%nExpecting date (%s) to be between (%s) and (%s)", value, lowerBound, upperBound);
         }
         return this;
     }
 
 
     public DateAssertion isNotBetween(Date lowerBound, Date upperBound) {
-        if (!actual.before(lowerBound) && !actual.after(upperBound)) {
+        if (!value.before(lowerBound) && !value.after(upperBound)) {
             check = false;
-            message += String.format("%nExpecting date (%s) to not be between (%s) and (%s)", actual, lowerBound, upperBound);
+            message += String.format("%nExpecting date (%s) to not be between (%s) and (%s)", value, lowerBound, upperBound);
         }
         return this;
     }
 
 
     public DateAssertion isWithinDurationOf(Date expected, Duration duration) {
-        if (actual.before(new Date(expected.getTime() - duration.toMillis())) || actual.after(new Date(expected.getTime() + duration.toMillis()))) {
+        if (value.before(new Date(expected.getTime() - duration.toMillis())) || value.after(new Date(expected.getTime() + duration.toMillis()))) {
             check = false;
-            message += String.format("%nExpecting date (%s) to be within duration (%s) of (%s)", actual, duration, expected);
+            message += String.format("%nExpecting date (%s) to be within duration (%s) of (%s)", value, duration, expected);
         }
         return this;
     }
 
 
     public DateAssertion isNotWithinDurationOf(Date expected, Duration duration) {
-        if (!actual.before(new Date(expected.getTime() - duration.toMillis())) && !actual.after(new Date(expected.getTime() + duration.toMillis()))) {
+        if (!value.before(new Date(expected.getTime() - duration.toMillis())) && !value.after(new Date(expected.getTime() + duration.toMillis()))) {
             check = false;
-            message += String.format("%nExpecting date (%s) to not be within duration (%s) of (%s)", actual, duration, expected);
+            message += String.format("%nExpecting date (%s) to not be within duration (%s) of (%s)", value, duration, expected);
         }
         return this;
     }
@@ -135,14 +134,13 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      *
      * @param other the Date object to compare with
      */
-
     public DateAssertion isSameYearAs(Date other) {
-        int year = this.actual.toInstant().atZone(ZoneId.systemDefault()).getYear();
+        int year = this.value.toInstant().atZone(ZoneId.systemDefault()).getYear();
         int otherYear = other.toInstant().atZone(ZoneId.systemDefault()).getYear();
 
         if (year != otherYear) {
             check = false;
-            message += String.format("%nExpecting Date %s to have same year as %s but year is different", actual, other);
+            message += String.format("%nExpecting Date %s to have same year as %s but year is different", value, other);
         }
 
         return this;
@@ -153,14 +151,13 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      *
      * @param other the Date object to compare with
      */
-
     public DateAssertion isSameMonthAs(Date other) {
-        int monthValue = this.actual.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
+        int monthValue = this.value.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
         int otherMonthValue = other.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
 
         if (monthValue != otherMonthValue) {
             check = false;
-            message += String.format("%nExpecting Date %s to have same month as %s but month is different", actual, other);
+            message += String.format("%nExpecting Date %s to have same month as %s but month is different", value, other);
         }
 
         return this;
@@ -171,14 +168,13 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      *
      * @param other the Date object to compare with
      */
-
     public DateAssertion isSameDayAs(Date other) {
-        int dayOfMonthValue = this.actual.toInstant().atZone(ZoneId.systemDefault()).getDayOfMonth();
+        int dayOfMonthValue = this.value.toInstant().atZone(ZoneId.systemDefault()).getDayOfMonth();
         int otherdayOfMonthValue = other.toInstant().atZone(ZoneId.systemDefault()).getDayOfMonth();
 
         if (dayOfMonthValue != otherdayOfMonthValue) {
             check = false;
-            message += String.format("%nExpecting Date %s to have same day as %s but day is different", actual, other);
+            message += String.format("%nExpecting Date %s to have same day as %s but day is different", value, other);
         }
 
         return this;
@@ -191,12 +187,12 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      */
 
     public DateAssertion isSameHourAs(Date other) {
-        int hour = this.actual.toInstant().atZone(ZoneId.systemDefault()).getHour();
+        int hour = this.value.toInstant().atZone(ZoneId.systemDefault()).getHour();
         int otherHour = other.toInstant().atZone(ZoneId.systemDefault()).getHour();
 
         if (hour != otherHour) {
             check = false;
-            message += String.format("%nExpecting Date %s to have same hour as %s but hour is different", actual, other);
+            message += String.format("%nExpecting Date %s to have same hour as %s but hour is different", value, other);
         }
 
         return this;
@@ -209,7 +205,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      */
 
     public DateAssertion hasYear(Year year) {
-        Year currentYear = Year.of(this.actual.toInstant().atZone(ZoneId.systemDefault()).getYear());
+        Year currentYear = Year.of(this.value.toInstant().atZone(ZoneId.systemDefault()).getYear());
 
         if (!(currentYear == year)) {
             check = false;
@@ -225,7 +221,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      */
 
     public DateAssertion hasMonth(Month month) {
-        Month currentMonth = Month.of(this.actual.toInstant().atZone(ZoneId.systemDefault()).getMonthValue());
+        Month currentMonth = Month.of(this.value.toInstant().atZone(ZoneId.systemDefault()).getMonthValue());
 
         if (currentMonth != month) {
             check = false;
@@ -246,7 +242,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
             throw new IllegalArgumentException("Invalid day value. Day must be between 1 and 31.");
         }
 
-        int currentDay = this.actual.toInstant().atZone(ZoneId.systemDefault()).toLocalDate().getDayOfMonth();
+        int currentDay = this.value.toInstant().atZone(ZoneId.systemDefault()).toLocalDate().getDayOfMonth();
 
         if (currentDay != day) {
             check = false;
@@ -268,7 +264,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
             throw new IllegalArgumentException("Invalid hour value. Hour must be between 0 and 23.");
         }
 
-        int currentHour = this.actual.toInstant().atZone(ZoneId.systemDefault()).getHour();
+        int currentHour = this.value.toInstant().atZone(ZoneId.systemDefault()).getHour();
 
         if (currentHour != hour) {
             check = false;
@@ -290,7 +286,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
             throw new IllegalArgumentException("Invalid minute value. Minute must be between 0 and 59.");
         }
 
-        int currentMinute = this.actual.toInstant().atZone(ZoneId.systemDefault()).getMinute();
+        int currentMinute = this.value.toInstant().atZone(ZoneId.systemDefault()).getMinute();
 
         if (currentMinute != minute) {
             check = false;
@@ -309,9 +305,9 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion hasTime(long timestamp) {
         Date expected = new Date(timestamp);
 
-        if (!actual.equals(expected)) {
+        if (!value.equals(expected)) {
             check = false;
-            message += String.format("Expected date to have time %d, but was %d", timestamp, actual.getTime());
+            message += String.format("Expected date to have time %d, but was %d", timestamp, value.getTime());
         }
 
         return this;

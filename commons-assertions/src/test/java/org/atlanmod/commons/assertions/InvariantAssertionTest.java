@@ -8,57 +8,54 @@
 
 package org.atlanmod.commons.assertions;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.atlanmod.commons.assertions.AbstractAssertion.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class InvariantAssertionTest {
-    public class Person {
+
+    private Person p1;
+
+    @BeforeEach
+    void setup() {
+        p1 = new Person(14);
+    }
+
+    @Test
+    void testInvariantTrue() {
+        Invariant invariant;
+        invariant = Assertions.createInv((Person p1) -> p1.age == 14);
+
+        assertTrue(invariant.test(p1));
+    }
+
+    @Test
+    void testInvariantFalse() {
+        Invariant invariant;
+        invariant = Assertions.createInv((Person p1) -> p1.age == 15);
+
+        assertFalse(invariant.test(p1));
+    }
+
+    static class Person {
         public int age;
 
         public Person(int age) {
             this.age = age;
             Invariant<Person> inv = Assertions.createInv(p -> p.age > 0);
-            Assertions.assertThat(this).checkInvariant(inv);
+            assert inv.test(this) : inv;
         }
 
         public void setAge(int age) {
             Invariant<Person> inv = Assertions.createInv(p -> age > 0);
-            Assertions.assertThat(this).checkInvariant(inv);
             this.age = age;
+            assert inv.test(this) : inv;
         }
 
         public int getAge() {
             return this.age;
         }
-    }
-
-
-    Person p1 = new Person(14);
-
-    @Test
-    void testInvariantTrue() {
-        Invariant i;
-        i = Assertions.createInv((Person p1) -> {
-            boolean b = p1.age == 14;
-            return b;
-        });
-        Assertions.assertThat(p1).checkInvariant(i);
-
-        assertTrue(assertion().check());
-    }
-
-    @Test
-    void testInvariantFalse() {
-        Invariant i;
-        i = Assertions.createInv((Person p1) -> {
-            boolean b = p1.age == 15;
-            return b;
-        });
-        Assertions.assertThat(p1).checkInvariant(i);
-
-        assertFalse(assertion().check());
     }
 }
