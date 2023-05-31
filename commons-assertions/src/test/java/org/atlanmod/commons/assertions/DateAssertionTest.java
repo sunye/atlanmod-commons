@@ -38,7 +38,7 @@ public class DateAssertionTest {
         Date actual = new Date(expected.getTime() + 10000);
         Duration duration = Duration.ofSeconds(5);
 
-        DateAssertion dateAssertion = DateAssertion.dateAssertThat(actual);
+        DateAssertion dateAssertion = assertThat(actual);
         dateAssertion.isWithinDurationOf(expected, duration);
 
         assertFalse(dateAssertion.check());
@@ -80,7 +80,7 @@ public class DateAssertionTest {
         Date actualDate = new Date();
         Date expectedDate = new Date(actualDate.getTime() - 1000);
 
-        DateAssertion dateAssertion = DateAssertion.dateAssertThat(actualDate);
+        DateAssertion dateAssertion = assertThat(actualDate);
         dateAssertion.isAfter(expectedDate);
 
         assertTrue(dateAssertion.check(), dateAssertion.message());

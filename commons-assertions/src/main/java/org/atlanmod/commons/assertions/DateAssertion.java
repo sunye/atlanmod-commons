@@ -32,17 +32,6 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     }
 
     /**
-     * Returns a new {@code DateAssertion} for the given actual date.
-     *
-     * @param actual the actual date being asserted
-     * @return a new {@code DateAssertion} for the given actual date
-     */
-    public static DateAssertion dateAssertThat(Date actual) {
-        new DateAssertion(actual);
-        return (DateAssertion) assertion();
-    }
-
-    /**
      * Checks that the actual date is equal to the expected date.
      *
      * @param expected the expected date

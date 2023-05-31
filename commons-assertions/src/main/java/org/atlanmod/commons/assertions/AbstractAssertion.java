@@ -18,13 +18,6 @@ import java.util.concurrent.ConcurrentMap;
  */
 public abstract class AbstractAssertion<Myself extends AbstractAssertion> implements Assertion {
 
-    //final Object actualValue;
-
-    /**
-     * A map of AbstractAssertion objects associated with each thread.
-     */
-    public static ConcurrentMap<Thread, AbstractAssertion> assertions = new ConcurrentHashMap<>();
-
     /**
      * The result of the assertion check.
      */
@@ -53,26 +46,15 @@ public abstract class AbstractAssertion<Myself extends AbstractAssertion> implem
         //this.actualValue = actualValue;
         check = true;
         message = String.format("AbstractAssertion failures in thread %s : %n", Thread.currentThread().getName());
-        if (Assertions.isActive)
-            assertions.put(Thread.currentThread(), this);
     }
 
-    /**
-     * Returns the current AbstractAssertion object associated with the current thread.
-     */
-    public static AbstractAssertion assertion() {
-        if (Assertions.isActive && assertions.containsKey(Thread.currentThread()))
-            return assertions.get(Thread.currentThread());
-        else
-            return null;
-    }
 
     /**
      * Returns the message associated with the assertion.
      */
     public String message() {
         String msg = this.message;
-        AbstractAssertion.assertions.remove(Thread.currentThread());
+        Assertions.removeCurrentAssertion();
         return msg;
     }
 
@@ -82,13 +64,14 @@ public abstract class AbstractAssertion<Myself extends AbstractAssertion> implem
      * @return true if the assertion passed, false otherwise
      */
     public boolean check() {
+        //Assertions.removeCurrentAssertion();
         return check;
     }
 
 
     @Override
     public String toString() {
-        return Objects.requireNonNull(assertion()).message();
+        return this.message();
     }
 
     /*

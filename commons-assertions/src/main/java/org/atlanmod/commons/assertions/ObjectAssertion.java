@@ -26,20 +26,6 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T> exten
     }
 
     /**
-     * Returns a new ObjectAssertion object for the specified actual value.
-     *
-     * @param actual the actual value being compared
-     */
-    public static <T> ObjectAssertion<?, T> ObjectAssertThat(Object actual) {
-
-
-        new ObjectAssertion(actual);
-
-
-        return (ObjectAssertion) AbstractAssertion.assertion();
-    }
-
-    /**
      * Assert that actual is not null
      */
     public Myself isNotNull() {

@@ -13,14 +13,8 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
 
     private final long value;
 
-    private LongAssertion(long actual) {
+    LongAssertion(long actual) {
         value = actual;
-    }
-
-
-    public static LongAssertion longAssertThat(long actual) {
-        new LongAssertion(actual);
-        return (LongAssertion) assertion();
     }
 
     /**

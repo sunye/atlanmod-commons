@@ -29,17 +29,6 @@ public class FileAssertion<Myself extends FileAssertion<Myself, T>, T extends Fi
     }
 
     /**
-     * Static factory method that returns a new instance of the FileAssertion class.
-     *
-     * @param actual the file to be asserted
-     * @return a new instance of the FileAssertion class
-     */
-    static FileAssertion FileAssertThat(File actual) {
-        new FileAssertion(actual);
-        return (FileAssertion) assertion();
-    }
-
-    /**
      * Asserts that the file exists.
      */
     public FileAssertion exists() {

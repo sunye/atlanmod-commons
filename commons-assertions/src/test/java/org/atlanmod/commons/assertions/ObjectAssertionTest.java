@@ -45,7 +45,7 @@ public class ObjectAssertionTest {
         person.setName("John");
         person.setAge(30);
 
-        ObjectAssertion assertion = ObjectAssertion.ObjectAssertThat(person).hasProperty("name");
+        ObjectAssertion assertion = assertThat(person).hasProperty("name");
 
         assertTrue(assertion.check, assertion.message);
     }
@@ -78,7 +78,7 @@ public class ObjectAssertionTest {
         person.setName("John");
         person.setAge(30);
 
-        ObjectAssertion<?, Person> assertion = ObjectAssertion.ObjectAssertThat(person);
+        ObjectAssertion<?, Person> assertion = assertThat(person);
         assertion.hasProperty("email");
 
         assertFalse(assertion.check());
@@ -116,7 +116,7 @@ public class ObjectAssertionTest {
         Person person = new Person("John Doe", null, "123 Main St");
 
         ObjectAssertion assertion =
-                ObjectAssertion.ObjectAssertThat(person).hasNoNullProperties();
+                assertThat(person).hasNoNullProperties();
 
         assertFalse(assertion.check());
         assertTrue(
@@ -128,14 +128,14 @@ public class ObjectAssertionTest {
     @Test
     @DisplayName("Should fail when the object is not an instance of the expected class")
     void isInstanceOfWhenObjectIsNotInstanceOfExpectedClass() {
-        ObjectAssertion assertion = ObjectAssertion.ObjectAssertThat(123);
+        ObjectAssertion assertion = assertThat((Object) 123);
         assertFalse(assertion.isInstanceOf(String.class).check());
     }
 
     @Test
     @DisplayName("Should pass when the object is an instance of the expected class")
     void isInstanceOfWhenObjectIsInstanceOfExpectedClass() {
-        ObjectAssertion<?, String> objectAssertion = ObjectAssertion.ObjectAssertThat("test");
+        ObjectAssertion<?, String> objectAssertion = assertThat("test");
         assertTrue(objectAssertion.isInstanceOf(String.class).check());
     }
 
@@ -143,7 +143,7 @@ public class ObjectAssertionTest {
     @DisplayName("Should return the same instance when the actual value is null")
     void isNullWhenActualValueIsNull() {
         Object actualValue = null;
-        ObjectAssertion<?, Object> objectAssertion = ObjectAssertion.ObjectAssertThat(actualValue);
+        ObjectAssertion<?, Object> objectAssertion = assertThat(actualValue);
         ObjectAssertion<?, Object> result = objectAssertion.isNull();
         assertTrue(result.check);
     }
@@ -166,7 +166,7 @@ public class ObjectAssertionTest {
         String actualValue = "Hello";
         String expectedValue = "World";
         ObjectAssertion objectAssertion =
-                ObjectAssertion.ObjectAssertThat(actualValue);
+                assertThat(actualValue);
 
         assertFalse(objectAssertion.isEqualTo(expectedValue).check);
     }
@@ -185,9 +185,9 @@ public class ObjectAssertionTest {
     @DisplayName("Should fail when the two instances are not the same")
     void isSameInstanceAsWhenInstancesAreNotSame() {
         ObjectAssertion objectAssertion1 =
-                ObjectAssertion.ObjectAssertThat("test");
+                assertThat("test");
         ObjectAssertion objectAssertion2 =
-                ObjectAssertion.ObjectAssertThat("test");
+                assertThat("test");
 
         assertFalse(objectAssertion1.isSameInstanceAs(objectAssertion2).check());
     }
@@ -195,7 +195,7 @@ public class ObjectAssertionTest {
     @Test
     @DisplayName("Should fail when the actual value is not an instance of the expected class")
     void isInstanceOfWhenActualValueIsNotInstanceOfExpectedClass() {
-        ObjectAssertion assertion = ObjectAssertion.ObjectAssertThat(123);
+        ObjectAssertion assertion = assertThat((Object)123);
         assertFalse(assertion.isInstanceOf(String.class).check());
     }
 
@@ -203,7 +203,7 @@ public class ObjectAssertionTest {
     @DisplayName("Should pass when the actual value is an instance of the expected class")
     void isInstanceOfWhenActualValueIsInstanceOfExpectedClass() {
         ObjectAssertion assertion =
-                ObjectAssertion.ObjectAssertThat("test");
+                assertThat("test");
         assertion.isInstanceOf(String.class);
         assertTrue(assertion.check());
     }
@@ -211,8 +211,8 @@ public class ObjectAssertionTest {
     @Test
     @DisplayName("Should fail when the actual value is null")
     void isNotNullWhenActualValueIsNull() {
-        ObjectAssertion objectAssertion =
-                ObjectAssertion.ObjectAssertThat(null);
+        Object actual = null;
+        ObjectAssertion objectAssertion = assertThat(actual);
 
         assertFalse(objectAssertion.isNotNull().check());
     }

@@ -16,12 +16,6 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
         value = actual;
     }
 
-
-    public static IntAssertion intAssertThat(int actual) {
-        new IntAssertion(actual);
-        return (IntAssertion) AbstractAssertion.assertion();
-    }
-
     /**
      * Assert that actual is equal to expected
      *

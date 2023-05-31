@@ -11,7 +11,7 @@ package org.atlanmod.commons.assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.atlanmod.commons.assertions.UnidirectionalAssertion.assertThatAssociation;
+import static org.atlanmod.commons.assertions.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -24,7 +24,7 @@ public class UnidirectionalAssertionTest {
         wrapper.set("test");
 
         UnidirectionalAssertion<?, UnidirectionalWrapper> assertion =
-                assertThatAssociation(wrapper);
+                assertThat(wrapper);
 
         assertion.isAssociatedTo("test");
 
@@ -38,7 +38,7 @@ public class UnidirectionalAssertionTest {
         wrapper.set("test");
 
         UnidirectionalAssertion<?, UnidirectionalWrapper> assertion =
-                assertThatAssociation(wrapper);
+                assertThat(wrapper);
 
         assertFalse(assertion.isAssociatedTo("notTest").check());
     }
@@ -50,7 +50,7 @@ public class UnidirectionalAssertionTest {
         wrapper.set("test");
 
         UnidirectionalAssertion<?, UnidirectionalWrapper> assertion =
-                assertThatAssociation(wrapper);
+                assertThat(wrapper);
 
         assertTrue(assertion.isSet().check());
     }
@@ -60,7 +60,7 @@ public class UnidirectionalAssertionTest {
     void isSetWhenValueIsNotSet() {
         UnidirectionalWrapper<String> wrapper = new UnidirectionalWrapper<>();
         UnidirectionalAssertion<?, UnidirectionalWrapper> assertion =
-                assertThatAssociation(wrapper);
+                assertThat(wrapper);
 
         assertion.isSet();
 

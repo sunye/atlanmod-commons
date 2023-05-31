@@ -24,18 +24,8 @@ public class BooleanAssertion extends AbstractAssertion implements BooleanAssert
      *
      * @param actual the actual value of the boolean variable being asserted
      */
-    private BooleanAssertion(boolean actual) {
+    BooleanAssertion(boolean actual) {
         expression = actual;
-    }
-
-    /**
-     * Returns a new BooleanAssertion object with the specified actual value.
-     *
-     * @param actual the actual value of the boolean variable being asserted
-     */
-    public static BooleanAssertion boolAssertThat(boolean actual) {
-        new BooleanAssertion(actual);
-        return (BooleanAssertion) assertion();
     }
 
     /**
