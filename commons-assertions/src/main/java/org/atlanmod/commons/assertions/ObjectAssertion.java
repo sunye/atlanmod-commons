@@ -169,6 +169,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
             check = false;
             message += String.format("%nExpecting property \"%s\" to exist, but it does not", propertyName);
         } catch (IllegalAccessException | InvocationTargetException | IntrospectionException e) {
+            // Empty on purpose
         }
         return me();
     }

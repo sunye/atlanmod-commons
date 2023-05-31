@@ -48,6 +48,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      * @param expected the expected date
      */
 
+    @Override
     public DateAssertion isEqualTo(Date expected) {
         if (!actual.equals(expected)) {
             check = false;
@@ -62,6 +63,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
      * @param expected the expected date
      */
 
+    @Override
     public DateAssertion isNotEqualTo(Date expected) {
         if (actual.equals(expected)) {
             check = false;

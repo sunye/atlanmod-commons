@@ -120,7 +120,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
      * @param size the expected size of the collection
      */
     public CollectionAssertion hasSize(int size) {
-        if (!(this.actualValue.size() == size)) {
+        if (this.actualValue.size() != size) {
             check = false;
             message += String.format("%nExpecting collection (%s) to have size (%s)", actualValue, size);
         }
