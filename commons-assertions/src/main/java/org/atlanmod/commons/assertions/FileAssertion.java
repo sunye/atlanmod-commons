@@ -45,7 +45,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion exists() {
         if (!actualValue.exists()) {
             check = false;
-            message += String.format("\nExpecting file (%s) to exist but it does not", actualValue);
+            message += String.format("%nExpecting file (%s) to exist but it does not", actualValue);
         }
         return this;
     }
@@ -56,7 +56,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion doesNotExist() {
         if (actualValue.exists()) {
             check = false;
-            message += String.format("\nExpecting file (%s) not to exist but it does", actualValue);
+            message += String.format("%nExpecting file (%s) not to exist but it does", actualValue);
         }
         return this;
     }
@@ -67,7 +67,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isReadable() {
         if (!actualValue.canRead()) {
             check = false;
-            message += String.format("\nExpecting file (%s) to be readable but it isn't", actualValue);
+            message += String.format("%nExpecting file (%s) to be readable but it isn't", actualValue);
         }
         return this;
     }
@@ -78,7 +78,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isNotReadable() {
         if (actualValue.canRead()) {
             check = false;
-            message += String.format("\nExpecting file (%s) not to be readable but it is", actualValue);
+            message += String.format("%nExpecting file (%s) not to be readable but it is", actualValue);
         }
         return this;
     }
@@ -89,7 +89,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isWriteable() {
         if (!actualValue.canWrite()) {
             check = false;
-            message += String.format("\nExpecting file (%s) to be writeable but it isn't", actualValue);
+            message += String.format("%nExpecting file (%s) to be writeable but it isn't", actualValue);
         }
         return this;
     }
@@ -100,7 +100,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isNotWriteable() {
         if (actualValue.canWrite()) {
             check = false;
-            message += String.format("\nExpecting file (%s) not to be writeable but it is", actualValue);
+            message += String.format("%nExpecting file (%s) not to be writeable but it is", actualValue);
         }
         return this;
     }
@@ -111,7 +111,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isDirectory() {
         if (!actualValue.isDirectory()) {
             check = false;
-            message += String.format("\nExpecting file (%s) not to be a directory but it is", actualValue);
+            message += String.format("%nExpecting file (%s) not to be a directory but it is", actualValue);
         }
         return this;
     }
@@ -122,7 +122,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isNotDirectory() {
         if (actualValue.isDirectory()) {
             check = false;
-            message += String.format("\nExpecting file (%s) not to be a directory but it is", actualValue);
+            message += String.format("%nExpecting file (%s) not to be a directory but it is", actualValue);
         }
         return this;
     }
@@ -133,7 +133,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isHidden() {
         if (!actualValue.isHidden()) {
             check = false;
-            message += String.format("\nExpecting file (%s) to be hidden but it is not", actualValue);
+            message += String.format("%nExpecting file (%s) to be hidden but it is not", actualValue);
         }
         return this;
     }
@@ -144,7 +144,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isNotHidden() {
         if (actualValue.isHidden()) {
             check = false;
-            message += String.format("\nExpecting file (%s) not to be hidden but it is", actualValue);
+            message += String.format("%nExpecting file (%s) not to be hidden but it is", actualValue);
         }
         return this;
     }
@@ -155,7 +155,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isAbsolute() {
         if (!actualValue.isAbsolute()) {
             check = false;
-            message += String.format("\nExpecting file (%s) to be absolute but it is not", actualValue);
+            message += String.format("%nExpecting file (%s) to be absolute but it is not", actualValue);
         }
         return this;
     }
@@ -167,7 +167,7 @@ public class FileAssertion extends ObjectAssertion {
     public FileAssertion isNotAbsolute() {
         if (actualValue.isAbsolute()) {
             check = false;
-            message += String.format("\nExpecting file (%s) not to be absolute but it is", actualValue);
+            message += String.format("%nExpecting file (%s) not to be absolute but it is", actualValue);
         }
         return this;
     }

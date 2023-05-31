@@ -92,7 +92,7 @@ public class FloatAssertion extends AbstractAssertion implements FloatAssertionI
     public FloatAssertionInterface isGreaterThan(float other) {
         if (!(value > other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to greater than %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to greater than %s (%s)", value, other, "");
         }
 
 
@@ -108,7 +108,7 @@ public class FloatAssertion extends AbstractAssertion implements FloatAssertionI
     public FloatAssertionInterface isLessThan(float other) {
         if (!(value < other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to less than %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to less than %s (%s)", value, other, "");
         }
 
 
@@ -124,7 +124,7 @@ public class FloatAssertion extends AbstractAssertion implements FloatAssertionI
     public FloatAssertionInterface isGreaterOrEqualTo(float other) {
         if (!(value > other || thresholdCompare(value, other))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to greater or equal to %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to greater or equal to %s (%s)", value, other, "");
         }
 
 
@@ -140,7 +140,7 @@ public class FloatAssertion extends AbstractAssertion implements FloatAssertionI
     public FloatAssertionInterface isLessOrEqualTo(float other) {
         if (!(value < other || thresholdCompare(value, other))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to less or equal to %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to less or equal to %s (%s)", value, other, "");
         }
 
 
@@ -157,7 +157,7 @@ public class FloatAssertion extends AbstractAssertion implements FloatAssertionI
     public FloatAssertionInterface isIn(float bound1, float bound2) {
         if (!((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
+            message += String.format("%nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
 
 
@@ -174,7 +174,7 @@ public class FloatAssertion extends AbstractAssertion implements FloatAssertionI
     public FloatAssertionInterface isNotIn(float bound1, float bound2) {
         if (((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be between %s and %s", value, bound1, bound2);
+            message += String.format("%nExpecting value (%s) not to be between %s and %s", value, bound1, bound2);
         }
 
 

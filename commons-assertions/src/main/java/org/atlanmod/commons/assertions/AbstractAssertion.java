@@ -46,14 +46,13 @@ public abstract class AbstractAssertion implements Assertion {
     static final String PATTERN_FALSE = "\nExpecting value (%s) not to be %s (%s)";
 
 
-
     /**
      * Constructs a new AbstractAssertion object and associates it with the current thread.
      */
     AbstractAssertion(Object actualValue) {
         this.actualValue = actualValue;
         check = true;
-        message = String.format("AbstractAssertion failures in thread %s : \n", Thread.currentThread().getName());
+        message = String.format("AbstractAssertion failures in thread %s : %n", Thread.currentThread().getName());
         if (Assertions.isActive)
             assertions.put(Thread.currentThread(), this);
     }
@@ -95,7 +94,7 @@ public abstract class AbstractAssertion implements Assertion {
     public <T> void checkInvariant(Invariant<T> inv) {
         if (!inv.test((T) actualValue)) {
             check = false;
-            message += String.format("\nExpecting actual (%s) to respect invariant (%s), but it does not", actualValue, inv);
+            message += String.format("%nExpecting actual (%s) to respect invariant (%s), but it does not", actualValue, inv);
         }
     }
 

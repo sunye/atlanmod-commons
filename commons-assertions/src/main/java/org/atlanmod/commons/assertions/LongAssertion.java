@@ -47,7 +47,7 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
     public LongAssertionInterface isNotEqualTo(long expected) {
         if (value == expected) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be %s (%s)", value, expected, "");
+            message += String.format("%nExpecting value (%s) not to be %s (%s)", value, expected, "");
         }
 
         return this;
@@ -62,7 +62,7 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
     public LongAssertionInterface isGreaterThan(long other) {
         if (!(value > other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be strictly greater than %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to be strictly greater than %s (%s)", value, other, "");
         }
         return this;
     }
@@ -76,7 +76,7 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
     public LongAssertionInterface isLessThan(long other) {
         if (!(value < other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be strictly less than %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to be strictly less than %s (%s)", value, other, "");
         }
         return this;
     }
@@ -90,7 +90,7 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
     public LongAssertionInterface isGreaterOrEqualThan(long other) {
         if (!(value >= other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be greater or equal to %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to be greater or equal to %s (%s)", value, other, "");
         }
         return this;
     }
@@ -104,7 +104,7 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
     public LongAssertionInterface isLessOrEqualThan(long other) {
         if (!(value <= other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be less or equal to %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to be less or equal to %s (%s)", value, other, "");
         }
         return this;
     }
@@ -119,7 +119,7 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
     public LongAssertionInterface isIn(long bound1, long bound2) {
         if (!((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
+            message += String.format("%nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
         return this;
     }
@@ -134,7 +134,7 @@ public class LongAssertion extends AbstractAssertion implements LongAssertionInt
     public LongAssertionInterface isNotIn(long bound1, long bound2) {
         if (((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to not be between %s and %s", value, bound1, bound2);
+            message += String.format("%nExpecting value (%s) to not be between %s and %s", value, bound1, bound2);
         }
 
         return this;

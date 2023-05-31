@@ -26,6 +26,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
         super(obj);
         actualValue = obj;
     }
+
     /**
      * Returns a new ObjectAssertion object for the specified actual value.
      *
@@ -72,7 +73,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
     public Myself isInstanceOf(Class<?> expected) {
         if (!Objects.equals(actualValue.getClass(), expected)) {
             check = false;
-            message += String.format("\nExpecting %s to an instance of %s , but it is an instance of (%s)", actualValue, expected.getClass().getName(), actualValue.getClass().getName());
+            message += String.format("%nExpecting %s to an instance of %s , but it is an instance of (%s)", actualValue, expected.getClass().getName(), actualValue.getClass().getName());
         }
 
         return me();
@@ -113,7 +114,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
     public Myself isNotEqualTo(T expected) {
         if (actualValue.equals(expected)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be different than %s (%s)", actualValue, expected, "");
+            message += String.format("%nExpecting value (%s) to be different than %s (%s)", actualValue, expected, "");
         }
 
         return me();
@@ -132,7 +133,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
                     Object propertyValue = readMethod.invoke(actualValue);
                     if (propertyValue == null) {
                         check = false;
-                        message += String.format("\nExpecting property \"%s\" to be non-null, but it is null", propertyDescriptor.getName());
+                        message += String.format("%nExpecting property \"%s\" to be non-null, but it is null", propertyDescriptor.getName());
                     }
                 }
             }
@@ -158,7 +159,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
                         Object propertyValue = readMethod.invoke(actualValue);
                         if (propertyValue == null) {
                             check = false;
-                            message += String.format("\nExpecting property \"%s\" to be non-null, but it is null", propertyDescriptor.getName());
+                            message += String.format("%nExpecting property \"%s\" to be non-null, but it is null", propertyDescriptor.getName());
                         }
                     }
                     return me();
@@ -166,7 +167,7 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
             }
             // If we got here, the property was not found
             check = false;
-            message += String.format("\nExpecting property \"%s\" to exist, but it does not", propertyName);
+            message += String.format("%nExpecting property \"%s\" to exist, but it does not", propertyName);
         } catch (IllegalAccessException | InvocationTargetException | IntrospectionException e) {
         }
         return me();

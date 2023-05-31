@@ -48,7 +48,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion contains(Object element) {
         if (!actualValue.contains(element)) {
             check = false;
-            message += String.format("\nExpecting collection (%s) to contain element (%s)", actualValue, element);
+            message += String.format("%nExpecting collection (%s) to contain element (%s)", actualValue, element);
         }
         return me();
     }
@@ -61,7 +61,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion doesNotContain(Object element) {
         if (actualValue.contains(element)) {
             check = false;
-            message += String.format("\nExpecting collection (%s) not to contain element (%s)", actualValue, element);
+            message += String.format("%nExpecting collection (%s) not to contain element (%s)", actualValue, element);
         }
         return me();
     }
@@ -72,7 +72,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion isEmpty() {
         if (!actualValue.isEmpty()) {
             check = false;
-            message += String.format("\nExpecting collection (%s) to be empty", actualValue);
+            message += String.format("%nExpecting collection (%s) to be empty", actualValue);
         }
         return me();
     }
@@ -83,7 +83,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion isNotEmpty() {
         if (actualValue.isEmpty()) {
             check = false;
-            message += String.format("\nExpecting collection (%s) not to be empty", actualValue);
+            message += String.format("%nExpecting collection (%s) not to be empty", actualValue);
         }
         return me();
     }
@@ -96,7 +96,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion contains(Collection collection) {
         if (!actualValue.containsAll(collection)) {
             check = false;
-            message += String.format("\nExpecting collection (%s) to contain all elements from collection (%s)", actualValue, collection);
+            message += String.format("%nExpecting collection (%s) to contain all elements from collection (%s)", actualValue, collection);
         }
         return me();
     }
@@ -109,7 +109,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion doesNotContain(Collection collection) {
         if (actualValue.containsAll(collection)) {
             check = false;
-            message += String.format("\nExpecting collection (%s) not to contain any element from collection (%s)", actualValue, collection);
+            message += String.format("%nExpecting collection (%s) not to contain any element from collection (%s)", actualValue, collection);
         }
         return me();
     }
@@ -122,7 +122,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion hasSize(int size) {
         if (!(this.actualValue.size() == size)) {
             check = false;
-            message += String.format("\nExpecting collection (%s) to have size (%s)", actualValue, size);
+            message += String.format("%nExpecting collection (%s) to have size (%s)", actualValue, size);
         }
         return me();
     }
@@ -140,13 +140,13 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
             Object expectedItem = expected.next();
             if (!actualItem.equals(expectedItem)) {
                 check = false;
-                message += String.format("\nExpecting Collection (%s) to have Iterator (%s) equal to iterator (%s)", actualValue, actualItem, expectedItem);
+                message += String.format("%nExpecting Collection (%s) to have Iterator (%s) equal to iterator (%s)", actualValue, actualItem, expectedItem);
                 return this;
             }
         }
         if (actual.hasNext() || expected.hasNext()) {
             check = false;
-            message += String.format("\nExpecting Collection (%s) to have the same number of items as iterator (%s)", actualValue, expected);
+            message += String.format("%nExpecting Collection (%s) to have the same number of items as iterator (%s)", actualValue, expected);
         }
         return me();
     }
@@ -160,7 +160,7 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
     public CollectionAssertion hasSameSizeAs(Collection collection) {
         if (this.actualValue.size() != collection.size()) {
             check = false;
-            message += String.format("\nExpecting Collection (%s) to have same size as (%s)", this.actualValue, collection);
+            message += String.format("%nExpecting Collection (%s) to have same size as (%s)", this.actualValue, collection);
         }
         return me();
     }
@@ -179,14 +179,14 @@ public class CollectionAssertion<Myself extends CollectionAssertion<Myself, T>, 
             Object expectedItem = expectedIterator.next();
             if (!Objects.equals(actualItem, expectedItem)) {
                 check = false;
-                message += String.format("\nExpecting Collection (%s) to contain element (%s) at index (%s), but found (%s)", actualValue, expectedItem, index, actualItem);
+                message += String.format("%nExpecting Collection (%s) to contain element (%s) at index (%s), but found (%s)", actualValue, expectedItem, index, actualItem);
             }
             index++;
         }
         if (actualIterator.hasNext() || expectedIterator.hasNext()) {
             check = false;
             if (actualIterator.hasNext()) {
-                message += String.format("\nExpecting Collection (%s) to contain exactly (%s) elements, but found more", actualValue, expected.size());
+                message += String.format("%nExpecting Collection (%s) to contain exactly (%s) elements, but found more", actualValue, expected.size());
             } else {
                 message += String.format("\nExpecting Collection (%s) to contain exactly (%s) elements, but found less", actualValue, expected.size());
             }

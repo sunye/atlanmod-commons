@@ -51,7 +51,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion isEqualTo(Date expected) {
         if (!actual.equals(expected)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be equal to (%s)", actual, expected);
+            message += String.format("%nExpecting date (%s) to be equal to (%s)", actual, expected);
         }
         return this;
     }
@@ -65,7 +65,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion isNotEqualTo(Date expected) {
         if (actual.equals(expected)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to not be equal to (%s)", actual, expected);
+            message += String.format("%nExpecting date (%s) to not be equal to (%s)", actual, expected);
         }
         return this;
     }
@@ -78,7 +78,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion isBefore(Date expected) {
         if (!actual.before(expected)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be before (%s)", actual, expected);
+            message += String.format("%nExpecting date (%s) to be before (%s)", actual, expected);
         }
         return this;
     }
@@ -87,7 +87,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion isAfter(Date expected) {
         if (!actual.after(expected)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be after (%s)", actual, expected);
+            message += String.format("%nExpecting date (%s) to be after (%s)", actual, expected);
         }
         return this;
     }
@@ -96,7 +96,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion isBetween(Date lowerBound, Date upperBound) {
         if (actual.before(lowerBound) || actual.after(upperBound)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be between (%s) and (%s)", actual, lowerBound, upperBound);
+            message += String.format("%nExpecting date (%s) to be between (%s) and (%s)", actual, lowerBound, upperBound);
         }
         return this;
     }
@@ -105,7 +105,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion isNotBetween(Date lowerBound, Date upperBound) {
         if (!actual.before(lowerBound) && !actual.after(upperBound)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to not be between (%s) and (%s)", actual, lowerBound, upperBound);
+            message += String.format("%nExpecting date (%s) to not be between (%s) and (%s)", actual, lowerBound, upperBound);
         }
         return this;
     }
@@ -114,7 +114,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion isWithinDurationOf(Date expected, Duration duration) {
         if (actual.before(new Date(expected.getTime() - duration.toMillis())) || actual.after(new Date(expected.getTime() + duration.toMillis()))) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be within duration (%s) of (%s)", actual, duration, expected);
+            message += String.format("%nExpecting date (%s) to be within duration (%s) of (%s)", actual, duration, expected);
         }
         return this;
     }
@@ -123,7 +123,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
     public DateAssertion isNotWithinDurationOf(Date expected, Duration duration) {
         if (!actual.before(new Date(expected.getTime() - duration.toMillis())) && !actual.after(new Date(expected.getTime() + duration.toMillis()))) {
             check = false;
-            message += String.format("\nExpecting date (%s) to not be within duration (%s) of (%s)", actual, duration, expected);
+            message += String.format("%nExpecting date (%s) to not be within duration (%s) of (%s)", actual, duration, expected);
         }
         return this;
     }
@@ -140,7 +140,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (year != otherYear) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same year as %s but year is different", actual, other);
+            message += String.format("%nExpecting Date %s to have same year as %s but year is different", actual, other);
         }
 
         return this;
@@ -158,7 +158,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (monthValue != otherMonthValue) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same month as %s but month is different", actual, other);
+            message += String.format("%nExpecting Date %s to have same month as %s but month is different", actual, other);
         }
 
         return this;
@@ -176,7 +176,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (dayOfMonthValue != otherdayOfMonthValue) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same day as %s but day is different", actual, other);
+            message += String.format("%nExpecting Date %s to have same day as %s but day is different", actual, other);
         }
 
         return this;
@@ -194,7 +194,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (hour != otherHour) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same hour as %s but hour is different", actual, other);
+            message += String.format("%nExpecting Date %s to have same hour as %s but hour is different", actual, other);
         }
 
         return this;
@@ -211,7 +211,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (!(currentYear == year)) {
             check = false;
-            message += String.format("\nExpecting year to be %s but it was %s", year, currentYear);
+            message += String.format("%nExpecting year to be %s but it was %s", year, currentYear);
         }
         return this;
     }
@@ -227,7 +227,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (currentMonth != month) {
             check = false;
-            message += String.format("\nExpecting month to be %s but it was %s", month, currentMonth);
+            message += String.format("%nExpecting month to be %s but it was %s", month, currentMonth);
         }
         return this;
     }
@@ -248,7 +248,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (currentDay != day) {
             check = false;
-            message += String.format("\nExpecting day to be %s but it was %s", day, currentDay);
+            message += String.format("%nExpecting day to be %s but it was %s", day, currentDay);
         }
         return this;
     }
@@ -270,7 +270,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (currentHour != hour) {
             check = false;
-            message += String.format("\nExpecting hour to be %s but it was %s", hour, currentHour);
+            message += String.format("%nExpecting hour to be %s but it was %s", hour, currentHour);
         }
         return this;
     }
@@ -292,7 +292,7 @@ public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
         if (currentMinute != minute) {
             check = false;
-            message += String.format("\nExpecting minute to be %s but it was %s", minute, currentMinute);
+            message += String.format("%nExpecting minute to be %s but it was %s", minute, currentMinute);
         }
         return this;
     }

@@ -48,7 +48,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
     public Myself isGreaterThan(Comparable other) {
         if (actualValue.compareTo(other) <= 0) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be strictly greater than %s (%s)", actualValue, other, "");
+            message += String.format("%nExpecting value (%s) to be strictly greater than %s (%s)", actualValue, other, "");
         }
         return me();
     }
@@ -63,7 +63,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
         if (actualValue.compareTo(other) >= 0) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to be strictly less than %s (%s)", actualValue, other, "");
+            message += String.format("%nExpecting value (%s) to be strictly less than %s (%s)", actualValue, other, "");
         }
         return me();
     }
@@ -78,7 +78,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
         if (actualValue.compareTo(other) < 0) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to be greater or equal to %s (%s)", actualValue, other, "");
+            message += String.format("%nExpecting value (%s) to be greater or equal to %s (%s)", actualValue, other, "");
         }
         return me();
     }

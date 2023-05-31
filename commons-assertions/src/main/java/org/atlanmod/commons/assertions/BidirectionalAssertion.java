@@ -31,7 +31,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF isSet() {
         if (!actualValue.isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be set (%s)", actualValue, "");
+            message += String.format("%nExpecting value (%s) to be set (%s)", actualValue, "");
         }
         return me();
     }
