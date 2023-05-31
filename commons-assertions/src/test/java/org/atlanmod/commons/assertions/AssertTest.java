@@ -344,11 +344,6 @@ class AssertTest {
 
             while (thread1.isAlive() || thread2.isAlive()) {
 
-                try {
-                    TimeUnit.MILLISECONDS.sleep(15);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
 
             }
 
