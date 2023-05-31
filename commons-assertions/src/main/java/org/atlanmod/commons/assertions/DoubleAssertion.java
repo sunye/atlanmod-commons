@@ -11,8 +11,19 @@ package org.atlanmod.commons.assertions;
 public class DoubleAssertion extends AbstractAssertion implements DoubleAssertionInterface {
 
 
-    private double value;
+    private final double value;
     private double tolerance;
+
+    private DoubleAssertion(double actual) {
+        super(actual);
+        value = actual;
+        tolerance = 0.0;
+    }
+
+    public static DoubleAssertion doubleAssertThat(double actual) {
+        new DoubleAssertion(actual);
+        return (DoubleAssertion) assertion();
+    }
 
     /**
      * Compares actual and expected, returns true if they are equal or within a tolerance
@@ -28,19 +39,6 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
             return (Math.abs(actual - expected) < tolerance);
         }
     }
-
-
-    private DoubleAssertion(double actual) {
-        super(actual);
-        value = actual;
-        tolerance = 0.0;
-    }
-
-    public static DoubleAssertion doubleAssertThat(double actual) {
-        new DoubleAssertion(actual);
-        return (DoubleAssertion) assertion();
-    }
-
 
     /**
      * Sets a tolerance for equality

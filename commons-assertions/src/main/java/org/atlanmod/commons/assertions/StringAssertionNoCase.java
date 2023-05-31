@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 public class StringAssertionNoCase extends StringAssertion {
 
-    private String value;
+    private final String value;
 
     StringAssertionNoCase(String str) {
         super(str);

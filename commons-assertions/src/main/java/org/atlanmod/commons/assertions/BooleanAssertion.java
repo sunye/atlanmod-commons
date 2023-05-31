@@ -17,7 +17,7 @@ public class BooleanAssertion extends AbstractAssertion implements BooleanAssert
     /**
      * The actual value of the boolean variable being asserted.
      */
-    private boolean expression;
+    private final boolean expression;
 
     /**
      * Constructs a new BooleanAssertion object with the specified actual value.

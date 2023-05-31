@@ -19,7 +19,7 @@ public class ObjectAssertionTest {
 
     @Test
     @DisplayName("Should pass when the object has the specified property")
-    void hasPropertyWhenObjectHasSpecifiedProperty () {
+    void hasPropertyWhenObjectHasSpecifiedProperty() {
         class Person {
             private String name;
             private int age;
@@ -52,7 +52,7 @@ public class ObjectAssertionTest {
 
     @Test
     @DisplayName("Should fail when the object does not have the specified property")
-    void hasPropertyWhenObjectDoesNotHaveSpecifiedProperty () {
+    void hasPropertyWhenObjectDoesNotHaveSpecifiedProperty() {
         class Person {
             private String name;
             private int age;
@@ -90,9 +90,9 @@ public class ObjectAssertionTest {
     @DisplayName("Should fail when the object has at least one null property")
     void hasNoNullPropertiesWhenObjectHasNullProperty() {
         class Person {
-            private String name;
-            private Integer age;
-            private String address;
+            private final String name;
+            private final Integer age;
+            private final String address;
 
             public Person(String name, Integer age, String address) {
                 this.name = name;
@@ -174,7 +174,7 @@ public class ObjectAssertionTest {
     @Test
     @DisplayName("Should pass when the two instances are the same")
     void isSameInstanceAsWhenInstancesAreSame() {
-        Object actual = new String("test");
+        Object actual = "test";
         Object expected = actual;
 
         assertTrue(assertThat(actual).isSameInstanceAs(expected).check());

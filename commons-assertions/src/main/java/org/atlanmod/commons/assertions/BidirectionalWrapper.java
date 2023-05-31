@@ -9,28 +9,63 @@
 
 package org.atlanmod.commons.assertions;
 
+/**
+ * A wrapper class that allows you to store a value of type E and link it to another BidirectionalWrapper object.
+ */
 public class BidirectionalWrapper<E> {
 
-    private BidirectionalWrapper other;
+    /**
+     * The value stored in the wrapper.
+     */
     private final E value;
 
-    public BidirectionalWrapper (E value) {
+    /**
+     * The other BidirectionalWrapper object linked to this one.
+     */
+    private BidirectionalWrapper other;
+
+    /**
+     * Creates a new BidirectionalWrapper object with the given value.
+     *
+     * @param value the value to store in the wrapper
+     */
+    public BidirectionalWrapper(E value) {
         this.value = value;
     }
 
-    public void basicSet (BidirectionalWrapper object) {
+    /**
+     * Sets the other BidirectionalWrapper object linked to this one.
+     *
+     * @param object the other BidirectionalWrapper object to link to this one
+     */
+    public void basicSet(BidirectionalWrapper object) {
         other = object;
     }
 
-    public void  basicUnset () {
+    /**
+     * Unsets the other BidirectionalWrapper object linked to this one.
+     */
+    public void basicUnset() {
         other = null;
     }
 
-    public boolean isSet () {
+    /**
+     * Checks if the other BidirectionalWrapper object linked to this one is set or not.
+     *
+     * @return true if the other object is set, false otherwise
+     */
+    public boolean isSet() {
         return other != null;
     }
 
-    public void set (BidirectionalWrapper object) {
+    /**
+     * Links this BidirectionalWrapper object to another one.
+     * <p>
+     * If this object is already linked to another object, the link is broken before the new link is established.
+     *
+     * @param object the other BidirectionalWrapper object to link to this one
+     */
+    public void set(BidirectionalWrapper object) {
         if (this.isSet()) {
             other.unset();
         }
@@ -38,18 +73,31 @@ public class BidirectionalWrapper<E> {
         object.basicSet(this);
     }
 
-    public void unset () {
+    /**
+     * Unlinks this BidirectionalWrapper object from the other one it is linked to.
+     */
+    public void unset() {
         if (this.isSet()) {
             other.basicUnset();
         }
         this.basicUnset();
     }
 
-    public E value () {
+    /**
+     * Returns the value stored in the wrapper.
+     *
+     * @return the value stored in the wrapper
+     */
+    public E value() {
         return value;
     }
 
-    public BidirectionalWrapper get () {
+    /**
+     * Returns the other BidirectionalWrapper object linked to this one.
+     *
+     * @return the other BidirectionalWrapper object linked to this one
+     */
+    public BidirectionalWrapper get() {
         return other;
     }
 }

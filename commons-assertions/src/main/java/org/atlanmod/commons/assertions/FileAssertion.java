@@ -16,7 +16,7 @@ import java.io.File;
 public class FileAssertion extends ObjectAssertion {
 
 
-    private File actualValue;
+    private final File actualValue;
 
     /**
      * Constructor for the FileAssertion class.
