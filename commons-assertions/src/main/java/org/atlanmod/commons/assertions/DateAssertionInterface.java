@@ -13,7 +13,7 @@ import java.time.Month;
 import java.time.Year;
 import java.util.Date;
 
-public interface DateAssertionInterface extends Assertion {
+public interface DateAssertionInterface extends ObjectAssertionInterface {
 
     /**
      * Asserts that the actual date is equal to the expected date.
