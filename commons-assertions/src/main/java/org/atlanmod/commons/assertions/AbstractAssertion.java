@@ -16,9 +16,9 @@ import java.util.concurrent.ConcurrentMap;
  * The AbstractAssertion class provides a set of methods for performing assertions on various types of values.
  * Assertions are used to check that certain conditions are met during the execution of a program.
  */
-public abstract class AbstractAssertion implements Assertion {
+public abstract class AbstractAssertion<Myself extends AbstractAssertion> implements Assertion {
 
-    final Object actualValue;
+    //final Object actualValue;
 
     /**
      * A map of AbstractAssertion objects associated with each thread.
@@ -50,8 +50,8 @@ public abstract class AbstractAssertion implements Assertion {
     /**
      * Constructs a new AbstractAssertion object and associates it with the current thread.
      */
-    AbstractAssertion(Object actualValue) {
-        this.actualValue = actualValue;
+    AbstractAssertion() {
+        //this.actualValue = actualValue;
         check = true;
         message = String.format("AbstractAssertion failures in thread %s : \n", Thread.currentThread().getName());
         if (Assertions.isActive)
@@ -92,11 +92,21 @@ public abstract class AbstractAssertion implements Assertion {
         return Objects.requireNonNull(assertion()).message();
     }
 
+    /*
     public <T> void checkInvariant(Invariant<T> inv) {
         if (!inv.test((T) actualValue)) {
             check = false;
             message += String.format("\nExpecting actual (%s) to respect invariant (%s), but it does not", actualValue, inv);
         }
     }
+    */
 
+    /**
+     * Returns the dynamic type of this object
+     *
+     * @return this object, as its dynamic type
+     */
+    Myself me() {
+        return (Myself) this;
+    }
 }

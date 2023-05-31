@@ -28,9 +28,9 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
      * Assert that actual is associated to another object
      */
     public YOURSELF isSet() {
-        if (!actualValue.isSet()) {
+        if (!value().isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be set (%s)", actualValue, "");
+            message += String.format("\nExpecting value (%s) to be set (%s)", value(), "");
         }
         return me();
     }
@@ -39,9 +39,9 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
      * Assert that actual is not associated to another object
      */
     public YOURSELF isNotSet() {
-        if (actualValue.isSet()) {
+        if (value().isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be set (%s)", actualValue, "");
+            message += String.format("\nExpecting value (%s) not to be set (%s)", value(), "");
         }
         return me();
     }
@@ -52,9 +52,9 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
      * @param object the object actual should be associated with
      */
     public YOURSELF isAssociatedTo(Object object) {
-        if (actualValue.get() != object) {
+        if (value().get() != object) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be associated to %s (%s)", actualValue, object, "");
+            message += String.format("\nExpecting value (%s) to be associated to %s (%s)", value(), object, "");
         }
         return me();
     }
@@ -65,9 +65,9 @@ public class UnidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, 
      * @param object the object actual should not be associated with
      */
     public YOURSELF isNotAssociatedTo(Object object) {
-        if (actualValue.get() == object) {
+        if (value().get() == object) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be associated to %s (%s)", actualValue, object, "");
+            message += String.format("\nExpecting value (%s) not to be associated to %s (%s)", value(), object, "");
         }
         return me();
     }

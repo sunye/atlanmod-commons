@@ -29,9 +29,9 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
      * Assert that actual is associated to another object
      */
     public YOURSELF isSet() {
-        if (!actualValue.isSet()) {
+        if (!value().isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be set (%s)", actualValue, "");
+            message += String.format("\nExpecting value (%s) to be set (%s)", value(), "");
         }
         return me();
     }
@@ -40,9 +40,9 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
      * Assert that actual is not associated to another object
      */
     public YOURSELF isNotSet() {
-        if (actualValue.isSet()) {
+        if (value().isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be set (%s)", actualValue, "");
+            message += String.format("\nExpecting value (%s) not to be set (%s)", value(), "");
         }
         return me();
     }
@@ -53,9 +53,9 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
      * @param object the object actual should be associated with
      */
     public YOURSELF hasValue(Object object) {
-        if (actualValue.value() != object) {
+        if (value().value() != object) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be %s (%s)", actualValue, object, "");
+            message += String.format("\nExpecting value (%s) to be %s (%s)", value(), object, "");
         }
         return me();
     }
@@ -66,9 +66,9 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
      * @param object the object actual should not be associated with
      */
     public YOURSELF hasNotValue(Object object) {
-        if (actualValue.value() == object) {
+        if (value().value() == object) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be %s (%s)", actualValue, object, "");
+            message += String.format("\nExpecting value (%s) not to be %s (%s)", value(), object, "");
         }
         return me();
     }
@@ -80,9 +80,9 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
      * @param other the BidirectionalWrapper actual should validate handshake with
      */
     public YOURSELF ensureHandshakeWith(BidirectionalWrapper other) {
-        if (!(actualValue.get() == other && other.get() == actualValue)) {
+        if (!(value().get() == other && other.get() == value())) {
             check = false;
-            message += String.format("\nExpecting value (%s) to validate handshake with (%s)", actualValue, other, "");
+            message += String.format("\nExpecting value (%s) to validate handshake with (%s)", value(), other, "");
         }
         return me();
     }
