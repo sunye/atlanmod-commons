@@ -26,7 +26,11 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
         super(obj);
         actualValue = obj;
     }
-
+    /**
+     * Returns a new ObjectAssertion object for the specified actual value.
+     *
+     * @param actual the actual value being compared
+     */
     public static <T> ObjectAssertion<?, T> ObjectAssertThat(Object actual) {
 
 
@@ -39,7 +43,6 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
     /**
      * Assert that actual is not null
      */
-
     public Myself isNotNull() {
         if (Objects.isNull(actualValue)) {
             check = false;
@@ -52,7 +55,6 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
     /**
      * Assert that actual is null
      */
-
     public Myself isNull() {
         if (!Objects.isNull(actualValue)) {
             check = false;
@@ -67,7 +69,6 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      *
      * @param expected A class (get by using {type}.class; for example: Integer.class)
      */
-
     public Myself isInstanceOf(Class<?> expected) {
         if (!Objects.equals(actualValue.getClass(), expected)) {
             check = false;
@@ -82,7 +83,6 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      *
      * @param other the object actual should be the same as
      */
-
     public Myself isSameInstanceAs(T other) {
         if (actualValue != other) {
             check = false;
@@ -96,7 +96,6 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      *
      * @param expected the object actual should be equal to
      */
-
     public Myself isEqualTo(T expected) {
         if (!actualValue.equals(expected)) {
             check = false;
@@ -111,7 +110,6 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
      *
      * @param expected the object actual should not be equal to
      */
-
     public Myself isNotEqualTo(T expected) {
         if (actualValue.equals(expected)) {
             check = false;
@@ -121,7 +119,9 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
         return me();
     }
 
-
+    /**
+     * Asserts that all properties of the actual object are not null.
+     */
     public Myself hasNoNullProperties() {
         try {
             BeanInfo beanInfo = Introspector.getBeanInfo(actualValue.getClass());
@@ -142,7 +142,11 @@ public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
         return me();
     }
 
-
+    /**
+     * Asserts that the actual object has a property with the specified name.
+     *
+     * @param propertyName the name of the property to check
+     */
     public Myself hasProperty(String propertyName) {
         try {
             BeanInfo beanInfo = Introspector.getBeanInfo(actualValue.getClass());

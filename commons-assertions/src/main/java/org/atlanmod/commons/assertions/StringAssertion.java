@@ -19,6 +19,11 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
         value = actual;
     }
 
+    /**
+     * Returns a new StringAssertion object for the specified actual value.
+     *
+     * @param actual the actual value being compared
+     */
     public static StringAssertion stringAssertThat(String actual) {
         new StringAssertion(actual);
         return (StringAssertion) assertion();
@@ -124,7 +129,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion matches(Pattern regularExpression) {
         if (!regularExpression.matcher(value).matches()) {
             check = false;
-            message += String.format("\nExpecting string (%s) to match the following regex: {%s} but it does not", value, regularExpression.toString());
+            message += String.format("\nExpecting string (%s) to match the following regex: {%s} but it does not", value, regularExpression);
         }
 
 
@@ -148,7 +153,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotMatch(Pattern regularExpression) {
         if (regularExpression.matcher(value).matches()) {
             check = false;
-            message += String.format("\nExpecting string (%s) not to match the following regex: {%s} but it does ", value, regularExpression.toString());
+            message += String.format("\nExpecting string (%s) not to match the following regex: {%s} but it does ", value, regularExpression);
         }
 
 
@@ -234,7 +239,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     }
 
     /**
-     * Assert that actual is not of length length
+     * Assert that actual is not of length equal to the parameter "length"
      *
      * @param length the length actual should not be
      */
@@ -243,8 +248,6 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
             check = false;
             message += String.format("\nExpecting string (%s) of length %s to not have length %s", value, value.length(), length);
         }
-
-
         return this;
     }
 }

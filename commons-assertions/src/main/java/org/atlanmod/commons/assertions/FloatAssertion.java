@@ -11,8 +11,19 @@ package org.atlanmod.commons.assertions;
 public class FloatAssertion extends AbstractAssertion implements FloatAssertionInterface {
 
 
-    private float value;
+    private final float value;
     private float tolerance;
+
+    private FloatAssertion(float actual) {
+        super(actual);
+        value = actual;
+        tolerance = 0f;
+    }
+
+    public static FloatAssertion floatAssertThat(float actual) {
+        new FloatAssertion(actual);
+        return (FloatAssertion) assertion();
+    }
 
     /**
      * Compares actual and expected, returns true if they are equal or within a tolerance
@@ -27,17 +38,6 @@ public class FloatAssertion extends AbstractAssertion implements FloatAssertionI
         } else {
             return (Math.abs(actual - expected) < tolerance);
         }
-    }
-
-    private FloatAssertion(float actual) {
-        super(actual);
-        value = actual;
-        tolerance = 0f;
-    }
-
-    public static FloatAssertion floatAssertThat(float actual) {
-        new FloatAssertion(actual);
-        return (FloatAssertion) assertion();
     }
 
     /**

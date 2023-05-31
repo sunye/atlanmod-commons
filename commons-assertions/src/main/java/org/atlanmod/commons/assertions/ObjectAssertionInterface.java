@@ -26,13 +26,11 @@ public interface ObjectAssertionInterface<Myself extends ObjectAssertionInterfac
 
     /**
      * Asserts that the actual value is not null.
-     *
      */
     Myself isNotNull();
 
     /**
      * Asserts that the actual value is null.
-     *
      */
     Myself isNull();
 
