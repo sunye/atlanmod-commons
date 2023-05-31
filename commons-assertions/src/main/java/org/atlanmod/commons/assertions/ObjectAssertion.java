@@ -17,8 +17,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Objects;
 
-public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T>
-        extends AbstractAssertion {
+public class ObjectAssertion<Myself extends ObjectAssertion<Myself, T>, T> extends AbstractAssertion {
 
     final T actualValue;
 
