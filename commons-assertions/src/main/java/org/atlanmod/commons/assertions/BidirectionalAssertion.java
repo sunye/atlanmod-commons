@@ -21,7 +21,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF isSet() {
         if (!value().isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be set (%s)", value(), "");
+            message += String.format("%nExpecting value (%s) to be set (%s)", value(), "");
         }
         return me();
     }
@@ -32,7 +32,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF isNotSet() {
         if (value().isSet()) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be set (%s)", value(), "");
+            message += String.format("%nExpecting value (%s) not to be set (%s)", value(), "");
         }
         return me();
     }
@@ -45,7 +45,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF hasValue(Object object) {
         if (value().value() != object) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be %s (%s)", value(), object, "");
+            message += String.format("%nExpecting value (%s) to be %s (%s)", value(), object, "");
         }
         return me();
     }
@@ -58,7 +58,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF hasNotValue(Object object) {
         if (value().value() == object) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be %s (%s)", value(), object, "");
+            message += String.format("%nExpecting value (%s) not to be %s (%s)", value(), object, "");
         }
         return me();
     }
@@ -72,7 +72,7 @@ public class BidirectionalAssertion<YOURSELF extends ObjectAssertion<YOURSELF, T
     public YOURSELF ensureHandshakeWith(BidirectionalWrapper other) {
         if (!(value().get() == other && other.get() == value())) {
             check = false;
-            message += String.format("\nExpecting value (%s) to validate handshake with (%s)", value(), other, "");
+            message += String.format("%nExpecting value (%s) to validate handshake with (%s)", value(), other);
         }
         return me();
     }

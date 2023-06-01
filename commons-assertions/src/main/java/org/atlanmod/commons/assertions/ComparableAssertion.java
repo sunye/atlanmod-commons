@@ -39,7 +39,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
     public Myself isGreaterThan(Comparable other) {
         if (value().compareTo(other) <= 0) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be strictly greater than %s (%s)", value(), other, "");
+            message += String.format("%nExpecting value (%s) to be strictly greater than %s (%s)", value(), other, "");
         }
         return me();
     }
@@ -54,7 +54,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
         if (value().compareTo(other) >= 0) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to be strictly less than %s (%s)", value(), other, "");
+            message += String.format("%nExpecting value (%s) to be strictly less than %s (%s)", value(), other, "");
         }
         return me();
     }
@@ -69,7 +69,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
         if (value().compareTo(other) < 0) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to be greater or equal to %s (%s)", value(), other, "");
+            message += String.format("%nExpecting value (%s) to be greater or equal to %s (%s)", value(), other, "");
         }
         return me();
     }
@@ -84,7 +84,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
         if (value().compareTo(other) > 0) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to be less or equal to %s (%s)", value(), other, "");
+            message += String.format("%nExpecting value (%s) to be less or equal to %s (%s)", value(), other, "");
         }
         return me();
     }
@@ -100,7 +100,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
         if (!((value().compareTo(bound1) >= 0) && (value().compareTo(bound2) <= 0) || (value().compareTo(bound1) <= 0) && (value().compareTo(bound2) >= 0))) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", value(), bound1, bound2);
+            message += String.format("%nExpecting value (%s) to be between %s and %s", value(), bound1, bound2);
         }
         return me();
     }
@@ -116,7 +116,7 @@ public class ComparableAssertion<Myself extends ComparableAssertion<Myself, T>, 
         if (((value().compareTo(bound1) >= 0) && (value().compareTo(bound2) <= 0) || (value().compareTo(bound1) <= 0) && (value().compareTo(bound2) >= 0))) {
 
             check = false;
-            message += String.format("\nExpecting value (%s) to not be between %s and %s", value(), bound1, bound2);
+            message += String.format("%nExpecting value (%s) to not be between %s and %s", value(), bound1, bound2);
         }
         return me();
     }

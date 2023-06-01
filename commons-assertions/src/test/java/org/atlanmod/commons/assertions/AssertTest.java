@@ -41,7 +41,7 @@ class AssertTest {
         AbstractAssertion assertion = new AbstractAssertion() {
         };
         assertTrue(assertion.check());
-        assertTrue(assertion.message().equals(String.format("AbstractAssertion failures in thread %s : \n", Thread.currentThread().getName())));
+        assertTrue(assertion.message().equals(String.format("AbstractAssertion failures in thread %s : %n", Thread.currentThread().getName())));
     }
 
     /**
@@ -345,11 +345,6 @@ class AssertTest {
 
             while (thread1.isAlive() || thread2.isAlive()) {
 
-                try {
-                    TimeUnit.MILLISECONDS.sleep(15);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
 
             }
 

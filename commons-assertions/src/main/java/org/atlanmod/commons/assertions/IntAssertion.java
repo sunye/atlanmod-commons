@@ -39,7 +39,7 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
     public IntAssertionInterface isNotEqualTo(int expected) {
         if (value == expected) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be %s (%s)", value, expected, "");
+            message += String.format("%nExpecting value (%s) not to be %s (%s)", value, expected, "");
         }
 
         return this;
@@ -54,7 +54,7 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
     public IntAssertionInterface isGreaterThan(int other) {
         if (!(value > other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be strictly greater than %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to be strictly greater than %s (%s)", value, other, "");
         }
         return this;
     }
@@ -68,7 +68,7 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
     public IntAssertionInterface isLessThan(int other) {
         if (!(value < other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be strictly less than %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to be strictly less than %s (%s)", value, other, "");
         }
         return this;
     }
@@ -82,7 +82,7 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
     public IntAssertionInterface isGreaterOrEqualTo(int other) {
         if (!(value >= other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be greater or equal to %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to be greater or equal to %s (%s)", value, other, "");
         }
         return this;
     }
@@ -96,7 +96,7 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
     public IntAssertionInterface isLessOrEqualTo(int other) {
         if (!(value <= other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be less or equal to %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to be less or equal to %s (%s)", value, other, "");
         }
         return this;
     }
@@ -111,7 +111,7 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
     public IntAssertionInterface isIn(int bound1, int bound2) {
         if (!((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
+            message += String.format("%nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
         return this;
     }
@@ -126,7 +126,7 @@ public class IntAssertion extends AbstractAssertion implements IntAssertionInter
     public IntAssertionInterface isNotIn(int bound1, int bound2) {
         if (((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to not be between %s and %s", value, bound1, bound2);
+            message += String.format("%nExpecting value (%s) to not be between %s and %s", value, bound1, bound2);
         }
 
         return this;

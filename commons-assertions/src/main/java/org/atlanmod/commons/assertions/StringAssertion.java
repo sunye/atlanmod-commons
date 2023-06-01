@@ -35,7 +35,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion contains(String substring) {
         if (!value.contains(substring)) {
             check = false;
-            message += String.format("\nExpecting string (%s) to contain %s but it does not", value, substring);
+            message += String.format("%nExpecting string (%s) to contain %s but it does not", value, substring);
         }
 
 
@@ -50,7 +50,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotcontain(String substring) {
         if (value.contains(substring)) {
             check = false;
-            message += String.format("\nExpecting string (%s) not to contain %s but it does", value, substring);
+            message += String.format("%nExpecting string (%s) not to contain %s but it does", value, substring);
         }
 
 
@@ -65,7 +65,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion startsWith(String start) {
         if (!value.startsWith(start)) {
             check = false;
-            message += String.format("\nExpecting string (%s) to start with %s but it does not", value, start);
+            message += String.format("%nExpecting string (%s) to start with %s but it does not", value, start);
         }
         return this;
     }
@@ -78,7 +78,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion endsWith(String end) {
         if (!value.endsWith(end)) {
             check = false;
-            message += String.format("\nExpecting string (%s) to end with %s but it does not", value, end);
+            message += String.format("%nExpecting string (%s) to end with %s but it does not", value, end);
         }
         return this;
     }
@@ -91,7 +91,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotStartWith(String start) {
         if (value.startsWith(start)) {
             check = false;
-            message += String.format("\nExpecting string (%s) not to start with %s but it does", value, start);
+            message += String.format("%nExpecting string (%s) not to start with %s but it does", value, start);
         }
         return this;
     }
@@ -105,7 +105,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotEndWith(String end) {
         if (value.endsWith(end)) {
             check = false;
-            message += String.format("\nExpecting string (%s) not to end with %s but it does", value, end);
+            message += String.format("%nExpecting string (%s) not to end with %s but it does", value, end);
         }
         return this;
     }
@@ -119,7 +119,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion matches(Pattern regularExpression) {
         if (!regularExpression.matcher(value).matches()) {
             check = false;
-            message += String.format("\nExpecting string (%s) to match the following regex: {%s} but it does not", value, regularExpression);
+            message += String.format("%nExpecting string (%s) to match the following regex: {%s} but it does not", value, regularExpression);
         }
 
 
@@ -143,7 +143,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotMatch(Pattern regularExpression) {
         if (regularExpression.matcher(value).matches()) {
             check = false;
-            message += String.format("\nExpecting string (%s) not to match the following regex: {%s} but it does ", value, regularExpression);
+            message += String.format("%nExpecting string (%s) not to match the following regex: {%s} but it does ", value, regularExpression);
         }
 
 
@@ -165,7 +165,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion isEmpty() {
         if (!value.isEmpty()) {
             check = false;
-            message += "\nExpecting string (%s) to be empty";
+            message += String.format("%nExpecting string (%s) to be empty", value);
         }
 
         return this;
@@ -177,7 +177,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion isNotEmpty() {
         if (value.isEmpty()) {
             check = false;
-            message += "\nExpecting string to not be empty";
+            message += String.format("%nExpecting string to not be empty", value);
         }
 
         return this;
@@ -191,7 +191,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion hasLength(int length) {
         if (value.length() != length) {
             check = false;
-            message += String.format("\nExpecting string (%s) of length %s to have length %s", value, value.length(), length);
+            message += String.format("%nExpecting string (%s) of length %s to have length %s", value, value.length(), length);
         }
 
 
@@ -206,7 +206,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion hasLength(long length) {
         if (value.length() != length) {
             check = false;
-            message += String.format("\nExpecting string (%s) of length %s to have length %s", value, value.length(), length);
+            message += String.format("%nExpecting string (%s) of length %s to have length %s", value, value.length(), length);
         }
 
 
@@ -221,7 +221,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotHaveLength(int length) {
         if (value.length() == length) {
             check = false;
-            message += String.format("\nExpecting string (%s) of length %s to not have length %s", value, value.length(), length);
+            message += String.format("%nExpecting string (%s) of length %s to not have length %s", value, value.length(), length);
         }
 
 
@@ -236,7 +236,7 @@ public class StringAssertion extends ComparableAssertion<StringAssertion, String
     public StringAssertion doesNotHaveLength(long length) {
         if (value.length() == length) {
             check = false;
-            message += String.format("\nExpecting string (%s) of length %s to not have length %s", value, value.length(), length);
+            message += String.format("%nExpecting string (%s) of length %s to not have length %s", value, value.length(), length);
         }
         return this;
     }

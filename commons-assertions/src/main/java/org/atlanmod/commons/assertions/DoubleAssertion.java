@@ -84,7 +84,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isGreaterThan(double other) {
         if (!(value > other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to greater than %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to greater than %s (%s)", value, other, "");
         }
 
 
@@ -100,7 +100,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isLessThan(double other) {
         if (!(value < other)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to less than %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to less than %s (%s)", value, other, "");
         }
 
 
@@ -116,7 +116,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isGreaterOrEqualTo(double other) {
         if (!(value > other || thresholdCompare(value, other))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to greater or equal to %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to greater or equal to %s (%s)", value, other, "");
         }
 
 
@@ -132,7 +132,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isLessOrEqualTo(double other) {
         if (!(value < other || thresholdCompare(value, other))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to less or equal to %s (%s)", value, other, "");
+            message += String.format("%nExpecting value (%s) to less or equal to %s (%s)", value, other, "");
         }
 
 
@@ -149,7 +149,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isIn(double bound1, double bound2) {
         if (!((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
+            message += String.format("%nExpecting value (%s) to be between %s and %s", value, bound1, bound2);
         }
 
 
@@ -166,7 +166,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isNotIn(double bound1, double bound2) {
         if (((value >= bound1 && value <= bound2) || (value <= bound1 && value >= bound2))) {
             check = false;
-            message += String.format("\nExpecting value (%s) not to be between %s and %s", value, bound1, bound2);
+            message += String.format("%nExpecting value (%s) not to be between %s and %s", value, bound1, bound2);
         }
 
 
@@ -183,7 +183,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isNegative() {
         if (value >= 0) {
             check = false;
-            message += String.format("\nExpecting double (%f) to be negative", value);
+            message += String.format("%nExpecting double (%f) to be negative", value);
         }
         return this;
 
@@ -198,7 +198,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isNotNegative() {
         if (value < 0) {
             check = false;
-            message += String.format("\nExpecting double (%f) to not be negative", value);
+            message += String.format("%nExpecting double (%f) to not be negative", value);
         }
         return this;
 
@@ -214,7 +214,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isNaN() {
         if (!Double.isNaN(value)) {
             check = false;
-            message += String.format("\nExpecting %f to be NaN", value);
+            message += String.format("%nExpecting %f to be NaN", value);
         }
         return this;
 
@@ -231,7 +231,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isNotNaN() {
         if (Double.isNaN(value)) {
             check = false;
-            message += String.format("\nExpecting %f to not be NaN", value);
+            message += String.format("%nExpecting %f to not be NaN", value);
         }
         return this;
 
@@ -246,7 +246,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isNotZero() {
         if (thresholdCompare(value, 0.0)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to not be zero, within tolerance : %s", value, tolerance);
+            message += String.format("%nExpecting value (%s) to not be zero, within tolerance : %s", value, tolerance);
         }
         return this;
     }
@@ -260,7 +260,7 @@ public class DoubleAssertion extends AbstractAssertion implements DoubleAssertio
     public DoubleAssertionInterface isZero() {
         if (!thresholdCompare(value, 0.0)) {
             check = false;
-            message += String.format("\nExpecting value (%s) to be zero, within tolerance : %s", value, tolerance);
+            message += String.format("%nExpecting value (%s) to be zero, within tolerance : %s", value, tolerance);
         }
         return this;
     }

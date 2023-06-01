@@ -112,7 +112,7 @@ public class DateAssertionTest {
         Date expectedDate = new Date(2021, 11, 1);
         DateAssertion dateAssertion = new DateAssertion(actualDate);
 
-        DateAssertionInterface result = dateAssertion.isBefore(expectedDate);
+        DateAssertion result = dateAssertion.isBefore(expectedDate);
 
         assertTrue(result instanceof DateAssertion);
         assertTrue(dateAssertion.check());
@@ -134,7 +134,7 @@ public class DateAssertionTest {
         Date expectedDate = new Date(actualDate.getTime());
 
         DateAssertion dateAssertion = new DateAssertion(actualDate);
-        DateAssertionInterface result = dateAssertion.isEqualTo(expectedDate);
+        DateAssertion result = dateAssertion.isEqualTo(expectedDate);
 
         assertTrue(result instanceof DateAssertion);
         assertTrue(dateAssertion.check());

@@ -39,14 +39,13 @@ public abstract class AbstractAssertion<Myself extends AbstractAssertion> implem
     static final String PATTERN_FALSE = "\nExpecting value (%s) not to be %s (%s)";
 
 
-
     /**
      * Constructs a new AbstractAssertion object and associates it with the current thread.
      */
     AbstractAssertion() {
         //this.actualValue = actualValue;
         check = true;
-        message = String.format("AbstractAssertion failures in thread %s : \n", Thread.currentThread().getName());
+        message = String.format("AbstractAssertion failures in thread %s : %n", Thread.currentThread().getName());
     }
 
 
@@ -79,7 +78,7 @@ public abstract class AbstractAssertion<Myself extends AbstractAssertion> implem
     public <T> void checkInvariant(Invariant<T> inv) {
         if (!inv.test((T) actualValue)) {
             check = false;
-            message += String.format("\nExpecting actual (%s) to respect invariant (%s), but it does not", actualValue, inv);
+            message += String.format("%nExpecting actual (%s) to respect invariant (%s), but it does not", actualValue, inv);
         }
     }
     */

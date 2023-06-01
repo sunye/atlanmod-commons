@@ -14,7 +14,7 @@ import java.time.Year;
 import java.time.ZoneId;
 import java.util.Date;
 
-public class DateAssertion extends AbstractAssertion implements DateAssertionInterface {
+public class DateAssertion extends ObjectAssertion<DateAssertion, Date> {
 
     /**
      * The actual date being asserted.
@@ -27,6 +27,7 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      * @param value the actual date being asserted
      */
     public DateAssertion(Date value) {
+        super(value);
         this.value = value;
     }
 
@@ -36,10 +37,10 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      * @param expected the expected date
      */
     @Override
-    public DateAssertionInterface isEqualTo(Date expected) {
+    public DateAssertion isEqualTo(Date expected) {
         if (!value.equals(expected)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be equal to (%s)", value, expected);
+            message += String.format("%nExpecting date (%s) to be equal to (%s)", value, expected);
         }
         return this;
     }
@@ -49,11 +50,12 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param expected the expected date
      */
+
     @Override
-    public DateAssertionInterface isNotEqualTo(Date expected) {
+    public DateAssertion isNotEqualTo(Date expected) {
         if (value.equals(expected)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to not be equal to (%s)", value, expected);
+            message += String.format("%nExpecting date (%s) to not be equal to (%s)", value, expected);
         }
         return this;
     }
@@ -63,56 +65,55 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param expected the expected date
      */
-    @Override
-    public DateAssertionInterface isBefore(Date expected) {
+    public DateAssertion isBefore(Date expected) {
         if (!value.before(expected)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be before (%s)", value, expected);
+            message += String.format("%nExpecting date (%s) to be before (%s)", value, expected);
         }
         return this;
     }
 
-    @Override
-    public DateAssertionInterface isAfter(Date expected) {
+
+    public DateAssertion isAfter(Date expected) {
         if (!value.after(expected)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be after (%s)", value, expected);
+            message += String.format("%nExpecting date (%s) to be after (%s)", value, expected);
         }
         return this;
     }
 
-    @Override
-    public DateAssertionInterface isBetween(Date lowerBound, Date upperBound) {
+
+    public DateAssertion isBetween(Date lowerBound, Date upperBound) {
         if (value.before(lowerBound) || value.after(upperBound)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be between (%s) and (%s)", value, lowerBound, upperBound);
+            message += String.format("%nExpecting date (%s) to be between (%s) and (%s)", value, lowerBound, upperBound);
         }
         return this;
     }
 
-    @Override
-    public DateAssertionInterface isNotBetween(Date lowerBound, Date upperBound) {
+
+    public DateAssertion isNotBetween(Date lowerBound, Date upperBound) {
         if (!value.before(lowerBound) && !value.after(upperBound)) {
             check = false;
-            message += String.format("\nExpecting date (%s) to not be between (%s) and (%s)", value, lowerBound, upperBound);
+            message += String.format("%nExpecting date (%s) to not be between (%s) and (%s)", value, lowerBound, upperBound);
         }
         return this;
     }
 
-    @Override
-    public DateAssertionInterface isWithinDurationOf(Date expected, Duration duration) {
+
+    public DateAssertion isWithinDurationOf(Date expected, Duration duration) {
         if (value.before(new Date(expected.getTime() - duration.toMillis())) || value.after(new Date(expected.getTime() + duration.toMillis()))) {
             check = false;
-            message += String.format("\nExpecting date (%s) to be within duration (%s) of (%s)", value, duration, expected);
+            message += String.format("%nExpecting date (%s) to be within duration (%s) of (%s)", value, duration, expected);
         }
         return this;
     }
 
-    @Override
-    public DateAssertionInterface isNotWithinDurationOf(Date expected, Duration duration) {
+
+    public DateAssertion isNotWithinDurationOf(Date expected, Duration duration) {
         if (!value.before(new Date(expected.getTime() - duration.toMillis())) && !value.after(new Date(expected.getTime() + duration.toMillis()))) {
             check = false;
-            message += String.format("\nExpecting date (%s) to not be within duration (%s) of (%s)", value, duration, expected);
+            message += String.format("%nExpecting date (%s) to not be within duration (%s) of (%s)", value, duration, expected);
         }
         return this;
     }
@@ -122,14 +123,13 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param other the Date object to compare with
      */
-    @Override
     public DateAssertion isSameYearAs(Date other) {
         int year = this.value.toInstant().atZone(ZoneId.systemDefault()).getYear();
         int otherYear = other.toInstant().atZone(ZoneId.systemDefault()).getYear();
 
         if (year != otherYear) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same year as %s but year is different", value, other);
+            message += String.format("%nExpecting Date %s to have same year as %s but year is different", value, other);
         }
 
         return this;
@@ -140,14 +140,13 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param other the Date object to compare with
      */
-    @Override
     public DateAssertion isSameMonthAs(Date other) {
         int monthValue = this.value.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
         int otherMonthValue = other.toInstant().atZone(ZoneId.systemDefault()).getMonthValue();
 
         if (monthValue != otherMonthValue) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same month as %s but month is different", value, other);
+            message += String.format("%nExpecting Date %s to have same month as %s but month is different", value, other);
         }
 
         return this;
@@ -158,14 +157,13 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param other the Date object to compare with
      */
-    @Override
     public DateAssertion isSameDayAs(Date other) {
         int dayOfMonthValue = this.value.toInstant().atZone(ZoneId.systemDefault()).getDayOfMonth();
         int otherdayOfMonthValue = other.toInstant().atZone(ZoneId.systemDefault()).getDayOfMonth();
 
         if (dayOfMonthValue != otherdayOfMonthValue) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same day as %s but day is different", value, other);
+            message += String.format("%nExpecting Date %s to have same day as %s but day is different", value, other);
         }
 
         return this;
@@ -176,14 +174,14 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param other the Date object to compare with
      */
-    @Override
+
     public DateAssertion isSameHourAs(Date other) {
         int hour = this.value.toInstant().atZone(ZoneId.systemDefault()).getHour();
         int otherHour = other.toInstant().atZone(ZoneId.systemDefault()).getHour();
 
         if (hour != otherHour) {
             check = false;
-            message += String.format("\nExpecting Date %s to have same hour as %s but hour is different", value, other);
+            message += String.format("%nExpecting Date %s to have same hour as %s but hour is different", value, other);
         }
 
         return this;
@@ -194,13 +192,13 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param year the year to compare with
      */
-    @Override
+
     public DateAssertion hasYear(Year year) {
         Year currentYear = Year.of(this.value.toInstant().atZone(ZoneId.systemDefault()).getYear());
 
         if (!(currentYear == year)) {
             check = false;
-            message += String.format("\nExpecting year to be %s but it was %s", year, currentYear);
+            message += String.format("%nExpecting year to be %s but it was %s", year, currentYear);
         }
         return this;
     }
@@ -210,13 +208,13 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param month the month to compare with
      */
-    @Override
+
     public DateAssertion hasMonth(Month month) {
         Month currentMonth = Month.of(this.value.toInstant().atZone(ZoneId.systemDefault()).getMonthValue());
 
         if (currentMonth != month) {
             check = false;
-            message += String.format("\nExpecting month to be %s but it was %s", month, currentMonth);
+            message += String.format("%nExpecting month to be %s but it was %s", month, currentMonth);
         }
         return this;
     }
@@ -227,7 +225,7 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      * @param day the day of the month to compare with
      * @throws IllegalArgumentException if the day parameter is not within the valid range
      */
-    @Override
+
     public DateAssertion hasDay(int day) {
         if (day < 1 || day > 31) {
             throw new IllegalArgumentException("Invalid day value. Day must be between 1 and 31.");
@@ -237,7 +235,7 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
 
         if (currentDay != day) {
             check = false;
-            message += String.format("\nExpecting day to be %s but it was %s", day, currentDay);
+            message += String.format("%nExpecting day to be %s but it was %s", day, currentDay);
         }
         return this;
     }
@@ -249,7 +247,7 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      * @param hour the hour to compare with (valid range: 0 to 23)
      * @throws IllegalArgumentException if the hour parameter is not within the valid range
      */
-    @Override
+
     public DateAssertion hasHour(int hour) {
         if (hour < 0 || hour > 23) {
             throw new IllegalArgumentException("Invalid hour value. Hour must be between 0 and 23.");
@@ -259,7 +257,7 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
 
         if (currentHour != hour) {
             check = false;
-            message += String.format("\nExpecting hour to be %s but it was %s", hour, currentHour);
+            message += String.format("%nExpecting hour to be %s but it was %s", hour, currentHour);
         }
         return this;
     }
@@ -271,7 +269,7 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      * @param minute the minute to compare with (valid range: 0 to 59)
      * @throws IllegalArgumentException if the minute parameter is not within the valid range
      */
-    @Override
+
     public DateAssertion hasMinute(int minute) {
         if (minute < 0 || minute > 59) {
             throw new IllegalArgumentException("Invalid minute value. Minute must be between 0 and 59.");
@@ -281,7 +279,7 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
 
         if (currentMinute != minute) {
             check = false;
-            message += String.format("\nExpecting minute to be %s but it was %s", minute, currentMinute);
+            message += String.format("%nExpecting minute to be %s but it was %s", minute, currentMinute);
         }
         return this;
     }
@@ -292,7 +290,7 @@ public class DateAssertion extends AbstractAssertion implements DateAssertionInt
      *
      * @param timestamp the timestamp to compare with
      */
-    @Override
+
     public DateAssertion hasTime(long timestamp) {
         Date expected = new Date(timestamp);
 
