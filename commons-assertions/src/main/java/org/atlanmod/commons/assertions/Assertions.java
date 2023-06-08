@@ -8,33 +8,34 @@
 
 package org.atlanmod.commons.assertions;
 
+import org.atlanmod.commons.assertions.predicates.*;
+
 import java.io.File;
 import java.util.Collection;
 import java.util.Date;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
-import java.util.function.Predicate;
 
 public class Assertions {
 
     /**
-     * A map of AbstractAssertion objects associated with each thread.
+     * A map of AbstractPredicate objects associated with each thread.
      */
-    private static ConcurrentMap<Thread, Assertion> assertions = new ConcurrentHashMap<>();
+    private static ConcurrentMap<Thread, Predicate> assertions = new ConcurrentHashMap<>();
 
     /**
      * Ensure that assertions are enabled using {@code -ea} flag in the JVM
      */
     public static boolean isActive = false;
     public static Invariant NULL_INVARIANT = new NullInvariant();
-    public static NullAssertion NULL_ASSERTION = new NullAssertion();
+    public static NullPredicate NULL_ASSERTION = new NullPredicate();
 
     static {
         assert (Assertions.isActive = true);
     }
 
-    public static <T> Invariant<T> createInv(Predicate<T> predicate) {
+    public static <T> Invariant<T> createInv(java.util.function.Predicate<T> predicate) {
         return isActive ? obj -> predicate.test(obj) : NULL_INVARIANT;
     }
 
@@ -42,141 +43,141 @@ public class Assertions {
         assertions.remove(Thread.currentThread());
     }
 
-    private static Assertion currentAssertion(Function<Thread, ? extends Assertion> mappingFunction) {
+    private static Predicate currentAssertion(Function<Thread, ? extends Predicate> mappingFunction) {
         if (!isActive) return NULL_ASSERTION;
 
         Thread current = Thread.currentThread();
-        Assertion assertion = mappingFunction.apply(current);
-        assertions.put(current, assertion);
+        Predicate predicate = mappingFunction.apply(current);
+        assertions.put(current, predicate);
 
-        return assertion;
+        return predicate;
     }
 
     public static String message() {
-        Assertion current = assertions.getOrDefault(Thread.currentThread(), NULL_ASSERTION);
-        return current.message();
+        Predicate current = assertions.getOrDefault(Thread.currentThread(), NULL_ASSERTION);
+        return current.toString();
     }
 
     /**
-     * Returns a BooleanAssertion object for performing assertions on boolean values.
+     * Returns a BooleanPredicateImpl object for performing assertions on boolean values.
      *
      * @param actual the actual value of the variable
      */
-    public static BooleanAssertionInterface assertThat(boolean actual) {
-        return (BooleanAssertionInterface) currentAssertion(s -> new BooleanAssertion(actual));
+    public static BooleanPredicateImpl assertThat(boolean actual) {
+        return (BooleanPredicateImpl) currentAssertion(s -> new BooleanPredicateImpl(actual));
     }
 
     /**
-     * Returns an IntAssertion object for performing assertions on int values.
+     * Returns an IntPredicateImpl object for performing assertions on int values.
      *
      * @param actual the actual value of the variable
      */
-    public static IntAssertionInterface assertThat(int actual) {
-        return (IntAssertionInterface) currentAssertion(s -> new IntAssertion(actual));
+    public static IntPredicate assertThat(int actual) {
+        return (IntPredicate) currentAssertion(s -> new IntPredicateImpl(actual));
     }
 
     /**
-     * Returns a LongAssertion object for performing assertions on long values.
+     * Returns a LongPredicateImpl object for performing assertions on long values.
      *
      * @param actual the actual value of the variable
      */
-    public static LongAssertionInterface assertThat(long actual) {
-        return (LongAssertionInterface) currentAssertion(s -> new LongAssertion(actual));
+    public static LongPredicateImpl assertThat(long actual) {
+        return (LongPredicateImpl) currentAssertion(s -> new LongPredicateImpl(actual));
     }
 
     /**
-     * Returns a ComparableAssertion object for performing assertions on Comparable values.
+     * Returns a ComparablePredicate object for performing assertions on Comparable values.
      *
      * @param actual the actual value of the variable
      */
-    public static ComparableAssertion<?, Comparable> assertThat(Comparable<?> actual) {
-        return (ComparableAssertion) currentAssertion(s -> new ComparableAssertion(actual));
+    public static ComparablePredicate<?, Comparable> assertThat(Comparable<?> actual) {
+        return (ComparablePredicate) currentAssertion(s -> new ComparablePredicate(actual));
     }
 
-    public static DateAssertion assertThat(Date date) {
-        return (DateAssertion) currentAssertion(s -> new DateAssertion(date));
+    public static DatePredicate assertThat(Date date) {
+        return (DatePredicate) currentAssertion(s -> new DatePredicate(date));
     }
 
     /**
-     * Returns a DoubleAssertion object for performing assertions on double values.
+     * Returns a DoublePredicateImpl object for performing assertions on double values.
      *
      * @param actual the actual value of the variable
      */
-    public static DoubleAssertionInterface assertThat(double actual) {
-        return (DoubleAssertionInterface) currentAssertion(s -> new DoubleAssertion(actual));
+    public static DoublePredicateImpl assertThat(double actual) {
+        return (DoublePredicateImpl) currentAssertion(s -> new DoublePredicateImpl(actual));
     }
 
 
     /**
-     * Returns a FloatAssertion object for performing assertions on float values.
+     * Returns a FloatPredicateImpl object for performing assertions on float values.
      *
      * @param actual the actual value of the variable
      */
-    public static FloatAssertionInterface assertThat(float actual) {
-        return (FloatAssertionInterface) currentAssertion(s -> new FloatAssertion(actual));
+    public static FloatPredicateImpl assertThat(float actual) {
+        return (FloatPredicateImpl) currentAssertion(s -> new FloatPredicateImpl(actual));
     }
 
     /**
-     * Returns a StringAssertion object for performing assertions on String values.
+     * Returns a StringPredicate object for performing assertions on String values.
      *
      * @param actual the actual value of the variable
      */
-    public static StringAssertion assertThat(String actual) {
-        return (StringAssertion) currentAssertion(s -> new StringAssertion(actual));
+    public static StringPredicate assertThat(String actual) {
+        return (StringPredicate) currentAssertion(s -> new StringPredicate(actual));
     }
 
     /**
-     * Returns a CollectionAssertion object for performing assertions on Collection values.
+     * Returns a CollectionPredicateImpl object for performing assertions on Collection values.
      *
      * @param actual the actual value of the variable
      */
-    public static <T> CollectionAssertion<?, Collection<? extends T>> assertThat(Collection<?> actual) {
-        return (CollectionAssertion) currentAssertion(s -> new CollectionAssertion(actual));
+    public static <T> CollectionPredicateImpl<?, Collection<? extends T>> assertThat(Collection<?> actual) {
+        return (CollectionPredicateImpl) currentAssertion(s -> new CollectionPredicateImpl(actual));
     }
 
     /**
-     * Returns an ArrayAssertion object for performing assertions on an array of values.
+     * Returns an ArrayPredicate object for performing assertions on an array of values.
      *
      * @param actual the array
      */
-    public static ArrayAssertion assertThat(Object[] actual) {
-        return (ArrayAssertion) currentAssertion(s -> new ArrayAssertion(actual));
+    public static ArrayPredicate assertThat(Object[] actual) {
+        return (ArrayPredicate) currentAssertion(s -> new ArrayPredicate(actual));
     }
 
     /**
-     * Returns an ObjectAssertion object for performing assertions on Object values.
+     * Returns an ObjectPredicateImpl object for performing assertions on Object values.
      *
      * @param actual the actual value of the variable
      */
-    public static <T> ObjectAssertion<?, T> assertThat(Object actual) {
-        return (ObjectAssertion) currentAssertion(s -> new ObjectAssertion(actual));
+    public static <T> ObjectPredicateImpl<?, T> assertThat(Object actual) {
+        return (ObjectPredicateImpl) currentAssertion(s -> new ObjectPredicateImpl(actual));
     }
 
     /**
-     * Return a UnidirectionalAssertion object for performing assertions on UnidirectionalWrapper values.
+     * Return a UnidirectionalPredicate object for performing assertions on UnidirectionalWrapper values.
      *
      * @param actual the actual value
      */
-    public static UnidirectionalAssertion<?, UnidirectionalWrapper> assertThat(UnidirectionalWrapper<?> actual) {
-        return (UnidirectionalAssertion) currentAssertion(s -> new UnidirectionalAssertion(actual));
+    public static UnidirectionalPredicate<?, UnidirectionalWrapper> assertThat(UnidirectionalWrapper<?> actual) {
+        return (UnidirectionalPredicate) currentAssertion(s -> new UnidirectionalPredicate(actual));
     }
 
     /**
-     * Return a BidirectionalAssertion object for performing assertions on BidirectionalWrapper values.
+     * Return a BidirectionalPredicate object for performing assertions on BidirectionalWrapper values.
      *
      * @param actual the actual value
      */
-    public static BidirectionalAssertion<?, BidirectionalWrapper> assertThat(BidirectionalWrapper<?> actual) {
-        return (BidirectionalAssertion) currentAssertion(s -> new BidirectionalAssertion(actual));
+    public static BidirectionalPredicate<?, BidirectionalWrapper> assertThat(BidirectionalWrapper<?> actual) {
+        return (BidirectionalPredicate) currentAssertion(s -> new BidirectionalPredicate(actual));
     }
 
     /**
-     * Return a FileAssertion object for performing assertions on File values.
+     * Return a FilePredicate object for performing assertions on File values.
      *
      * @param actual the actual value
      */
-    public static FileAssertion assertThat(File actual) {
-        return (FileAssertion) currentAssertion(s -> new FileAssertion(actual));
+    public static FilePredicate assertThat(File actual) {
+        return (FilePredicate) currentAssertion(s -> new FilePredicate(actual));
     }
 
     static private class NullInvariant implements Invariant {
@@ -187,11 +188,11 @@ public class Assertions {
         }
     }
 
-    static private class NullAssertion implements BooleanAssertionInterface, IntAssertionInterface,
-            LongAssertionInterface, DoubleAssertionInterface, FloatAssertionInterface {
+    static private class NullPredicate implements BooleanPredicate, IntPredicate,
+            LongPredicate, DoublePredicate, FloatPredicate {
 
         @Override
-        public String message() {
+        public String toString() {
             return "";
         }
 
@@ -201,227 +202,231 @@ public class Assertions {
         }
 
         @Override
-        public BooleanAssertionInterface isTrue() {
+        public Object withMessage(String message) {
             return null;
         }
 
         @Override
-        public BooleanAssertionInterface isFalse() {
+        public BooleanPredicateImpl isTrue() {
             return null;
         }
 
         @Override
-        public IntAssertionInterface isEqualTo(int expected) {
+        public BooleanPredicateImpl isFalse() {
             return null;
         }
 
         @Override
-        public IntAssertionInterface isNotEqualTo(int expected) {
+        public IntPredicate isEqualTo(int expected) {
             return null;
         }
 
         @Override
-        public IntAssertionInterface isGreaterThan(int other) {
+        public IntPredicate isNotEqualTo(int expected) {
             return null;
         }
 
         @Override
-        public IntAssertionInterface isLessThan(int other) {
+        public IntPredicate isGreaterThan(int other) {
             return null;
         }
 
         @Override
-        public IntAssertionInterface isGreaterOrEqualTo(int other) {
+        public IntPredicate isLessThan(int other) {
             return null;
         }
 
         @Override
-        public IntAssertionInterface isLessOrEqualTo(int other) {
+        public IntPredicate isGreaterOrEqualTo(int other) {
             return null;
         }
 
         @Override
-        public IntAssertionInterface isIn(int bound1, int bound2) {
+        public IntPredicate isLessOrEqualTo(int other) {
             return null;
         }
 
         @Override
-        public IntAssertionInterface isNotIn(int bound1, int bound2) {
+        public IntPredicate isBetween(int bound1, int bound2) {
             return null;
         }
 
         @Override
-        public LongAssertionInterface isEqualTo(long expected) {
+        public IntPredicate isNotBetween(int first, int last) {
             return null;
         }
 
         @Override
-        public LongAssertionInterface isNotEqualTo(long expected) {
+        public LongPredicateImpl isEqualTo(long expected) {
             return null;
         }
 
         @Override
-        public LongAssertionInterface isGreaterThan(long other) {
+        public LongPredicateImpl isNotEqualTo(long expected) {
             return null;
         }
 
         @Override
-        public LongAssertionInterface isLessThan(long other) {
+        public LongPredicateImpl isGreaterThan(long other) {
             return null;
         }
 
         @Override
-        public LongAssertionInterface isGreaterOrEqualThan(long other) {
+        public LongPredicateImpl isLessThan(long other) {
             return null;
         }
 
         @Override
-        public LongAssertionInterface isLessOrEqualThan(long other) {
+        public LongPredicateImpl isGreaterOrEqualThan(long other) {
             return null;
         }
 
         @Override
-        public LongAssertionInterface isIn(long bound1, long bound2) {
+        public LongPredicateImpl isLessOrEqualThan(long other) {
             return null;
         }
 
         @Override
-        public LongAssertionInterface isNotIn(long bound1, long bound2) {
+        public LongPredicateImpl isIn(long bound1, long bound2) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface usingToleranceOf(double tolerance) {
+        public LongPredicateImpl isNotIn(long bound1, long bound2) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isEqualTo(double expected) {
+        public DoublePredicateImpl usingToleranceOf(double tolerance) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isNotEqualTo(double expected) {
+        public DoublePredicateImpl isEqualTo(double expected) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isGreaterThan(double other) {
+        public DoublePredicateImpl isNotEqualTo(double expected) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isLessThan(double other) {
+        public DoublePredicateImpl isGreaterThan(double other) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isGreaterOrEqualTo(double other) {
+        public DoublePredicateImpl isLessThan(double other) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isLessOrEqualTo(double other) {
+        public DoublePredicateImpl isGreaterOrEqualTo(double other) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isIn(double bound1, double bound2) {
+        public DoublePredicateImpl isLessOrEqualTo(double other) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isNotIn(double bound1, double bound2) {
+        public DoublePredicateImpl isIn(double bound1, double bound2) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isNegative() {
+        public DoublePredicateImpl isNotIn(double bound1, double bound2) {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isNotNegative() {
+        public DoublePredicateImpl isNegative() {
+            return null;
+        }
+
+        public DoublePredicateImpl isNotNegative() {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isNaN() {
+        public DoublePredicateImpl isNaN() {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isNotNaN() {
+        public DoublePredicateImpl isNotNaN() {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isNotZero() {
+        public DoublePredicateImpl isNotZero() {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isZero() {
+        public DoublePredicateImpl isZero() {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isInfinite() {
+        public NumberPredicate isPositive() {
             return null;
         }
 
         @Override
-        public DoubleAssertionInterface isNotInfinite() {
+        public DoublePredicateImpl isInfinite() {
             return null;
         }
 
         @Override
-        public double getTolerance() {
-            return 0;
-        }
-
-        @Override
-        public FloatAssertionInterface usingToleranceOf(float tolerance) {
+        public DoublePredicateImpl isNotInfinite() {
             return null;
         }
 
         @Override
-        public FloatAssertionInterface isEqualTo(float expected) {
+        public FloatPredicateImpl usingToleranceOf(float tolerance) {
             return null;
         }
 
         @Override
-        public FloatAssertionInterface isNotEqualTo(float expected) {
+        public FloatPredicateImpl isEqualTo(float expected) {
             return null;
         }
 
         @Override
-        public FloatAssertionInterface isGreaterThan(float other) {
+        public FloatPredicateImpl isNotEqualTo(float expected) {
             return null;
         }
 
         @Override
-        public FloatAssertionInterface isLessThan(float other) {
+        public FloatPredicateImpl isGreaterThan(float other) {
             return null;
         }
 
         @Override
-        public FloatAssertionInterface isGreaterOrEqualTo(float other) {
+        public FloatPredicateImpl isLessThan(float other) {
             return null;
         }
 
         @Override
-        public FloatAssertionInterface isLessOrEqualTo(float other) {
+        public FloatPredicateImpl isGreaterOrEqualTo(float other) {
             return null;
         }
 
         @Override
-        public FloatAssertionInterface isIn(float bound1, float bound2) {
+        public FloatPredicateImpl isLessOrEqualTo(float other) {
             return null;
         }
 
         @Override
-        public FloatAssertionInterface isNotIn(float bound1, float bound2) {
+        public FloatPredicateImpl isIn(float bound1, float bound2) {
+            return null;
+        }
+
+        @Override
+        public FloatPredicateImpl isNotIn(float bound1, float bound2) {
             return null;
         }
     }

@@ -14,15 +14,14 @@ import org.junit.jupiter.api.Test;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.concurrent.TimeUnit;
 
 import static org.atlanmod.commons.assertions.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * This class contains tests for the AbstractAssertion classes and its various methods.
- * It tests the AbstractAssertion class for different types of data such as boolean, collections, comparable, double, float, int, long, object, and string.
- * It also tests the AbstractAssertion class for multi-threading scenarios.
+ * This class contains tests for the AbstractPredicate classes and its various methods.
+ * It tests the AbstractPredicate class for different types of data such as boolean, collections, comparable, double, float, int, long, object, and string.
+ * It also tests the AbstractPredicate class for multi-threading scenarios.
  *
  * @author naomod
  */
@@ -30,22 +29,22 @@ import static org.junit.jupiter.api.Assertions.*;
 class AssertTest {
 
     /**
-     * Tests the AbstractAssertion class constructor and its `check` and `message` methods.
+     * Tests the AbstractPredicate class constructor and its `check` and `message` methods.
      * <p>
-     * It checks that a new AbstractAssertion object is created successfully and that its `check` method returns true.
-     * It also checks that the `message` method returns the expected message when called on a new AbstractAssertion object.
+     * It checks that a new AbstractPredicate object is created successfully and that its `check` method returns true.
+     * It also checks that the `message` method returns the expected message when called on a new AbstractPredicate object.
      */
     @Test
     public void AssertionTest() {
 
-        AbstractAssertion assertion = new AbstractAssertion() {
+        AbstractPredicate assertion = new AbstractPredicate() {
         };
         assertTrue(assertion.check());
-        assertTrue(assertion.message().equals(String.format("AbstractAssertion failures in thread %s : %n", Thread.currentThread().getName())));
+        assertTrue(assertion.toString().equals(String.format("AbstractPredicate failures in thread %s : %n", Thread.currentThread().getName())));
     }
 
     /**
-     * Tests the AbstractAssertion class for boolean data.
+     * Tests the AbstractPredicate class for boolean data.
      * <p>
      * It checks that the `isTrue` method returns true when called on a `true` boolean value.
      * It also checks that the `isFalse` method returns true when called on a `false` boolean value.
@@ -59,7 +58,7 @@ class AssertTest {
 
 
     /**
-     * Tests the AbstractAssertion class for collection data.
+     * Tests the AbstractPredicate class for collection data.
      * <p>
      * It checks that the `contains` method returns true when called on a collection that contains the specified element.
      * It also checks that the `doesNotContain` method returns true when called on a collection that does not contain the specified element.
@@ -93,7 +92,7 @@ class AssertTest {
     }
 
     /**
-     * Tests the AbstractAssertion class for comparable data.
+     * Tests the AbstractPredicate class for comparable data.
      * <p>
      * It checks that the `isGreaterThan` method returns true when called on a value greater than the specified value.
      * It checks that the `isGreaterThanOrEqualTo` method returns true when called on a value greater than or equal to the specified value.
@@ -119,7 +118,7 @@ class AssertTest {
     }
 
     /**
-     * Tests the AbstractAssertion class for double data.
+     * Tests the AbstractPredicate class for double data.
      * <p>
      * It checks that the `isEqualTo` method returns true when called on two double values that are equal within a certain tolerance.
      * It checks that the `isNotEqualTo` method returns true when called on two double values that are not equal within a certain tolerance.
@@ -151,7 +150,7 @@ class AssertTest {
     }
 
     /**
-     * Tests the AbstractAssertion class for float data.
+     * Tests the AbstractPredicate class for float data.
      * <p>
      * It checks that the `isEqualTo` method returns true when called on two float values that are equal within a certain tolerance.
      * It checks that the `isNotEqualTo` method returns true when called on two float values that are not equal within a certain tolerance.
@@ -183,7 +182,7 @@ class AssertTest {
     }
 
     /**
-     * Tests the AbstractAssertion class for integer data.
+     * Tests the AbstractPredicate class for integer data.
      * <p>
      * It checks that the `isEqualTo` method returns true when called on two integer values that are equal.
      * It checks that the `isNotEqualTo` method returns true when called on two integer values that are not equal.
@@ -204,12 +203,12 @@ class AssertTest {
         assertTrue(assertThat(i).isGreaterOrEqualTo(j).check());
         assertTrue(assertThat(i).isLessThan(k).check());
         assertTrue(assertThat(i).isLessOrEqualTo(i).check());
-        assertTrue(assertThat(i).isIn(-10, 10).check());
-        assertTrue(assertThat(i).isNotIn(-10, -5).check());
+        assertTrue(assertThat(i).isBetween(-10, 10).check());
+        assertTrue(assertThat(i).isNotBetween(-10, -5).check());
     }
 
     /**
-     * Tests the AbstractAssertion class for long integer data.
+     * Tests the AbstractPredicate class for long integer data.
      * <p>
      * It checks that the `isEqualTo` method returns true when called on two long integer values that are equal.
      * It checks that the `isNotEqualTo` method returns true when called on two long integer values that are not equal.
@@ -235,7 +234,7 @@ class AssertTest {
     }
 
     /**
-     * Tests the AbstractAssertion class for object data.
+     * Tests the AbstractPredicate class for object data.
      * <p>
      * It checks that the `isEqualTo` method returns true when called on two objects that are equal.
      * It checks that the `isNotEqualTo` method returns true when called on two objects that are not equal.
@@ -352,7 +351,7 @@ class AssertTest {
             String msg = exceptions.get(thread1).getMessage();
             msg += exceptions.get(thread2).getMessage();
 
-            assertEquals("AbstractAssertion failures in thread " + thread1.getName() + " : \n" + "\n" + "Expecting value (7) to be null ()\n" + "Expecting value (7) to be 10 ()AbstractAssertion failures in thread " + thread2.getName() + " : \n" + "\n" + "Expecting 7 to an instance of java.lang.Class , but it is an instance of (java.lang.Integer)\n" + "Expecting value (7) to be null ()\n" + "Expecting value (7) to be 10 ()", msg);
+            assertEquals("AbstractPredicate failures in thread " + thread1.getName() + " : \n" + "\n" + "Expecting value (7) to be null ()\n" + "Expecting value (7) to be 10 ()AbstractPredicate failures in thread " + thread2.getName() + " : \n" + "\n" + "Expecting 7 to an instance of java.lang.Class , but it is an instance of (java.lang.Integer)\n" + "Expecting value (7) to be null ()\n" + "Expecting value (7) to be 10 ()", msg);
         }
 
     }
