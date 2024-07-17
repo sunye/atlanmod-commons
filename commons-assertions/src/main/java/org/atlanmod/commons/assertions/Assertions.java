@@ -17,19 +17,19 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
 
-public class Assertions {
+public final class Assertions {
 
     /**
      * A map of AbstractPredicate objects associated with each thread.
      */
-    private static ConcurrentMap<Thread, Predicate> assertions = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<Thread, Predicate> assertions = new ConcurrentHashMap<>();
 
     /**
      * Ensure that assertions are enabled using {@code -ea} flag in the JVM
      */
     public static boolean isActive = false;
-    public static Invariant NULL_INVARIANT = new NullInvariant();
-    public static NullPredicate NULL_ASSERTION = new NullPredicate();
+    public final static Invariant NULL_INVARIANT = new NullInvariant();
+    public final static NullPredicate NULL_ASSERTION = new NullPredicate();
 
     static {
         assert (Assertions.isActive = true);
@@ -180,7 +180,7 @@ public class Assertions {
         return (FilePredicate) currentAssertion(s -> new FilePredicate(actual));
     }
 
-    static private class NullInvariant implements Invariant {
+    static private final class NullInvariant implements Invariant {
 
         @Override
         public boolean test(Object obj) {
@@ -188,7 +188,7 @@ public class Assertions {
         }
     }
 
-    static private class NullPredicate implements BooleanPredicate, IntPredicate,
+    static private final class NullPredicate implements BooleanPredicate, IntPredicate,
             LongPredicate, DoublePredicate, FloatPredicate {
 
         @Override
