@@ -8,8 +8,8 @@
 
 package org.atlanmod.commons.io.serializer;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -18,13 +18,13 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  *
  * @param <T> the type of (de)serialized objects
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public abstract class AbstractStringSerializer<T> implements StringSerializer<T> {
 
     /**
      * The serializer to use before applying a {@link String} encoding or decoding.
      */
-    @Nonnull
+    @NonNull
     private final BinarySerializer<T> serializer;
 
     /**
@@ -32,19 +32,19 @@ public abstract class AbstractStringSerializer<T> implements StringSerializer<T>
      *
      * @param serializer the serializer to use before applying a {@link String} encoding or decoding
      */
-    protected AbstractStringSerializer(@Nonnull BinarySerializer<T> serializer) {
+    protected AbstractStringSerializer(@NonNull BinarySerializer<T> serializer) {
         checkNotNull(serializer, "serializer");
 
         this.serializer = serializer;
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public String serialize(T t) {
         return encode(serializer.convert(t));
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public T deserialize(String data) {
         return serializer.revert(decode(data));
@@ -57,7 +57,7 @@ public abstract class AbstractStringSerializer<T> implements StringSerializer<T>
      *
      * @return the literal representation of the byte array
      */
-    @Nonnull
+    @NonNull
     protected abstract String encode(byte[] data);
 
     /**
@@ -67,6 +67,6 @@ public abstract class AbstractStringSerializer<T> implements StringSerializer<T>
      *
      * @return the binary representation of the string
      */
-    @Nonnull
+    @NonNull
     protected abstract byte[] decode(String data);
 }

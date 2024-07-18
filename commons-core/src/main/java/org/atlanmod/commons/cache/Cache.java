@@ -13,8 +13,8 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.ThreadSafe;
 
 /**
@@ -28,7 +28,7 @@ import javax.annotation.concurrent.ThreadSafe;
  * @param <V> the type of mapped values
  */
 @ThreadSafe
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface Cache<K, V> {
 
     /**
@@ -70,7 +70,7 @@ public interface Cache<K, V> {
      *
      * @return the unmodifiable mapping of keys to values for the specified keys found in this cache
      */
-    @Nonnull
+    @NonNull
     Map<K, V> getAll(Iterable<? extends K> keys);
 
     /**
@@ -162,7 +162,7 @@ public interface Cache<K, V> {
      *
      * @return a thread-safe view of this cache supporting all of the optional {@link Map} operations
      */
-    @Nonnull
+    @NonNull
     ConcurrentMap<K, V> asMap();
 
     /**
@@ -178,6 +178,6 @@ public interface Cache<K, V> {
      *
      * @return the current snapshot of the statistics of this cache
      */
-    @Nonnull
+    @NonNull
     CacheStats stats();
 }

@@ -15,8 +15,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.Serializable;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.WillNotClose;
 
 /**
@@ -24,7 +24,7 @@ import javax.annotation.WillNotClose;
  *
  * @param <T> the type of (de)serialized objects
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface BinarySerializer<T> extends Serializer<T, byte[]>, Serializable {
 
     /**
@@ -62,7 +62,7 @@ public interface BinarySerializer<T> extends Serializer<T, byte[]>, Serializable
      *
      * @throws IOException if an I/O error occurs during the deserialization
      */
-    @Nonnull
+    @NonNull
     T deserialize(@WillNotClose InputStream is) throws IOException;
 
     /**
@@ -74,6 +74,6 @@ public interface BinarySerializer<T> extends Serializer<T, byte[]>, Serializable
      *
      * @throws IOException if an I/O error occurs during the deserialization
      */
-    @Nonnull
+    @NonNull
     T deserialize(@WillNotClose DataInput in) throws IOException;
 }

@@ -18,14 +18,14 @@ import java.util.function.IntUnaryOperator;
 import java.util.function.LongUnaryOperator;
 import java.util.stream.Stream;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Static utility methods related to {@link Stream} instances.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class MoreStreams {
 
     private MoreStreams() {
@@ -41,7 +41,7 @@ public final class MoreStreams {
      * @return an {@link Optional} containing the index of the value within the stream, {@link Optional#empty()} if not
      * found
      */
-    @Nonnull
+    @NonNull
     public static Optional<Integer> indexOf(Stream<?> stream, Object value) {
         AtomicInteger currentIndex = new AtomicInteger(-1);
 
@@ -62,7 +62,7 @@ public final class MoreStreams {
      * @return an {@link Optional} containing the index of the value within the stream, {@link Optional#empty()} if not
      * found
      */
-    @Nonnull
+    @NonNull
     public static Optional<Integer> lastIndexOf(Stream<?> stream, Object value) {
         AtomicInteger currentIndex = new AtomicInteger(-1);
         AtomicInteger lastIndex = new AtomicInteger(-1);
@@ -83,7 +83,7 @@ public final class MoreStreams {
      *
      * @return an {@link Optional} containing the size, {@link Optional#empty()} if the stream is empty
      */
-    @Nonnull
+    @NonNull
     public static Optional<Integer> size(Stream<?> stream) {
         return Optional.of(stream.count())
                 .map(Long::intValue)
@@ -100,7 +100,7 @@ public final class MoreStreams {
      *
      * @see java.util.stream.IntStream#range(int, int)
      */
-    @Nonnull
+    @NonNull
     public static IntUnaryOperator reverseOrder(int startInclusive, int endExclusive) {
         return i -> endExclusive - i + startInclusive - 1;
     }
@@ -115,7 +115,7 @@ public final class MoreStreams {
      *
      * @see java.util.stream.LongStream#range(long, long)
      */
-    @Nonnull
+    @NonNull
     public static LongUnaryOperator reverseOrder(long startInclusive, long endExclusive) {
         return i -> endExclusive - i + startInclusive - 1;
     }

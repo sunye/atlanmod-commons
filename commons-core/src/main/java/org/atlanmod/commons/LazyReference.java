@@ -13,9 +13,9 @@ import java.lang.ref.SoftReference;
 import java.lang.ref.WeakReference;
 import java.util.function.Supplier;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
@@ -29,13 +29,13 @@ import static java.util.Objects.nonNull;
  *
  * @see Reference
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public abstract class LazyReference<T> {
 
     /**
      * The function used to refresh the value.
      */
-    @Nonnull
+    @NonNull
     private final Supplier<T> refreshFunction;
 
     /**
@@ -144,7 +144,7 @@ public abstract class LazyReference<T> {
      *
      * @return a reference
      */
-    @Nonnull
+    @NonNull
     protected abstract Reference<T> newReference(@Nullable T value);
 
     /**
@@ -154,7 +154,7 @@ public abstract class LazyReference<T> {
      *
      * @see SoftReference
      */
-    @ParametersAreNonnullByDefault
+    @NullMarked
     private static final class Soft<T> extends LazyReference<T> {
 
         /**
@@ -166,7 +166,7 @@ public abstract class LazyReference<T> {
             super(refreshFunction);
         }
 
-        @Nonnull
+        @NonNull
         @Override
         protected Reference<T> newReference(@Nullable T value) {
             return new SoftReference<>(value);
@@ -180,7 +180,7 @@ public abstract class LazyReference<T> {
      *
      * @see WeakReference
      */
-    @ParametersAreNonnullByDefault
+    @NullMarked
     private static final class Weak<T> extends LazyReference<T> {
 
         /**
@@ -192,7 +192,7 @@ public abstract class LazyReference<T> {
             super(refreshFunction);
         }
 
-        @Nonnull
+        @NonNull
         @Override
         protected Reference<T> newReference(@Nullable T value) {
             return new WeakReference<>(value);

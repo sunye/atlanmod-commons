@@ -15,8 +15,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.GuardedBy;
 
 /**
@@ -30,13 +30,13 @@ import javax.annotation.concurrent.GuardedBy;
  * <p>
  * Class adapted from Guava 23.0
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class DirectExecutorService extends AbstractExecutorService {
 
     /**
      * Lock used whenever accessing the state variables (runningTasks, shutdown) of the executor.
      */
-    @Nonnull
+    @NonNull
     private final Object lock = new Object();
 
     /**
@@ -74,7 +74,7 @@ class DirectExecutorService extends AbstractExecutorService {
         }
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public List<Runnable> shutdownNow() {
         shutdown();

@@ -11,8 +11,8 @@ package org.atlanmod.commons.time;
 import java.time.Duration;
 import java.time.Instant;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static java.util.Objects.isNull;
 import static org.atlanmod.commons.Guards.checkState;
@@ -20,7 +20,7 @@ import static org.atlanmod.commons.Guards.checkState;
 /**
  * An object that measures elapsed time using {@link Instant}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class Stopwatch {
 
     /**
@@ -50,7 +50,7 @@ public final class Stopwatch {
      *
      * @return a new stopwatch
      */
-    @Nonnull
+    @NonNull
     public static Stopwatch createUnstarted() {
         return new Stopwatch();
     }
@@ -60,7 +60,7 @@ public final class Stopwatch {
      *
      * @return a new stopwatch
      */
-    @Nonnull
+    @NonNull
     public static Stopwatch createStarted() {
         return new Stopwatch().start();
     }
@@ -82,7 +82,7 @@ public final class Stopwatch {
      *
      * @throws IllegalStateException if this stopwatch is already running
      */
-    @Nonnull
+    @NonNull
     public Stopwatch start() {
         checkState(!isRunning, "This stopwatch is already running");
         isRunning = true;
@@ -97,7 +97,7 @@ public final class Stopwatch {
      *
      * @throws IllegalStateException if this stopwatch is already stopped
      */
-    @Nonnull
+    @NonNull
     public Stopwatch stop() {
         checkState(isRunning, "This stopwatch is already stopped");
         isRunning = false;
@@ -110,7 +110,7 @@ public final class Stopwatch {
      *
      * @return this stopwatch
      */
-    @Nonnull
+    @NonNull
     public Stopwatch reset() {
         start = null;
         end = null;
@@ -124,7 +124,7 @@ public final class Stopwatch {
      *
      * @return the duration
      */
-    @Nonnull
+    @NonNull
     public Duration elapsed() {
         if (isRunning) {
             return Duration.between(start, Instant.now());

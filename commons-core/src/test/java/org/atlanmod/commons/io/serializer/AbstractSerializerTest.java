@@ -18,12 +18,12 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutput;
 import java.io.ObjectOutputStream;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An abstract test-case that checks the behavior of {@link BinarySerializer} instances.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public abstract class AbstractSerializerTest extends AbstractTest {
 
     /**

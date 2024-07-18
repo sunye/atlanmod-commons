@@ -14,14 +14,14 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * A test-case that checks the behavior of {@link BinarySerializer} instances.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class BinarySerializerTest extends AbstractSerializerTest {
 
     @Test

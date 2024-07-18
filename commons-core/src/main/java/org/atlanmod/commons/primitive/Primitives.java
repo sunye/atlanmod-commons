@@ -13,7 +13,7 @@ import org.atlanmod.commons.Throwables;
 import java.util.HashSet;
 import java.util.Set;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Static utility methods related to Java primitive types.
@@ -23,7 +23,7 @@ public final class Primitives {
     /**
      * A set of primitive types.
      */
-    @Nonnull
+    @NonNull
     private static final Set<Class<?>> PRIMITIVE_TYPES = new HashSet<>();
 
     static {

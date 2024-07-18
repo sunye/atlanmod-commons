@@ -16,8 +16,8 @@ import java.nio.charset.UnsupportedCharsetException;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkEqualTo;
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -26,7 +26,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@code byte} arrays.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class Bytes {
 
     /**
@@ -203,7 +203,7 @@ public final class Bytes {
      * @throws NullPointerException     if the {@code bytes} is {@code null}
      * @throws IllegalArgumentException if {@link StandardCharsets#UTF_8} is not a supported encoding
      */
-    @Nonnull
+    @NonNull
     public static String toString(final byte[] bytes) {
         checkNotNull(bytes, "bytes");
 
@@ -226,7 +226,7 @@ public final class Bytes {
      * @throws NullPointerException if the {@code bytes} is {@code null}
      * @see Strings#toBytesBinary(String)
      */
-    @Nonnull
+    @NonNull
     public static String toStringBinary(final byte[] bytes) {
         checkNotNull(bytes, "bytes");
 
@@ -250,7 +250,7 @@ public final class Bytes {
      * @return a {@link List} containing the same elements as {@code bytes}, in the same order, converted to wrapper
      * objects.
      */
-    @Nonnull
+    @NonNull
     public static List<Byte> asList(byte... bytes) {
         checkNotNull(bytes, "bytes");
 
@@ -271,7 +271,7 @@ public final class Bytes {
      *
      * @return an array containing the same elements as {@code list}, in the same order, converted to primitives.
      */
-    @Nonnull
+    @NonNull
     public static byte[] toArray(List<Byte> list) {
         checkNotNull(list, "list");
 

@@ -11,8 +11,8 @@ package org.atlanmod.commons.primitive;
 import org.atlanmod.commons.Throwables;
 import org.atlanmod.commons.annotation.Static;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -20,7 +20,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@code short} and {@link Short}.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class Shorts {
 
     private Shorts() {
@@ -34,7 +34,7 @@ public final class Shorts {
      *
      * @return a {@code byte} array
      */
-    @Nonnull
+    @NonNull
     public static byte[] toBytes(final short value) {
         byte[] bytes = new byte[Short.BYTES];
 
@@ -55,7 +55,7 @@ public final class Shorts {
      *
      * @throws NullPointerException if the {@code value} is {@code null}
      */
-    @Nonnull
+    @NonNull
     public static byte[] toBytes(final Short value) {
         checkNotNull(value, "value");
 

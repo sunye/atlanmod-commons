@@ -18,9 +18,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkGreaterThanOrEqualTo;
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -29,7 +29,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@link java.util.concurrent.Executor} instances.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class MoreExecutors {
 
     private MoreExecutors() {
@@ -48,7 +48,7 @@ public final class MoreExecutors {
      *
      * @return a new service
      */
-    @Nonnull
+    @NonNull
     public static ExecutorService newDirectPool() {
         return new DirectExecutorService();
     }
@@ -62,7 +62,7 @@ public final class MoreExecutors {
      * @throws IllegalArgumentException if {@code nThreads <= 0}
      * @see #newFixedThreadPool(int)
      */
-    @Nonnull
+    @NonNull
     public static ExecutorService newFixedThreadPool() {
         return newFixedThreadPool(Runtime.getRuntime().availableProcessors());
     }
@@ -76,7 +76,7 @@ public final class MoreExecutors {
      * @throws IllegalArgumentException if {@code nThreads <= 0}
      * @see #newFixedThreadPool(int)
      */
-    @Nonnull
+    @NonNull
     public static ExecutorService newFixedThreadPool(String name) {
         return newFixedThreadPool(Runtime.getRuntime().availableProcessors(), name);
     }
@@ -92,7 +92,7 @@ public final class MoreExecutors {
      * @throws IllegalArgumentException if {@code nThreads <= 0}
      * @see #newFixedThreadPool(int, String)
      */
-    @Nonnull
+    @NonNull
     public static ExecutorService newFixedThreadPool(int nThreads) {
         return newFixedThreadPool(nThreads, null);
     }
@@ -111,7 +111,7 @@ public final class MoreExecutors {
      * @see MoreThreads#newThreadFactory()
      * @see #shutdownAtExit(ExecutorService, long, TimeUnit, boolean)
      */
-    @Nonnull
+    @NonNull
     public static ExecutorService newFixedThreadPool(int nThreads, @Nullable String name) {
         ExecutorService service = Executors.newFixedThreadPool(nThreads, MoreThreads.newThreadFactory(name));
         return shutdownAtExit(service, 100, TimeUnit.MILLISECONDS, true);
@@ -158,7 +158,7 @@ public final class MoreExecutors {
      * @see ExecutorService#awaitTermination(long, TimeUnit)
      * @see ExecutorService#shutdownNow()
      */
-    @Nonnull
+    @NonNull
     public static List<Runnable> shutdown(ExecutorService service, long timeout, TimeUnit unit) {
         checkNotNull(service, "service");
         checkNotNull(unit, "unit");
@@ -196,7 +196,7 @@ public final class MoreExecutors {
      * @see ExecutorService#awaitTermination(long, TimeUnit)
      * @see ExecutorService#shutdownNow()
      */
-    @Nonnull
+    @NonNull
     public static ExecutorService shutdownAtExit(ExecutorService service, long timeout, TimeUnit unit, boolean executeUnstarted) {
         checkNotNull(service, "service");
         checkNotNull(unit, "unit");

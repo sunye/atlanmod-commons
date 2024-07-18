@@ -11,15 +11,15 @@ package org.atlanmod.commons.hash;
 import java.io.Serializable;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.Immutable;
 
 /**
  * An immutable hash code of arbitrary bit length.
  */
 @Immutable
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface HashCode extends Serializable {
 
     /**
@@ -35,7 +35,7 @@ public interface HashCode extends Serializable {
      *
      * @return a byte array
      */
-    @Nonnull
+    @NonNull
     byte[] toBytes();
 
     /**
@@ -50,6 +50,6 @@ public interface HashCode extends Serializable {
      *
      * @return a string
      */
-    @Nonnull
+    @NonNull
     String toHexString();
 }

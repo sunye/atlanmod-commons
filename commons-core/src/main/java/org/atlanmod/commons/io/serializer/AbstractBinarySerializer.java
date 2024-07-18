@@ -16,8 +16,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.WillNotClose;
 
 /**
@@ -25,16 +25,16 @@ import javax.annotation.WillNotClose;
  *
  * @param <T> the type of (de)serialized objects
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public abstract class AbstractBinarySerializer<T> implements BinarySerializer<T> {
 
     /**
      * The default FST configuration.
      */
-    @Nonnull
+    @NonNull
     static final FSTConfiguration FST = FSTConfiguration.createDefaultConfiguration();
 
-    @Nonnull
+    @NonNull
     @Override
     public byte[] serialize(T t) throws IOException {
         FSTObjectOutput out = FST.getObjectOutput();
@@ -42,7 +42,7 @@ public abstract class AbstractBinarySerializer<T> implements BinarySerializer<T>
         return out.getCopyOfWrittenBuffer();
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public T deserialize(byte[] data) throws IOException {
         FSTObjectInput in = FST.getObjectInput(data);
@@ -56,7 +56,7 @@ public abstract class AbstractBinarySerializer<T> implements BinarySerializer<T>
         out.flush();
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public T deserialize(@WillNotClose InputStream is) throws IOException {
         FSTObjectInput in = FST.getObjectInput(is);

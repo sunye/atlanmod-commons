@@ -11,8 +11,8 @@ package org.atlanmod.commons.io.serializer;
 import org.atlanmod.commons.primitive.Bytes;
 import org.atlanmod.commons.primitive.Strings;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A {@link StringSerializer} that encodes and decodes a {@code byte} array to a Base16 representation.
@@ -22,7 +22,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  * @see Bytes#toStringBinary(byte[])
  * @see Strings#toBytesBinary(String)
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 final class Base16Serializer<T> extends AbstractStringSerializer<T> {
 
     /**
@@ -30,17 +30,17 @@ final class Base16Serializer<T> extends AbstractStringSerializer<T> {
      *
      * @param serializer the serializer to use before applying a {@link String} encoding or decoding
      */
-    protected Base16Serializer(@Nonnull BinarySerializer<T> serializer) {
+    protected Base16Serializer(@NonNull BinarySerializer<T> serializer) {
         super(serializer);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     protected String encode(byte[] data) {
         return Bytes.toStringBinary(data);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     protected byte[] decode(String data) {
         return Strings.toBytesBinary(data);

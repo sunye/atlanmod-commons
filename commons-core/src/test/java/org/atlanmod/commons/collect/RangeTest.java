@@ -12,14 +12,14 @@ import org.atlanmod.commons.AbstractTest;
 
 import org.junit.jupiter.api.Test;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * A test-case that checks the behavior of {@link Range}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class RangeTest extends AbstractTest {
 
     @Test

@@ -9,7 +9,7 @@ package org.atlanmod.commons.io;
 
 import org.atlanmod.commons.Guards;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import java.util.Objects;
 
 import static org.atlanmod.commons.Guards.checkEqualTo;
@@ -191,7 +191,7 @@ public class UnsignedByte extends UnsignedNumber implements Comparable<UnsignedB
      *
      * @return a {@code byte} array
      */
-    @Nonnull
+    @NonNull
     public byte[] toBytes() {
         byte[] bytes = {this.byteValue()};
         return bytes;

@@ -19,8 +19,8 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkArgument;
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -28,7 +28,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
 /**
  * Static utility methods related to reflection.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class MoreReflection {
 
     private static final Map<Class<?>, Class<?>> primitiveToWrapper = new HashMap<>();
@@ -59,7 +59,7 @@ public final class MoreReflection {
      * @return the single instance if the {@code type} is a singleton, or a new instance
      * @throws ReflectionException if an error occurs during the instantiation
      */
-    @Nonnull
+    @NonNull
     @SuppressWarnings("unchecked")
     public static <T> T newInstance(Class<T> type) {
         checkNotNull(type, "type");
@@ -89,7 +89,7 @@ public final class MoreReflection {
      * @return an {@link Optional} containing the name of the construction method, or {@link Optional#empty()} if the
      * {@code type} is not annotated
      */
-    @Nonnull
+    @NonNull
     private static Optional<String> findConstructionMethod(Class<?> type) {
         checkArgument(!type.isAnnotationPresent(Static.class), "%s is annotated with @%s: cannot be instantiated", type.getName(), Static.class.getSimpleName());
 
@@ -117,7 +117,7 @@ public final class MoreReflection {
      * @param type the class to look up
      * @return a {@link Set} of interfaces in order
      */
-    @Nonnull
+    @NonNull
     public static Set<Class<?>> getAllInterfaces(Class<?> type) {
         Set<Class<?>> interfaces = new LinkedHashSet<>();
         appendAllInterfaces(type, interfaces);

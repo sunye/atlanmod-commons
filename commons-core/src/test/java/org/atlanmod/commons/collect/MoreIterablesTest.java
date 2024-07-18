@@ -18,7 +18,7 @@ import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.Collections;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 /**
  * A test-case that checks the behavior of {@link MoreIterables}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class MoreIterablesTest extends AbstractTest {
 
     @Test

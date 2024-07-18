@@ -17,8 +17,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Modifier;
 import java.security.NoSuchAlgorithmException;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 /**
  * A test-case that checks the behavior of {@link Hasher}s.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class HasherTest extends AbstractTest {
 
     /**
@@ -41,7 +41,7 @@ class HasherTest extends AbstractTest {
      *
      * @return the hashcode
      */
-    @Nonnull
+    @NonNull
     private static HashCode hashWith(Hasher hasher, String name) {
         assertThat(StandardHashers.forName(name)).isSameAs(hasher);
 

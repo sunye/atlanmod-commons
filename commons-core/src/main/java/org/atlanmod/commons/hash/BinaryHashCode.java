@@ -13,9 +13,9 @@ import org.atlanmod.commons.primitive.Bytes;
 import java.security.MessageDigest;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.Immutable;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -24,7 +24,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * An immutable hash code of arbitrary bit length.
  */
 @Immutable
-@ParametersAreNonnullByDefault
+@NullMarked
 final class BinaryHashCode implements HashCode {
 
     @SuppressWarnings("JavaDoc")
@@ -33,7 +33,7 @@ final class BinaryHashCode implements HashCode {
     /**
      * The bytes representation of this hash code.
      */
-    @Nonnull
+    @NonNull
     private final byte[] bytes;
 
     /**
@@ -51,7 +51,7 @@ final class BinaryHashCode implements HashCode {
         return bytes.length * 8;
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public byte[] toBytes() {
         return bytes.clone();
@@ -62,7 +62,7 @@ final class BinaryHashCode implements HashCode {
         return Bytes.toLong(bytes);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public String toHexString() {
         return Bytes.toStringBinary(bytes);

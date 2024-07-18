@@ -10,8 +10,8 @@ package org.atlanmod.commons.function;
 
 import java.util.function.Function;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -26,7 +26,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  *
  * @see Function
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface Converter<T, R> extends Function<T, R> {
 
     /**
@@ -36,7 +36,7 @@ public interface Converter<T, R> extends Function<T, R> {
      *
      * @return a new converter
      */
-    @Nonnull
+    @NonNull
     static <T> Converter<T, T> identity() {
         return new Converter<>() {
             @Override
@@ -61,7 +61,7 @@ public interface Converter<T, R> extends Function<T, R> {
      *
      * @return a new converter
      */
-    @Nonnull
+    @NonNull
     static <T, R> Converter<T, R> from(Function<? super T, ? extends R> convertFunc, Function<? super R, ? extends T> revertFunc) {
         checkNotNull(convertFunc, "convertFunc");
         checkNotNull(revertFunc, "revertFunc");
@@ -91,7 +91,7 @@ public interface Converter<T, R> extends Function<T, R> {
      *
      * @return a composed converter
      */
-    @Nonnull
+    @NonNull
     static <T, U, R> Converter<T, R> compose(Converter<T, U> before, Converter<U, R> after) {
         checkNotNull(before, "before");
         checkNotNull(after, "after");
@@ -137,7 +137,7 @@ public interface Converter<T, R> extends Function<T, R> {
      *
      * @return the reversed converter
      */
-    @Nonnull
+    @NonNull
     default Converter<R, T> reverse() {
         return from(this::revert, this::convert);
     }

@@ -8,8 +8,8 @@
 
 package org.atlanmod.commons.tuple;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -19,7 +19,7 @@ import java.util.Objects;
  * @param <L> the Generic Type of the left element of this Pair
  * @param <R> the Generic Type of right element of this Pair
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public class Pair<L, R> implements Serializable {
 
     public final L left;
@@ -45,7 +45,7 @@ public class Pair<L, R> implements Serializable {
      * @param <R>   the Class of the right value
      * @return a new Pair
      */
-    @Nonnull
+    @NonNull
     public static <L, R> Pair<L, R> of(L left, R right) {
         return new Pair<>(left, right);
     }

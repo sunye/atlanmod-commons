@@ -12,8 +12,8 @@ import org.atlanmod.commons.Throwables;
 import org.atlanmod.commons.annotation.Static;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -21,7 +21,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@code boolean} and {@link Boolean}.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class Booleans {
 
     private Booleans() {
@@ -35,7 +35,7 @@ public final class Booleans {
      *
      * @return a {@code byte} array
      */
-    @Nonnull
+    @NonNull
     public static byte[] toBytes(final boolean value) {
         return new byte[]{value ? (byte) 1 : (byte) 0};
     }
@@ -49,7 +49,7 @@ public final class Booleans {
      *
      * @throws NullPointerException if the {@code value} is {@code null}
      */
-    @Nonnull
+    @NonNull
     public static byte[] toBytes(final Boolean value) {
         checkNotNull(value, "value");
 

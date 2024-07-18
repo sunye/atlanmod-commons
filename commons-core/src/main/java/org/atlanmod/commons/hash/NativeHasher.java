@@ -13,21 +13,21 @@ import org.atlanmod.commons.Throwables;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
 /**
  * A {@link Hasher} that delegate its calls to a {@link MessageDigest} from the Java API.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 final class NativeHasher implements Hasher {
 
     /**
      * The delegated hash function.
      */
-    @Nonnull
+    @NonNull
     private final MessageDigest digest;
 
     /**
@@ -48,7 +48,7 @@ final class NativeHasher implements Hasher {
      *
      * @return a new instance
      */
-    @Nonnull
+    @NonNull
     private static MessageDigest create(String algorithm) {
         try {
             return MessageDigest.getInstance(algorithm);
@@ -58,7 +58,7 @@ final class NativeHasher implements Hasher {
         }
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public HashCode hash(byte[] data) {
         HashCode h = new BinaryHashCode(digest.digest(data));

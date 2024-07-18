@@ -11,20 +11,20 @@ package org.atlanmod.commons.io.serializer;
 import org.atlanmod.commons.annotation.Singleton;
 import org.atlanmod.commons.annotation.Static;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A factory that creates {@link BinarySerializer} instances.
  */
 @Singleton
-@ParametersAreNonnullByDefault
+@NullMarked
 public class BinarySerializerFactory {
 
     /**
      * The default {@link BinarySerializer}.
      */
-    @Nonnull
+    @NonNull
     private final BinarySerializer<?> anySerializer = new ObjectBinarySerializer<>();
 
     /**
@@ -38,7 +38,7 @@ public class BinarySerializerFactory {
      *
      * @return the instance of this class
      */
-    @Nonnull
+    @NonNull
     public static BinarySerializerFactory getInstance() {
         return Holder.INSTANCE;
     }
@@ -50,7 +50,7 @@ public class BinarySerializerFactory {
      *
      * @return a serializer
      */
-    @Nonnull
+    @NonNull
     @SuppressWarnings("unchecked")
     public <T> BinarySerializer<T> forAny() {
         return (BinarySerializer<T>) anySerializer;

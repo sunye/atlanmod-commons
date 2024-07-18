@@ -13,7 +13,7 @@ import java.util.NoSuchElementException;
 import java.util.function.IntFunction;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 import static org.atlanmod.commons.Guards.checkPositionIndex;
@@ -23,7 +23,7 @@ import static org.atlanmod.commons.Guards.checkPositionIndex;
  *
  * @param <E> the type of elements returned by this iterator
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public class SizedIterator<E> implements Iterator<E> {
 
     /**

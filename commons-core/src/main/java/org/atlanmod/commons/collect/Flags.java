@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.collect;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import java.io.Serializable;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
@@ -42,7 +42,7 @@ public class Flags implements Serializable {
         bytes = new byte[bytesLength];
     }
 
-    @Nonnull
+    @NonNull
     private Flags(byte[] bytes) {
         checkGreaterThanOrEqualTo(bytes.length, 0);
 

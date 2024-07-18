@@ -10,6 +10,8 @@ package org.atlanmod.commons.primitive;
 
 import org.atlanmod.commons.Throwables;
 import org.atlanmod.commons.annotation.Static;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import javax.annotation.*;
 import java.nio.charset.StandardCharsets;
@@ -23,24 +25,25 @@ import static org.atlanmod.commons.Guards.checkNotNull;
 
 /** Static utility methods related to {@link String}. */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class Strings {
 
   /** The empty string {@code ""}. */
-  @Nonnull public static final String EMPTY = "";
+  @NonNull
+  public static final String EMPTY = "";
 
   /** A string for a space character. */
-  @Nonnull public static final String SPACE = " ";
+  @NonNull public static final String SPACE = " ";
 
   /**
    * A string for a line separator character, dependencing on the system.
    *
    * @see System#lineSeparator()
    */
-  @Nonnull public static final String LR = System.lineSeparator();
+  @NonNull public static final String LR = System.lineSeparator();
 
   /** The predicate to test an hexadecimal string. */
-  @Nonnull
+  @NonNull
   private static final Predicate<String> IS_BINARY =
       Pattern.compile("^[0-9a-f]+$", Pattern.CASE_INSENSITIVE).asPredicate();
 
@@ -64,7 +67,7 @@ public final class Strings {
    * @param s the string to test and possibly return
    * @return {@code s} itself if it is non-null; {@link #EMPTY} if it is {@code null}
    */
-  @Nonnull
+  @NonNull
   public static String nullToEmpty(@Nullable String s) {
     return isNull(s) ? EMPTY : s;
   }
@@ -88,7 +91,7 @@ public final class Strings {
    * @throws NullPointerException if the {@code value} is {@code null}
    * @throws IllegalArgumentException if {@link StandardCharsets#UTF_8} is not a supported encoding
    */
-  @Nonnull
+  @NonNull
   public static byte[] toBytes(final String value) {
     checkNotNull(value, "value");
 
@@ -110,7 +113,7 @@ public final class Strings {
    *     not even.
    * @see Bytes#toStringBinary(byte[])
    */
-  @Nonnull
+  @NonNull
   public static byte[] toBytesBinary(final String value) {
     checkNotNull(value, "value");
     checkEqualTo(value.length() % 2, 0, "value.length (%d) must be pair", value.length());
@@ -162,7 +165,7 @@ public final class Strings {
    * @param value the String to check
    * @return {@code true} if the value is null, empty, or only has whitespaces.
    */
-  public static boolean isBlank(@Nonnull final String value) {
+  public static boolean isBlank(@NonNull final String value) {
     if (value == null || value.isEmpty()) return true;
 
     for (int i = 0; i < value.length(); i++) {

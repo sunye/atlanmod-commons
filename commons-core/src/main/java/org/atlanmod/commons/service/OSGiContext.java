@@ -19,9 +19,9 @@ import org.osgi.service.component.annotations.Deactivate;
 
 import java.util.stream.Stream;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A {@link ServiceContext} able to retrieve OSGi Declarative Services from a {@link BundleContext}.
@@ -31,7 +31,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  */
 @Component(immediate = true)
 @VisibleForReflection
-@ParametersAreNonnullByDefault
+@NullMarked
 public class OSGiContext implements ServiceContext {
 
     /**
@@ -59,7 +59,7 @@ public class OSGiContext implements ServiceContext {
         ServiceProvider.getInstance().unloadContext();
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public <S> Stream<ServiceDefinition<S>> getServices(Class<S> type) {
         return getServices(type, null);
@@ -73,7 +73,7 @@ public class OSGiContext implements ServiceContext {
      *
      * @return a parallel stream of all registered services of the specified {@code type}
      */
-    @Nonnull
+    @NonNull
     public <T> Stream<ServiceDefinition<T>> getServices(Class<T> type, @Nullable String filter) {
         try {
             return context.getServiceReferences(type, filter).parallelStream().map(OSGiServiceDefinition::new);
@@ -86,19 +86,19 @@ public class OSGiContext implements ServiceContext {
     /**
      * @param <S>
      */
-    @ParametersAreNonnullByDefault
+    @NullMarked
     private class OSGiServiceDefinition<S> implements ServiceDefinition<S> {
 
         /**
          * The service reference.
          */
-        @Nonnull
+        @NonNull
         private final ServiceReference<S> reference;
 
         /**
          * The on-demand service.
          */
-        @Nonnull
+        @NonNull
         private final Lazy<S> service;
 
         /**
@@ -111,14 +111,14 @@ public class OSGiContext implements ServiceContext {
             this.service = Lazy.with(() -> context.getService(this.reference));
         }
 
-        @Nonnull
+        @NonNull
         @Override
         @SuppressWarnings("unchecked")
         public Class<? extends S> type() {
             return (Class<? extends S>) get().getClass();
         }
 
-        @Nonnull
+        @NonNull
         @Override
         public S get() {
             return service.get();

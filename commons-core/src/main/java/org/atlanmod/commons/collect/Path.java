@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.collect;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.*;
 
@@ -27,7 +27,7 @@ import java.util.Objects;
  * @author sunye
  * @since 1.1.0
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public class Path<T> {
     private final T[] values;
 

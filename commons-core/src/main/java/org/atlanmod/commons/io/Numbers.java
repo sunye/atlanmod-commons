@@ -9,7 +9,7 @@ package org.atlanmod.commons.io;
 
 import org.atlanmod.commons.annotation.Static;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Throwables.notInstantiableClass;
 
@@ -20,7 +20,7 @@ import static org.atlanmod.commons.Throwables.notInstantiableClass;
  * @since 1.1.0
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public class Numbers {
 
     private Numbers() {

@@ -13,14 +13,14 @@ import org.atlanmod.commons.primitive.Strings;
 
 import org.junit.jupiter.api.Test;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * A test-case that checks the behavior of {@link HashCode}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class BinaryHashCodeTest extends AbstractTest {
 
     private final static HashCode HASH = new BinaryHashCode(Strings.toBytes("HashCode0"));

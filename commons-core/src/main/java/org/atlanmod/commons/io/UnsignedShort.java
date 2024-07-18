@@ -9,7 +9,7 @@ package org.atlanmod.commons.io;
 
 import org.atlanmod.commons.Guards;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import static org.atlanmod.commons.Guards.*;
 
@@ -222,7 +222,7 @@ public class UnsignedShort extends UnsignedNumber implements Comparable<Unsigned
      *
      * @return a {@code byte} array
      */
-    @Nonnull
+    @NonNull
     public byte[] toBytes() {
         byte[] bytes = new byte[UnsignedShort.BYTES];
         final int length = UnsignedShort.BYTES - 1;

@@ -12,9 +12,9 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import static java.util.Objects.nonNull;
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -25,13 +25,13 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * @param <K> the type of keys maintained by this cache
  * @param <V> the type of mapped values
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class CaffeineManualCache<C extends com.github.benmanes.caffeine.cache.Cache<K, V>, K, V> implements Cache<K, V> {
 
     /**
      * The internal cache implementation.
      */
-    @Nonnull
+    @NonNull
     protected final C cache;
 
     /**
@@ -59,7 +59,7 @@ class CaffeineManualCache<C extends com.github.benmanes.caffeine.cache.Cache<K, 
         return cache.get(key, mappingFunction);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public Map<K, V> getAll(Iterable<? extends K> keys) {
         checkNotNull(keys, "keys");
@@ -126,13 +126,13 @@ class CaffeineManualCache<C extends com.github.benmanes.caffeine.cache.Cache<K, 
         cache.cleanUp();
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public ConcurrentMap<K, V> asMap() {
         return cache.asMap();
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public CacheStats stats() {
         com.github.benmanes.caffeine.cache.stats.CacheStats stats = cache.stats();

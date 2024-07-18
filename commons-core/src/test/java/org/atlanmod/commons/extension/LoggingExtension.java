@@ -22,21 +22,21 @@ import org.opentest4j.TestSkippedException;
 import java.util.Arrays;
 import java.util.Optional;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static java.util.Objects.nonNull;
 
 /**
  * A JUnit {@link org.junit.jupiter.api.extension.Extension} that logs each test-case calls.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public class LoggingExtension implements BeforeEachCallback, TestExecutionExceptionHandler, AfterEachCallback {
 
     /**
      * The special logger without timestamp.
      */
-    @Nonnull
+    @NonNull
     protected static final Logger LOG = Log.forName("test");
 
     private static final String MSG_RUN = formatState("Running");
@@ -58,7 +58,7 @@ public class LoggingExtension implements BeforeEachCallback, TestExecutionExcept
      *
      * @return a formatted {@code state}
      */
-    @Nonnull
+    @NonNull
     private static String formatState(String state) {
         return String.format("--- %s", state);
     }
@@ -205,7 +205,7 @@ public class LoggingExtension implements BeforeEachCallback, TestExecutionExcept
         LOG.error(e, "{0}{1}", MSG_ERROR, additionalDetails(context));
     }
 
-    @Nonnull
+    @NonNull
     protected String additionalDetails(ExtensionContext context) {
         return Strings.EMPTY;
     }

@@ -12,20 +12,20 @@ import java.util.function.LongConsumer;
 import java.util.function.LongSupplier;
 import java.util.function.LongUnaryOperator;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An object that automatically loads a {@code long} by using a {@link LongSupplier} during the first call to {@link
  * #getAsLong()}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class LazyLong {
 
     /**
      * The function used to load the value.
      */
-    @Nonnull
+    @NonNull
     private final LongSupplier loadFunction;
 
     /**
@@ -54,7 +54,7 @@ public final class LazyLong {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static LazyLong of(long value) {
         return new LazyLong(() -> value);
     }
@@ -66,7 +66,7 @@ public final class LazyLong {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static LazyLong with(LongSupplier loadFunction) {
         return new LazyLong(loadFunction);
     }

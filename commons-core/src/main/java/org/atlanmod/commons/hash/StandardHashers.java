@@ -18,32 +18,32 @@ import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Constants definitions for the default {@link Hasher} instances.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class StandardHashers {
 
     /**
      * A {@link Hasher} that uses the {@code MD5} algorithm (128 bits).
      */
-    @Nonnull
+    @NonNull
     public static final Hasher MD5 = new NativeHasher("MD5");
 
     /**
      * A {@link Hasher} that uses the {@code SHA-1} algorithm (160 bits).
      */
-    @Nonnull
+    @NonNull
     public static final Hasher SHA1 = new NativeHasher("SHA-1");
 
     /**
      * A {@link Hasher} that uses the {@code SHA-256} algorithm (256 bits).
      */
-    @Nonnull
+    @NonNull
     public static final Hasher SHA256 = new NativeHasher("SHA-256");
 
     /**
@@ -51,7 +51,7 @@ public final class StandardHashers {
      *
      * @see <a href="https://github.com/aappleby/smhasher/blob/master/src/MurmurHash3.cpp">aappleby/smhasher/../MurmurHash3.cpp</a>
      */
-    @Nonnull
+    @NonNull
     public static final Hasher MURMUR3 = new ZeroAllocationHasher(LongHashFunction.murmur_3());
 
     /**
@@ -59,7 +59,7 @@ public final class StandardHashers {
      *
      * @see <a href="https://github.com/Cyan4973/xxHash">Cyan4973/xxHash</a>
      */
-    @Nonnull
+    @NonNull
     public static final Hasher XX = new ZeroAllocationHasher(LongHashFunction.xx());
 
     /**
@@ -67,7 +67,7 @@ public final class StandardHashers {
      *
      * @see <a href="https://github.com/google/cityhash">google/cityhash</a>
      */
-    @Nonnull
+    @NonNull
     public static final Hasher CITY = new ZeroAllocationHasher(LongHashFunction.city_1_1());
 
     /**
@@ -75,7 +75,7 @@ public final class StandardHashers {
      *
      * @see <a href="https://github.com/google/farmhash">google/farmhash</a>
      */
-    @Nonnull
+    @NonNull
     public static final Hasher FARM_NA = new ZeroAllocationHasher(LongHashFunction.farmNa());
 
     /**
@@ -83,7 +83,7 @@ public final class StandardHashers {
      *
      * @see <a href="https://github.com/google/farmhash">google/farmhash</a>
      */
-    @Nonnull
+    @NonNull
     public static final Hasher FARM_UO = new ZeroAllocationHasher(LongHashFunction.farmUo());
 
     private StandardHashers() {
@@ -97,7 +97,7 @@ public final class StandardHashers {
      *
      * @return the {@link Hasher}
      */
-    @Nonnull
+    @NonNull
     public static Hasher forName(String name) {
         try {
             return (Hasher) StandardHashers.class.getDeclaredField(name).get(null);

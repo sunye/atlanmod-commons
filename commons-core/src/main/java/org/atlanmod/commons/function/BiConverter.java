@@ -10,8 +10,8 @@ package org.atlanmod.commons.function;
 
 import java.util.function.BiFunction;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -28,7 +28,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  *
  * @see BiFunction
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface BiConverter<T, U, R> extends BiFunction<T, U, R> {
 
     /**
@@ -38,16 +38,16 @@ public interface BiConverter<T, U, R> extends BiFunction<T, U, R> {
      *
      * @return a new converter
      */
-    @Nonnull
+    @NonNull
     static <T, U> BiConverter<T, U, T> identity() {
         return new BiConverter<>() {
-            @Nonnull
+            @NonNull
             @Override
             public T convert(T t, U u) {
                 return t;
             }
 
-            @Nonnull
+            @NonNull
             @Override
             public T revert(T t, U u) {
                 return t;
@@ -66,19 +66,19 @@ public interface BiConverter<T, U, R> extends BiFunction<T, U, R> {
      *
      * @return a new converter
      */
-    @Nonnull
+    @NonNull
     static <T, U, R> BiConverter<T, U, R> from(BiFunction<? super T, ? super U, ? extends R> convertFunc, BiFunction<? super R, ? super U, ? extends T> revertFunc) {
         checkNotNull(convertFunc, "convertFunc");
         checkNotNull(revertFunc, "revertFunc");
 
         return new BiConverter<>() {
-            @Nonnull
+            @NonNull
             @Override
             public R convert(T t, U u) {
                 return convertFunc.apply(t, u);
             }
 
-            @Nonnull
+            @NonNull
             @Override
             public T revert(R r, U u) {
                 return revertFunc.apply(r, u);
@@ -116,7 +116,7 @@ public interface BiConverter<T, U, R> extends BiFunction<T, U, R> {
      *
      * @return the reversed converter
      */
-    @Nonnull
+    @NonNull
     default BiConverter<R, U, T> reverse() {
         return from(this::revert, this::convert);
     }

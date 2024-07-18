@@ -16,9 +16,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import static java.util.Objects.nonNull;
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -27,7 +27,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@link Thread} instances.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class MoreThreads {
 
     /**
@@ -36,7 +36,7 @@ public final class MoreThreads {
      *
      * @see #executeAtExit(Runnable)
      */
-    @Nonnull
+    @NonNull
     private static final ThreadFactory DEFAULT_THREAD_FACTORY = newThreadFactory("shutdown-hook-manager");
 
     private MoreThreads() {
@@ -50,7 +50,7 @@ public final class MoreThreads {
      *
      * @see #newThreadFactory(String)
      */
-    @Nonnull
+    @NonNull
     public static ThreadFactory newThreadFactory() {
         return newThreadFactory(null);
     }
@@ -64,7 +64,7 @@ public final class MoreThreads {
      *
      * @see Executors#defaultThreadFactory()
      */
-    @Nonnull
+    @NonNull
     public static ThreadFactory newThreadFactory(@Nullable String prefix) {
         final AtomicInteger threadCount = new AtomicInteger(1);
 

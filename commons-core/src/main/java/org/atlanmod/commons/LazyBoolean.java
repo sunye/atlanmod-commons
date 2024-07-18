@@ -10,20 +10,20 @@ package org.atlanmod.commons;
 
 import java.util.function.BooleanSupplier;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An object that automatically loads a {@code boolean} by using a {@link BooleanSupplier} during the first call to
  * {@link #getAsBoolean()}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class LazyBoolean {
 
     /**
      * The function used to load the value.
      */
-    @Nonnull
+    @NonNull
     private final BooleanSupplier loadFunction;
 
     /**
@@ -52,7 +52,7 @@ public final class LazyBoolean {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static LazyBoolean of(boolean value) {
         return new LazyBoolean(() -> value);
     }
@@ -64,7 +64,7 @@ public final class LazyBoolean {
      *
      * @return a new lazy boolean
      */
-    @Nonnull
+    @NonNull
     public static LazyBoolean with(BooleanSupplier loadFunction) {
         return new LazyBoolean(loadFunction);
     }

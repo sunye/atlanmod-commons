@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.mutable;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * A mutable int wrapper.
@@ -134,7 +134,7 @@ public class MutableInteger extends Number implements Comparable<MutableInteger>
     }
 
     @Override
-    public int compareTo(@Nonnull MutableInteger other) {
+    public int compareTo(@NonNull MutableInteger other) {
         return Integer.compare(value, other.value);
     }
 

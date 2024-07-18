@@ -10,8 +10,8 @@ package org.atlanmod.commons.log;
 
 import java.text.MessageFormat;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import javax.annotation.ParametersAreNullableByDefault;
 import javax.annotation.concurrent.Immutable;
 import javax.annotation.concurrent.ThreadSafe;
@@ -52,7 +52,7 @@ public interface Logger {
      * <b>WARNING:</b> This field is present to ease the redirection of the methods of this interface; don't use it
      * elsewhere.
      */
-    @Nonnull
+    @NonNull
     Object[] NO_PARAMS = new Object[0];
 
     /**
@@ -356,7 +356,7 @@ public interface Logger {
      * @param level the logging level
      * @param obj   the object to log
      */
-    default void log(@Nonnull Level level, Object obj) {
+    default void log(@NonNull Level level, Object obj) {
         log(level, String.valueOf(obj));
     }
 
@@ -366,7 +366,7 @@ public interface Logger {
      * @param level   the logging level
      * @param message the message to log
      */
-    default void log(@Nonnull Level level, CharSequence message) {
+    default void log(@NonNull Level level, CharSequence message) {
         log(level, NO_EXCEPTION, message, NO_PARAMS);
     }
 
@@ -377,7 +377,7 @@ public interface Logger {
      * @param message the message to log; the format depends on the {@link MessageFormat}
      * @param params  parameters to the message
      */
-    default void log(@Nonnull Level level, CharSequence message, Object... params) {
+    default void log(@NonNull Level level, CharSequence message, Object... params) {
         log(level, NO_EXCEPTION, message, params);
     }
 
@@ -387,7 +387,7 @@ public interface Logger {
      * @param level the logging level
      * @param e     the exception to log, including its stack trace
      */
-    default void log(@Nonnull Level level, Throwable e) {
+    default void log(@NonNull Level level, Throwable e) {
         log(level, e, NO_MESSAGE, NO_PARAMS);
     }
 
@@ -398,7 +398,7 @@ public interface Logger {
      * @param e       the exception to log, including its stack trace
      * @param message the message to log
      */
-    default void log(@Nonnull Level level, Throwable e, CharSequence message) {
+    default void log(@NonNull Level level, Throwable e, CharSequence message) {
         log(level, e, message, NO_PARAMS);
     }
 
@@ -411,5 +411,5 @@ public interface Logger {
      * @param message the message to log; the format depends on the {@link MessageFormat}
      * @param params  parameters to the message
      */
-    void log(@Nonnull Level level, Throwable e, CharSequence message, Object... params);
+    void log(@NonNull Level level, Throwable e, CharSequence message, Object... params);
 }

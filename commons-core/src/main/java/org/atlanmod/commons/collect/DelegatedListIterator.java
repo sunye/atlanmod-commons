@@ -12,8 +12,8 @@ import org.atlanmod.commons.function.Converter;
 
 import java.util.ListIterator;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -23,19 +23,19 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * @param <T> the type of elements returned by the delegated iterator
  * @param <R> the type of elements returned by this iterator
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public class DelegatedListIterator<T, R> implements ListIterator<R> {
 
     /**
      * The delegated iterator.
      */
-    @Nonnull
+    @NonNull
     private final ListIterator<T> delegate;
 
     /**
      * The function used to map elements from the delegated iterator.
      */
-    @Nonnull
+    @NonNull
     private final Converter<T, R> converter;
 
     /**

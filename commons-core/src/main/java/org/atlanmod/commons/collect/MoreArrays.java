@@ -12,9 +12,9 @@ import org.atlanmod.commons.Throwables;
 import org.atlanmod.commons.annotation.Static;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Collection;
@@ -26,7 +26,7 @@ import static org.atlanmod.commons.Guards.*;
  * Static utility methods related to arrays.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class MoreArrays {
 
     /**
@@ -50,7 +50,7 @@ public final class MoreArrays {
      * @throws NullPointerException     if the {@code type} is {@code null}
      * @throws IllegalArgumentException if the {@code length} is negative
      */
-    @Nonnull
+    @NonNull
     @SuppressWarnings("unchecked")
     public static <T> T[] newArray(Class<?> type, @Nonnegative int length) {
         checkNotNull(type, "type");
@@ -77,7 +77,7 @@ public final class MoreArrays {
      *
      * @return the {@code array} containing the existing elements and the new element
      */
-    @Nonnull
+    @NonNull
     public static <T> T[] set(T[] array, @Nonnegative int index, @Nullable T value) {
         checkNotNull(array, "array");
 
@@ -97,7 +97,7 @@ public final class MoreArrays {
      * @throws NullPointerException     if the {@code type} is {@code null}
      * @throws IllegalArgumentException if the {@code length} is lower than {@code array.length}
      */
-    @Nonnull
+    @NonNull
     public static <T> T[] resize(T[] array, @Nonnegative int length) {
         checkNotNull(array, "array");
         checkGreaterThanOrEqualTo(length, array.length, "length (%d) must be not less than array.length (%d)", length, array.length);
@@ -119,7 +119,7 @@ public final class MoreArrays {
      *
      * @throws NullPointerException if the {@code array} is {@code null}
      */
-    @Nonnull
+    @NonNull
     public static <T> T[] append(T[] array, @Nullable T element) {
         return add(array, array.length, element);
     }
@@ -137,7 +137,7 @@ public final class MoreArrays {
      * @throws NullPointerException      if the {@code array} is {@code null}
      * @throws IndexOutOfBoundsException if the {@code index} is out of range (index &lt; 0 || index &gt; array.length)
      */
-    @Nonnull
+    @NonNull
     public static <T> T[] add(T[] array, @Nonnegative int index, @Nullable T element) {
         checkNotNull(array, "array");
         checkElementIndex(index, array.length + 1);
@@ -165,7 +165,7 @@ public final class MoreArrays {
      *
      * @throws NullPointerException if any argument is {@code null}
      */
-    @Nonnull
+    @NonNull
     public static <T> T[] addAll(T[] array, int index, Collection<? extends T> elements) {
         checkNotNull(array, "array");
         checkNotNull(elements, "elements");
@@ -197,7 +197,7 @@ public final class MoreArrays {
      *
      * @throws NullPointerException if any argument is {@code null}
      */
-    @Nonnull
+    @NonNull
     public static byte[] addAll(byte[] array1, byte... array2) {
         checkNotNull(array1, "array1");
         checkNotNull(array2, "array2");
@@ -222,7 +222,7 @@ public final class MoreArrays {
      * @throws NullPointerException      if the {@code array} is {@code null}
      * @throws IndexOutOfBoundsException if the {@code index} is out of range (index &lt; 0 || index &gt; array.length)
      */
-    @Nonnull
+    @NonNull
     public static <T> T[] remove(T[] array, @Nonnegative int index) {
         checkNotNull(array, "array");
         checkElementIndex(index, array.length);
@@ -263,7 +263,7 @@ public final class MoreArrays {
      *
      * @throws NullPointerException if the {@code array} or {@code subarray} is {@code null}
      */
-    public static <T> boolean containsAll(T[] array, @Nonnull T[] subArray) {
+    public static <T> boolean containsAll(T[] array, @NonNull T[] subArray) {
         checkNotNull(array, "array");
         checkNotNull(subArray, "subArray");
 
@@ -325,7 +325,7 @@ public final class MoreArrays {
      * @return an array of {@code byte} containing the same elements as {@code boxedArray}, in the same order, converted
      * to primitives.
      */
-    @Nonnull
+    @NonNull
     public static byte[] toPrimitive(final Byte... boxedArray) {
         checkNotNull(boxedArray, "boxedArray");
 
@@ -368,7 +368,7 @@ public final class MoreArrays {
      * @return an array of {@code char} containing the same elements as {@code boxedArray}, in the same order, converted
      * to primitives.
      */
-    @Nonnull
+    @NonNull
     public static char[] toPrimitive(final Character... boxedArray) {
         checkNotNull(boxedArray, "boxedArray");
 

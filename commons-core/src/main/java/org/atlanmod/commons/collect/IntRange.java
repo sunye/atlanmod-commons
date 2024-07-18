@@ -8,8 +8,8 @@
 
 package org.atlanmod.commons.collect;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.Immutable;
 
 import static org.atlanmod.commons.Guards.checkLessThanOrEqualTo;
@@ -19,7 +19,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * A range (or "interval") defines the boundaries around a contiguous span of values of integer.
  */
 @Immutable
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface IntRange {
 
     /**
@@ -33,7 +33,7 @@ public interface IntRange {
      *
      * @throws IllegalArgumentException if {@code lower} is greater than {@code upper}
      */
-    @Nonnull
+    @NonNull
     static IntRange open(int lower, int upper) {
         checkLessThanOrEqualTo(lower, upper, "upper (%d) must not be less than lower (%d)", upper, lower);
         return v -> v > lower && v < upper;
@@ -50,7 +50,7 @@ public interface IntRange {
      *
      * @throws IllegalArgumentException if {@code lower} is greater than {@code upper}
      */
-    @Nonnull
+    @NonNull
     static IntRange closed(int lower, int upper) {
         checkLessThanOrEqualTo(lower, upper, "upper (%d) must not be less than lower (%d)", upper, lower);
         return v -> v >= lower && v <= upper;
@@ -67,7 +67,7 @@ public interface IntRange {
      *
      * @throws IllegalArgumentException if {@code lower} is greater than {@code upper}
      */
-    @Nonnull
+    @NonNull
     static IntRange openClosed(int lower, int upper) {
         checkLessThanOrEqualTo(lower, upper, "upper (%d) must not be less than lower (%d)", upper, lower);
         return v -> v > lower && v <= upper;
@@ -84,7 +84,7 @@ public interface IntRange {
      *
      * @throws IllegalArgumentException if {@code lower} is greater than {@code upper}
      */
-    @Nonnull
+    @NonNull
     static IntRange closedOpen(int lower, int upper) {
         checkLessThanOrEqualTo(lower, upper, "upper (%d) must not be less than lower (%d)", upper, lower);
         return v -> v >= lower && v < upper;
@@ -99,7 +99,7 @@ public interface IntRange {
      *
      * @see #closed(int, int)
      */
-    @Nonnull
+    @NonNull
     static IntRange singleton(int value) {
         return closed(value, value);
     }
@@ -111,7 +111,7 @@ public interface IntRange {
      *
      * @return a new range
      */
-    @Nonnull
+    @NonNull
     static IntRange atLeast(int lower) {
         return v -> v >= lower;
     }
@@ -123,7 +123,7 @@ public interface IntRange {
      *
      * @return a new range
      */
-    @Nonnull
+    @NonNull
     static IntRange atMost(int upper) {
         return v -> v <= upper;
     }
@@ -135,7 +135,7 @@ public interface IntRange {
      *
      * @return a new range
      */
-    @Nonnull
+    @NonNull
     static IntRange greaterThan(int lower) {
         return v -> v > lower;
     }
@@ -147,7 +147,7 @@ public interface IntRange {
      *
      * @return a new range
      */
-    @Nonnull
+    @NonNull
     static IntRange lessThan(int upper) {
         return v -> v < upper;
     }
@@ -157,7 +157,7 @@ public interface IntRange {
      *
      * @return a new range
      */
-    @Nonnull
+    @NonNull
     static IntRange all() {
         return v -> true;
     }
@@ -167,7 +167,7 @@ public interface IntRange {
      *
      * @return a new range
      */
-    @Nonnull
+    @NonNull
     static IntRange empty() {
         return v -> false;
     }
@@ -185,7 +185,7 @@ public interface IntRange {
      * @throws NullPointerException if any argument is {@code null}
      * @see Boolean#logicalAnd(boolean, boolean)
      */
-    @Nonnull
+    @NonNull
     static IntRange and(IntRange r1, IntRange r2) {
         checkNotNull(r1, "r1");
         checkNotNull(r2, "r2");
@@ -203,7 +203,7 @@ public interface IntRange {
      * @throws NullPointerException if any argument is {@code null}
      * @see Boolean#logicalOr(boolean, boolean)
      */
-    @Nonnull
+    @NonNull
     static IntRange or(IntRange r1, IntRange r2) {
         checkNotNull(r1, "r1");
         checkNotNull(r2, "r2");
@@ -221,7 +221,7 @@ public interface IntRange {
      * @throws NullPointerException if any argument is {@code null}
      * @see Boolean#logicalXor(boolean, boolean)
      */
-    @Nonnull
+    @NonNull
     static IntRange xor(IntRange r1, IntRange r2) {
         checkNotNull(r1, "r1");
         checkNotNull(r2, "r2");

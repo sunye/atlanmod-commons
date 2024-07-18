@@ -10,13 +10,13 @@ package org.atlanmod.commons.service;
 
 import java.util.stream.Stream;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A context able to retrieve registered services.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface ServiceContext {
 
     /**
@@ -26,6 +26,6 @@ public interface ServiceContext {
      *
      * @return a parallel stream of all registered services of the specified {@code type}
      */
-    @Nonnull
+    @NonNull
     <T> Stream<ServiceDefinition<T>> getServices(Class<T> type);
 }

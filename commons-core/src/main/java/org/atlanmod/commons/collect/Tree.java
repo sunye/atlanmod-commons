@@ -7,7 +7,7 @@
  */
 package org.atlanmod.commons.collect;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 import java.util.*;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -48,7 +48,7 @@ import static org.atlanmod.commons.collect.MoreArrays.newArray;
  * @author sunye
  * @since 1.1.0
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public class Tree<T> implements Iterable<T> {
 
     private final Node root = new RootNode();

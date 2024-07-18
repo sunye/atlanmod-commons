@@ -16,7 +16,7 @@ import java.util.function.Function;
 import java.util.function.ToIntBiFunction;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * A builder of {@link Cache} instances.
@@ -35,7 +35,7 @@ public interface CacheBuilder<K, V> {
      *
      * @return a new cache
      */
-    @Nonnull
+    @NonNull
     static <K, V> Cache<K, V> empty() {
         return EmptyCache.getInstance();
     }
@@ -46,7 +46,7 @@ public interface CacheBuilder<K, V> {
      *
      * @return a new builder
      */
-    @Nonnull
+    @NonNull
     static CacheBuilder<Object, Object> builder() {
         return new CaffeineCacheBuilder<>();
     }
@@ -59,7 +59,7 @@ public interface CacheBuilder<K, V> {
      *
      * @return this builder (for chaining)
      */
-    @Nonnull
+    @NonNull
     CacheBuilder<K, V> recordStats();
 
     /**
@@ -75,7 +75,7 @@ public interface CacheBuilder<K, V> {
      * @throws IllegalArgumentException if {@code initialCapacity} is negative
      * @throws IllegalStateException    if an initial capacity was already set
      */
-    @Nonnull
+    @NonNull
     CacheBuilder<K, V> initialCapacity(@Nonnegative int initialCapacity);
 
     /**
@@ -97,7 +97,7 @@ public interface CacheBuilder<K, V> {
      * @throws IllegalArgumentException if {@code maximumSize} is negative
      * @throws IllegalStateException    if a maximum size or weight was already set
      */
-    @Nonnull
+    @NonNull
     CacheBuilder<K, V> maximumSize(@Nonnegative long maximumSize);
 
     /**
@@ -140,7 +140,7 @@ public interface CacheBuilder<K, V> {
      *
      * @throws IllegalStateException if the key strength was already set or the writer was set
      */
-    @Nonnull
+    @NonNull
     CacheBuilder<K, V> weakKeys();
 
     /**
@@ -161,7 +161,7 @@ public interface CacheBuilder<K, V> {
      *
      * @throws IllegalStateException if the value strength was already set
      */
-    @Nonnull
+    @NonNull
     CacheBuilder<K, V> weakValues();
 
     /**
@@ -178,7 +178,7 @@ public interface CacheBuilder<K, V> {
      *
      * @throws IllegalStateException if the value strength was already set
      */
-    @Nonnull
+    @NonNull
     CacheBuilder<K, V> softValues();
 
     /**
@@ -191,7 +191,7 @@ public interface CacheBuilder<K, V> {
      *
      * @return a new cache
      */
-    @Nonnull
+    @NonNull
     <K1 extends K, V1 extends V> Cache<K1, V1> build();
 
     /**
@@ -206,6 +206,6 @@ public interface CacheBuilder<K, V> {
      *
      * @return a new cache
      */
-    @Nonnull
+    @NonNull
     <K1 extends K, V1 extends V> Cache<K1, V1> build(Function<? super K1, ? extends V1> mappingFunction);
 }

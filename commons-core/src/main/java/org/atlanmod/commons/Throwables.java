@@ -10,14 +10,14 @@ package org.atlanmod.commons;
 
 import org.atlanmod.commons.annotation.Static;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Static utility methods related to {@link Throwable} and {@link Exception} instances.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class Throwables {
 
     private Throwables() {
@@ -32,7 +32,7 @@ public final class Throwables {
      *
      * @return a new runtime exception
      */
-    @Nonnull
+    @NonNull
     public static RuntimeException shouldNeverHappen(Throwable e) {
         return new IllegalStateException("This should never have happened", e);
     }
@@ -44,7 +44,7 @@ public final class Throwables {
      *
      * @return a new runtime exception
      */
-    @Nonnull
+    @NonNull
     public static RuntimeException notImplementedYet(String methodName) {
         return new UnsupportedOperationException(String.format("Not implemented yet: %s", methodName));
     }
@@ -58,7 +58,7 @@ public final class Throwables {
      *
      * @see Static
      */
-    @Nonnull
+    @NonNull
     public static RuntimeException notInstantiableClass(Class<?> type) {
         return new IllegalStateException(String.format("%s is not instantiable; this constructor should not be called", type.getSimpleName()));
     }

@@ -12,9 +12,9 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An object that automatically loads an object of type {@code T} by using a {@link Supplier} during the first call to
@@ -22,13 +22,13 @@ import javax.annotation.ParametersAreNonnullByDefault;
  *
  * @param <T> the type of the embed value
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class Lazy<T> {
 
     /**
      * The function used to load the value.
      */
-    @Nonnull
+    @NonNull
     private final Supplier<T> loadFunction;
 
     /**
@@ -59,7 +59,7 @@ public final class Lazy<T> {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static <T> Lazy<T> of(T value) {
         return new Lazy<>(() -> value);
     }
@@ -72,7 +72,7 @@ public final class Lazy<T> {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static <T> Lazy<T> with(Supplier<T> loadFunction) {
         return new Lazy<>(loadFunction);
     }

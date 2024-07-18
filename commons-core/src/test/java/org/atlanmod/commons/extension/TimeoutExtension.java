@@ -21,9 +21,9 @@ import java.util.TimerTask;
 import java.util.concurrent.TimeUnit;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkGreaterThanOrEqualTo;
 import static java.util.Objects.nonNull;
@@ -34,7 +34,7 @@ import static java.util.Objects.nonNull;
  *
  * @see Timeout
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class TimeoutExtension implements BeforeEachCallback, AfterEachCallback {
 
     /**
@@ -74,7 +74,7 @@ public final class TimeoutExtension implements BeforeEachCallback, AfterEachCall
      *
      * @return the timeout in ms, wrapped in an {@link OptionalLong}
      */
-    @Nonnull
+    @NonNull
     @Nonnegative
     private OptionalLong getTimeout(ExtensionContext context) {
         Timeout annotation = null;

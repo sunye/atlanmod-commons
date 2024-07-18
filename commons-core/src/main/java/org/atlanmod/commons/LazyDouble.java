@@ -12,20 +12,20 @@ import java.util.function.DoubleConsumer;
 import java.util.function.DoubleSupplier;
 import java.util.function.DoubleUnaryOperator;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An object that automatically loads a {@code double} by using a {@link DoubleSupplier} during the first call to {@link
  * #getAsDouble()}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class LazyDouble {
 
     /**
      * The function used to load the value.
      */
-    @Nonnull
+    @NonNull
     private final DoubleSupplier loadFunction;
 
     /**
@@ -54,7 +54,7 @@ public final class LazyDouble {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static LazyDouble of(double value) {
         return new LazyDouble(() -> value);
     }
@@ -66,7 +66,7 @@ public final class LazyDouble {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static LazyDouble with(DoubleSupplier loadFunction) {
         return new LazyDouble(loadFunction);
     }

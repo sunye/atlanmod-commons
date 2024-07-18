@@ -11,8 +11,8 @@ package org.atlanmod.commons.primitive;
 import org.atlanmod.commons.Throwables;
 import org.atlanmod.commons.annotation.Static;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -20,7 +20,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@code float} and {@link Float}.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class Floats {
 
     private Floats() {
@@ -37,7 +37,7 @@ public final class Floats {
      * @see Ints#toBytes(int)
      * @see Float#floatToIntBits(float)
      */
-    @Nonnull
+    @NonNull
     public static byte[] toBytes(final float value) {
         // Encoded to integer
         return Ints.toBytes(Float.floatToIntBits(value));
@@ -52,7 +52,7 @@ public final class Floats {
      *
      * @throws NullPointerException if the {@code value} is {@code null}
      */
-    @Nonnull
+    @NonNull
     public static byte[] toBytes(final Float value) {
         checkNotNull(value, "value");
 

@@ -2,7 +2,7 @@ package org.atlanmod.commons.collect;
 
 import org.jetbrains.annotations.Contract;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -12,7 +12,7 @@ import java.util.function.Function;
 import static java.util.Collections.emptyList;
 import static org.atlanmod.commons.Guards.checkNotNull;
 
-@ParametersAreNonnullByDefault
+@NullMarked
 public class PathMap<K, V> {
     private final Node root = new RootNode();
 

@@ -11,7 +11,7 @@ package org.atlanmod.commons.function;
 import java.util.Objects;
 import java.util.function.BiConsumer;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A specialized {@link BiConsumer} able to copy an object to another of the same type.
@@ -20,7 +20,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  *
  * @see BiConsumer
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 @FunctionalInterface
 public interface Copier<T> extends BiConsumer<T, T> {
 

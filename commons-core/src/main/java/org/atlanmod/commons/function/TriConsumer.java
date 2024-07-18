@@ -8,7 +8,7 @@
 
 package org.atlanmod.commons.function;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import javax.annotation.ParametersAreNullableByDefault;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -50,8 +50,8 @@ public interface TriConsumer<T, U, V> {
      *
      * @throws NullPointerException if {@code after} is null
      */
-    @Nonnull
-    default TriConsumer<T, U, V> andThen(@Nonnull TriConsumer<? super T, ? super U, ? super V> after) {
+    @NonNull
+    default TriConsumer<T, U, V> andThen(@NonNull TriConsumer<? super T, ? super U, ? super V> after) {
         checkNotNull(after, "after");
 
         return (t, u, v) -> {

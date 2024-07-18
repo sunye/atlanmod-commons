@@ -10,13 +10,13 @@ package org.atlanmod.commons.io.serializer;
 
 import org.atlanmod.commons.Throwables;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A factory that creates {@link StringSerializer} instances.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class StringSerializerFactory {
 
     private StringSerializerFactory() {
@@ -31,7 +31,7 @@ public final class StringSerializerFactory {
      *
      * @return a new string serializer
      */
-    @Nonnull
+    @NonNull
     public static <T> StringSerializer<T> base16(BinarySerializer<T> serializer) {
         return new Base16Serializer<>(serializer);
     }
@@ -44,7 +44,7 @@ public final class StringSerializerFactory {
      *
      * @return a new string serializer
      */
-    @Nonnull
+    @NonNull
     public static <T> StringSerializer<T> base64(BinarySerializer<T> serializer) {
         return new Base64Serializer<>(serializer);
     }

@@ -14,8 +14,8 @@ import org.atlanmod.commons.annotation.Static;
 import java.util.Iterator;
 import java.util.Optional;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -23,7 +23,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@link Iterator} instances.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class MoreIterators {
 
     private MoreIterators() {
@@ -64,7 +64,7 @@ public final class MoreIterators {
      *
      * @throws IllegalArgumentException if the {@code iterator} contains more than one element
      */
-    @Nonnull
+    @NonNull
     public static <E> Optional<E> onlyElement(Iterator<E> iterator) {
         E first = null;
 
@@ -87,7 +87,7 @@ public final class MoreIterators {
      * @return an {@link Optional} containing the first element of the {@code iterator}, or {@link Optional#empty()} if
      * the {@code iterator} is empty.
      */
-    @Nonnull
+    @NonNull
     public static <E> Optional<E> firstElement(Iterator<E> iterator) {
         return iterator.hasNext() ? Optional.of(iterator.next()) : Optional.empty();
 

@@ -12,8 +12,8 @@ import org.atlanmod.commons.annotation.Static;
 import org.atlanmod.commons.predicate.*;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import java.time.LocalDate;
 import java.util.Collection;
 
@@ -32,7 +32,7 @@ import java.util.Collection;
  * real problem.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 // Preconditions ensure that these conditions are validated
 public final class Preconditions {
     private final static PredicateContext CONTEXT = new PreconditionContext();

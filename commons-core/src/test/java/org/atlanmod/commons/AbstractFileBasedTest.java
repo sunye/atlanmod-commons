@@ -21,8 +21,8 @@ import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static java.util.Objects.isNull;
 import static java.util.Objects.nonNull;
@@ -30,7 +30,7 @@ import static java.util.Objects.nonNull;
 /**
  * An abstract test-case that manages temporary files.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public abstract class AbstractFileBasedTest extends AbstractTest {
 
     /**
@@ -80,7 +80,7 @@ public abstract class AbstractFileBasedTest extends AbstractTest {
      *
      * @return the temporary folder
      */
-    @Nonnull
+    @NonNull
     private static Path createTempFolder() throws IOException {
         if (isNull(tempFolder)) {
             tempFolder = Files.createTempDirectory("atlanmod");
@@ -106,7 +106,7 @@ public abstract class AbstractFileBasedTest extends AbstractTest {
      *
      * @return a new {@code File} (not created)
      */
-    @Nonnull
+    @NonNull
     private Path createTempFile() throws IOException {
         if (isNull(currentTempFile)) {
             Path createdFolder = Files.createTempDirectory(createTempFolder(), "test");
@@ -127,7 +127,7 @@ public abstract class AbstractFileBasedTest extends AbstractTest {
      *
      * @return a {@link File}
      */
-    @Nonnull
+    @NonNull
     protected File currentTempFile() throws IOException {
         return createTempFile().toFile();
     }

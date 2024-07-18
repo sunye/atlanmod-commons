@@ -8,14 +8,14 @@
 
 package org.atlanmod.commons;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An object that can be copied to another.
  *
  * @param <T> the type of the copied object
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 @FunctionalInterface
 public interface Copiable<T> {
 

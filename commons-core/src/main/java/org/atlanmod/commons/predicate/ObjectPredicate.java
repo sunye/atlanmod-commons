@@ -47,6 +47,7 @@ public class ObjectPredicate<Myself extends ObjectPredicate<Myself, T>, T>
         return me();
     }
 
+    @SuppressWarnings("not.interned")
     public Myself isSameAs(Object other) {
         if (value != other) {
             context.send(PATTERN, value, "same as", other);

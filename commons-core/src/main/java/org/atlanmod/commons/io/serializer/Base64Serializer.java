@@ -10,8 +10,8 @@ package org.atlanmod.commons.io.serializer;
 
 import java.util.Base64;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A {@link StringSerializer} that encodes and decodes a {@code byte} array to a Base64 representation.
@@ -21,7 +21,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  * @see Base64.Encoder#encodeToString(byte[])
  * @see Base64.Decoder#decode(String)
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 final class Base64Serializer<T> extends AbstractStringSerializer<T> {
 
     /**
@@ -29,17 +29,17 @@ final class Base64Serializer<T> extends AbstractStringSerializer<T> {
      *
      * @param serializer the serializer to use before applying a {@link String} encoding or decoding
      */
-    protected Base64Serializer(@Nonnull BinarySerializer<T> serializer) {
+    protected Base64Serializer(@NonNull BinarySerializer<T> serializer) {
         super(serializer);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     protected String encode(byte[] data) {
         return Base64.getEncoder().encodeToString(data);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     protected byte[] decode(String data) {
         return Base64.getDecoder().decode(data);

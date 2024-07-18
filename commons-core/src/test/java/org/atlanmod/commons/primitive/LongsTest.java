@@ -14,14 +14,14 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.ByteBuffer;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * A test-case that checks the behavior of {@link Longs}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class LongsTest extends AbstractTest {
 
     @Test

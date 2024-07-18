@@ -17,14 +17,14 @@ import org.atlanmod.commons.primitive.Longs;
 import org.atlanmod.commons.primitive.Shorts;
 import org.atlanmod.commons.primitive.Strings;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A hash function producing a {@link HashCode} from byte sequences of arbitrary length.
  */
 @FunctionalInterface
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface Hasher {
 
     /**
@@ -34,7 +34,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(byte data) {
         return hash(new byte[]{data});
     }
@@ -46,7 +46,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(boolean data) {
         return hash(Booleans.toBytes(data));
     }
@@ -58,7 +58,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(char data) {
         return hash(Chars.toBytes(data));
     }
@@ -70,7 +70,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(short data) {
         return hash(Shorts.toBytes(data));
     }
@@ -82,7 +82,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(int data) {
         return hash(Ints.toBytes(data));
     }
@@ -94,7 +94,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(long data) {
         return hash(Longs.toBytes(data));
     }
@@ -106,7 +106,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(float data) {
         return hash(Floats.toBytes(data));
     }
@@ -118,7 +118,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(double data) {
         return hash(Doubles.toBytes(data));
     }
@@ -130,7 +130,7 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     default HashCode hash(String data) {
         return hash(Strings.toBytes(data));
     }
@@ -142,6 +142,6 @@ public interface Hasher {
      *
      * @return a new hash code
      */
-    @Nonnull
+    @NonNull
     HashCode hash(byte[] data);
 }

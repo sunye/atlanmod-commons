@@ -7,7 +7,7 @@
  */
 package org.atlanmod.commons.io;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import java.util.Objects;
 
 import static org.atlanmod.commons.Guards.*;
@@ -116,7 +116,7 @@ public class UnsignedInt extends UnsignedNumber implements Comparable<UnsignedIn
      *
      * @return a {@code byte} array
      */
-    @Nonnull
+    @NonNull
     public byte[] toBytes() {
         final int length = UnsignedInt.BYTES;
         final int value = this.intValue();

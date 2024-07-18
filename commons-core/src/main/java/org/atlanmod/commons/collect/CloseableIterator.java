@@ -11,7 +11,7 @@ package org.atlanmod.commons.collect;
 import java.io.Closeable;
 import java.util.Iterator;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A closeable {@link Iterator} that allows implementations to clean up any resources they need to keep open to iterate
@@ -19,7 +19,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  *
  * @param <E> the type of elements returned by this iterator
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface CloseableIterator<E> extends Iterator<E>, Closeable {
 
     @Override

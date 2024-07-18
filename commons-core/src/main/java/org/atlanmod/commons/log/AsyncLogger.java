@@ -17,9 +17,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.function.Function;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.Immutable;
 import javax.annotation.concurrent.ThreadSafe;
 
@@ -30,7 +30,7 @@ import static java.util.Objects.nonNull;
  */
 @ThreadSafe
 @Immutable
-@ParametersAreNonnullByDefault
+@NullMarked
 class AsyncLogger implements Logger {
 
     /**
@@ -38,7 +38,7 @@ class AsyncLogger implements Logger {
      * <p>
      * A single thread pool is used for keeping events order.
      */
-    @Nonnull
+    @NonNull
     private static final ExecutorService POOL = MoreExecutors.newFixedThreadPool(1);
 
     static {
@@ -51,7 +51,7 @@ class AsyncLogger implements Logger {
     /**
      * The internal logger.
      */
-    @Nonnull
+    //@NonNull
     private final org.slf4j.Logger logger;
 
     /**

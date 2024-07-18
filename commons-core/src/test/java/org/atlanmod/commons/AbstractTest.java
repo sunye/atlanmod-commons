@@ -13,13 +13,13 @@ import org.atlanmod.commons.extension.TimeoutExtension;
 
 import org.junit.jupiter.api.extension.ExtendWith;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An abstract test-case that manages the logger.
  */
 @ExtendWith(LoggingWithMemoryExtension.class)
 @ExtendWith(TimeoutExtension.class)
-@ParametersAreNonnullByDefault
+@NullMarked
 public abstract class AbstractTest {
 }

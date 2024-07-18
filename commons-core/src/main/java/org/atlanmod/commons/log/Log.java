@@ -17,7 +17,7 @@ import org.atlanmod.commons.primitive.Strings;
 
 import java.text.MessageFormat;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import javax.annotation.ParametersAreNullableByDefault;
 import javax.annotation.concurrent.ThreadSafe;
 
@@ -37,7 +37,7 @@ public final class Log {
     /**
      * In-memory cache that holds loaded {@link Logger}s, identified by their name.
      */
-    @Nonnull
+    @NonNull
     private static final Cache<String, Logger> LOGGERS = CacheBuilder.builder()
             .softValues()
             .build(AsyncLogger::new);
@@ -45,7 +45,7 @@ public final class Log {
     /**
      * The cached root {@link Logger}.
      */
-    @Nonnull
+    @NonNull
     private static final Lazy<Logger> ROOT = Lazy.with(() -> forName(Strings.EMPTY));
 
     private Log() {
@@ -59,7 +59,7 @@ public final class Log {
      *
      * @see #forName(String)
      */
-    @Nonnull
+    @NonNull
     public static Logger root() {
         return ROOT.get();
     }
@@ -71,8 +71,8 @@ public final class Log {
      *
      * @return the {@link Logger}
      */
-    @Nonnull
-    public static Logger forName(@Nonnull String name) {
+    @NonNull
+    public static Logger forName(@NonNull String name) {
         return LOGGERS.get(checkNotNull(name, "name"));
     }
 
@@ -478,7 +478,7 @@ public final class Log {
      * @see #root()
      * @see Logger#log(Level, Object)
      */
-    public static void log(@Nonnull Level level, Object obj) {
+    public static void log(@NonNull Level level, Object obj) {
         root().log(level, obj);
     }
 
@@ -491,7 +491,7 @@ public final class Log {
      * @see #root()
      * @see Logger#log(Level, CharSequence)
      */
-    public static void log(@Nonnull Level level, CharSequence message) {
+    public static void log(@NonNull Level level, CharSequence message) {
         root().log(level, message);
     }
 
@@ -505,7 +505,7 @@ public final class Log {
      * @see #root()
      * @see Logger#log(Level, CharSequence, Object...)
      */
-    public static void log(@Nonnull Level level, CharSequence message, Object... params) {
+    public static void log(@NonNull Level level, CharSequence message, Object... params) {
         root().log(level, message, params);
     }
 
@@ -518,7 +518,7 @@ public final class Log {
      * @see #root()
      * @see Logger#log(Level, Throwable)
      */
-    public static void log(@Nonnull Level level, Throwable e) {
+    public static void log(@NonNull Level level, Throwable e) {
         root().log(level, e);
     }
 
@@ -533,7 +533,7 @@ public final class Log {
      * @see #root()
      * @see Logger#log(Level, Throwable, CharSequence)
      */
-    public static void log(@Nonnull Level level, Throwable e, CharSequence message) {
+    public static void log(@NonNull Level level, Throwable e, CharSequence message) {
         root().log(level, e, message);
     }
 
@@ -549,7 +549,7 @@ public final class Log {
      * @see #root()
      * @see Logger#log(Level, Throwable, CharSequence, Object...)
      */
-    public static void log(@Nonnull Level level, Throwable e, CharSequence message, Object... params) {
+    public static void log(@NonNull Level level, Throwable e, CharSequence message, Object... params) {
         root().log(level, e, message, params);
     }
 }

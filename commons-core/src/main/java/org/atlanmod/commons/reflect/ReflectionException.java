@@ -8,12 +8,12 @@
 
 package org.atlanmod.commons.reflect;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Exception thrown when an error occurred when using reflection.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public class ReflectionException extends RuntimeException {
 
     private static final long serialVersionUID = 408359593875469468L;

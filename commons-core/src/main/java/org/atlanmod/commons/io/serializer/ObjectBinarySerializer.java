@@ -17,8 +17,8 @@ import java.io.ObjectOutput;
 import java.io.OutputStream;
 import java.io.Serializable;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.WillNotClose;
 
 import static org.atlanmod.commons.Guards.checkInstanceOf;
@@ -28,19 +28,19 @@ import static org.atlanmod.commons.Guards.checkInstanceOf;
  *
  * @param <T> the type of (de)serialized objects
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 final class ObjectBinarySerializer<T> extends AbstractBinarySerializer<T> {
 
     @SuppressWarnings("JavaDoc")
     private static final long serialVersionUID = 1069734448451637293L;
 
-    @Nonnull
+    @NonNull
     @Override
     public byte[] serialize(T t) {
         return FST.asByteArray(t);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     @SuppressWarnings("unchecked")
     public T deserialize(byte[] data) {
@@ -62,7 +62,7 @@ final class ObjectBinarySerializer<T> extends AbstractBinarySerializer<T> {
         }
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public T deserialize(@WillNotClose DataInput in) throws IOException {
         if (in instanceof ObjectInput) {
@@ -99,7 +99,7 @@ final class ObjectBinarySerializer<T> extends AbstractBinarySerializer<T> {
      *
      * @throws IOException if an I/O error occurs during the deserialization
      */
-    @Nonnull
+    @NonNull
     @SuppressWarnings("unchecked")
     private T deserialize(@WillNotClose ObjectInput in) throws IOException {
         try {

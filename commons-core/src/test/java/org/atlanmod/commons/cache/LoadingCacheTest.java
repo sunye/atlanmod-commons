@@ -19,14 +19,14 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * A test-case that checks the behavior of {@link Cache} with a loading {@link java.util.function.Function}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class LoadingCacheTest extends AbstractTest {
 
     private Cache<Integer, String> cache;

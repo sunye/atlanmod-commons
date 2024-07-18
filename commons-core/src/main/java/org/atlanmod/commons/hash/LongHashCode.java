@@ -13,15 +13,15 @@ import org.atlanmod.commons.primitive.Longs;
 import java.util.Objects;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.Immutable;
 
 /**
  * An immutable hash code with a {@link Long} representation (64 bits).
  */
 @Immutable
-@ParametersAreNonnullByDefault
+@NullMarked
 final class LongHashCode implements HashCode {
 
     @SuppressWarnings("JavaDoc")
@@ -47,7 +47,7 @@ final class LongHashCode implements HashCode {
         return Long.SIZE;
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public byte[] toBytes() {
         return Longs.toBytes(value);
@@ -58,7 +58,7 @@ final class LongHashCode implements HashCode {
         return value;
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public String toHexString() {
         return Long.toHexString(value);

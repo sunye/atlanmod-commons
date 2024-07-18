@@ -11,12 +11,12 @@ import org.atlanmod.commons.Throwables;
 import org.atlanmod.commons.annotation.Static;
 import org.atlanmod.commons.predicate.*;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 import java.time.LocalDate;
 import java.util.Collection;
 
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public class Assertions {
     private final static PredicateContext CONTEXT = new AssertionContext();
 

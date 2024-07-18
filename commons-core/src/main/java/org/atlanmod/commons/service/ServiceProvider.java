@@ -14,20 +14,20 @@ import org.atlanmod.commons.annotation.Static;
 
 import java.util.stream.Stream;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An object able to retrieve and load services according to a {@link ServiceContext}.
  */
 @Singleton
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class ServiceProvider {
 
     /**
      * The current on-demand service provider.
      */
-    @Nonnull
+    @NonNull
     private final Lazy<ServiceContext> provider = Lazy.with(ServiceLoaderContext::new);
 
     /**
@@ -41,7 +41,7 @@ public final class ServiceProvider {
      *
      * @return the instance of this class
      */
-    @Nonnull
+    @NonNull
     public static ServiceProvider getInstance() {
         return Holder.INSTANCE;
     }
@@ -65,7 +65,7 @@ public final class ServiceProvider {
      *
      * @return a parallel stream of all registered services of the specified {@code type}
      */
-    @Nonnull
+    @NonNull
     public <S> Stream<ServiceDefinition<S>> load(Class<S> type) {
         return provider.get().getServices(type);
     }

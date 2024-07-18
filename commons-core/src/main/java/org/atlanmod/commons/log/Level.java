@@ -11,9 +11,9 @@ package org.atlanmod.commons.log;
 import org.atlanmod.commons.function.TriConsumer;
 import org.slf4j.Logger;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import java.util.function.Predicate;
 
 /**
@@ -26,7 +26,7 @@ import java.util.function.Predicate;
  * Typically, configuring a level in a filter or on a {@link Logger} will cause logging events of that level and those
  * that are more specific to pass through the filter.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public enum Level {
 
     /**
@@ -57,13 +57,13 @@ public enum Level {
     /**
      * The logging function.
      */
-    @Nonnull
+    @NonNull
     private final TriConsumer<Logger, String, Throwable> loggingFunction;
 
     /**
      * The predicate used to determine if this level is enabled for a {@link org.slf4j.Logger}.
      */
-    @Nonnull
+    @NonNull
     private final Predicate<Logger> isEnabledPredicate;
 
     /**

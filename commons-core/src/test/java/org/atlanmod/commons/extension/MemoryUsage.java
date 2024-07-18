@@ -11,10 +11,10 @@ package org.atlanmod.commons.extension;
 import org.atlanmod.commons.primitive.Strings;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
-@ParametersAreNonnullByDefault
+@NullMarked
 final class MemoryUsage {
 
     /**
@@ -42,7 +42,7 @@ final class MemoryUsage {
      *
      * @return a new memory usage
      */
-    @Nonnull
+    @NonNull
     public static MemoryUsage now() {
         return new MemoryUsage(Runtime.getRuntime());
     }
@@ -81,13 +81,13 @@ final class MemoryUsage {
     /**
      * A difference between two instances of {@link MemoryUsage}.
      */
-    @ParametersAreNonnullByDefault
+    @NullMarked
     public static final class Diff {
 
-        @Nonnull
+        @NonNull
         private final MemoryUsage start;
 
-        @Nonnull
+        @NonNull
         private final MemoryUsage end;
 
         /**
@@ -101,7 +101,7 @@ final class MemoryUsage {
         /**
          * Creates a {@code Diff} reprensenting the difference between two memory usages.
          */
-        @Nonnull
+        @NonNull
         public static Diff between(MemoryUsage start, MemoryUsage end) {
             return new Diff(start, end);
         }

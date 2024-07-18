@@ -16,9 +16,9 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import static java.util.Objects.isNull;
 import static org.atlanmod.commons.Guards.checkNotNull;
@@ -27,7 +27,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@link Iterable} instances.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class MoreIterables {
 
     private MoreIterables() {
@@ -41,7 +41,7 @@ public final class MoreIterables {
      *
      * @return a sequential {@link Stream} of the contents of {@code iterable}
      */
-    @Nonnull
+    @NonNull
     public static <E> Stream<E> stream(@Nullable Iterable<E> iterable) {
         if (isNull(iterable)) {
             return Stream.empty();
@@ -57,7 +57,7 @@ public final class MoreIterables {
      *
      * @return a parallel {@link Stream} of the contents of {@code iterable}
      */
-    @Nonnull
+    @NonNull
     public static <E> Stream<E> parallelStream(@Nullable Iterable<E> iterable) {
         if (isNull(iterable)) {
             return Stream.empty();
@@ -102,7 +102,7 @@ public final class MoreIterables {
      *
      * @throws IllegalArgumentException if the {@code iterable} contains more than one element
      */
-    @Nonnull
+    @NonNull
     public static <E> Optional<E> onlyElement(Iterable<E> iterable) {
         return MoreIterators.onlyElement(iterable.iterator());
     }
@@ -117,7 +117,7 @@ public final class MoreIterables {
      *
      * @throws IllegalArgumentException if the {@code iterable} contains more than one element
      */
-    @Nonnull
+    @NonNull
     public static <E> Optional<E> firstElement(Iterable<E> iterable) {
         return MoreIterators.firstElement(iterable.iterator());
     }

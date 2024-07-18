@@ -17,8 +17,8 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.Immutable;
 
 /**
@@ -29,7 +29,7 @@ import javax.annotation.concurrent.Immutable;
  */
 @Immutable
 @Singleton
-@ParametersAreNonnullByDefault
+@NullMarked
 class EmptyCache<K, V> implements Cache<K, V> {
 
     /**
@@ -42,7 +42,7 @@ class EmptyCache<K, V> implements Cache<K, V> {
      *
      * @return the instance of this class
      */
-    @Nonnull
+    @NonNull
     @SuppressWarnings("unchecked")
     public static <K, V> Cache<K, V> getInstance() {
         return (Cache<K, V>) INSTANCE;
@@ -58,7 +58,7 @@ class EmptyCache<K, V> implements Cache<K, V> {
         return mappingFunction.apply(key);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public Map<K, V> getAll(Iterable<? extends K> keys) {
         return Collections.emptyMap();
@@ -115,13 +115,13 @@ class EmptyCache<K, V> implements Cache<K, V> {
         // Do nothing
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public ConcurrentMap<K, V> asMap() {
         return new ConcurrentHashMap<>(0);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public CacheStats stats() {
         return new CacheStats(0, 0, 0, 0, 0, 0);

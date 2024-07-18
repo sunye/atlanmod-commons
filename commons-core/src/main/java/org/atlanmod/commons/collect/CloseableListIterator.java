@@ -10,7 +10,7 @@ package org.atlanmod.commons.collect;
 
 import java.util.ListIterator;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A closeable {@link ListIterator} that allows implementations to clean up any resources they need to keep open to
@@ -18,6 +18,6 @@ import javax.annotation.ParametersAreNonnullByDefault;
  *
  * @param <E> the type of elements returned by this list iterator
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface CloseableListIterator<E> extends CloseableIterator<E>, ListIterator<E> {
 }

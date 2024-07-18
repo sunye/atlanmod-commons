@@ -10,9 +10,9 @@ package org.atlanmod.commons.cache;
 
 import java.util.Map;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -23,7 +23,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * @param <K> the type of keys maintained by this cache
  * @param <V> the type of mapped values
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 class CaffeineLoadingCache<C extends com.github.benmanes.caffeine.cache.LoadingCache<K, V>, K, V> extends CaffeineManualCache<C, K, V> {
 
     /**
@@ -43,7 +43,7 @@ class CaffeineLoadingCache<C extends com.github.benmanes.caffeine.cache.LoadingC
         return cache.get(key);
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public Map<K, V> getAll(Iterable<? extends K> keys) {
         checkNotNull(keys, "keys");

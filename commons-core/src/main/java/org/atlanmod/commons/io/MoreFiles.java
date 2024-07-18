@@ -14,8 +14,8 @@ import org.atlanmod.commons.primitive.Strings;
 
 import java.io.File;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static org.atlanmod.commons.Guards.checkNotNull;
 
@@ -23,7 +23,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * Static utility methods related to {@link java.io.File}s.
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class MoreFiles {
 
     /**
@@ -43,7 +43,7 @@ public final class MoreFiles {
      *
      * @return the file extension
      */
-    @Nonnull
+    @NonNull
     public static String fileExtension(File file) {
         checkNotNull(file, "file");
 
@@ -60,7 +60,7 @@ public final class MoreFiles {
      *
      * @return the fullName extension
      */
-    @Nonnull
+    @NonNull
     public static String fileExtension(String fullName) {
         checkNotNull(fullName, "fullName");
 
@@ -75,7 +75,7 @@ public final class MoreFiles {
      *
      * @return the file name without its extension
      */
-    @Nonnull
+    @NonNull
     public static String nameWithoutExtension(File file) {
         checkNotNull(file, "file");
 
@@ -92,7 +92,7 @@ public final class MoreFiles {
      *
      * @return the fullName name without its extension
      */
-    @Nonnull
+    @NonNull
     public static String nameWithoutExtension(String fullName) {
         checkNotNull(fullName, "fullName");
 

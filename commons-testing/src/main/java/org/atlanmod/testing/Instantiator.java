@@ -5,7 +5,7 @@ import org.atlanmod.commons.io.serializer.BinarySerializerFactory;
 import org.atlanmod.commons.reflect.MoreReflection;
 import org.atlanmod.testing.generator.*;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -181,7 +181,7 @@ public class Instantiator {
      *
      * @return the instance of this class
      */
-    @Nonnull
+    @NonNull
     public static Instantiator getInstance() {
         return Instantiator.Holder.INSTANCE;
     }

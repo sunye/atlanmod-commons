@@ -14,17 +14,17 @@ import org.atlanmod.commons.collect.MoreIterables;
 import java.util.ServiceLoader;
 import java.util.stream.Stream;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A {@link ServiceContext} able to retrieve registered services from a {@link ServiceLoader}.
  */
 @VisibleForReflection
-@ParametersAreNonnullByDefault
+@NullMarked
 public class ServiceLoaderContext implements ServiceContext {
 
-    @Nonnull
+    @NonNull
     @Override
     public <S> Stream<ServiceDefinition<S>> getServices(Class<S> type) {
         final ClassLoader classLoader = type.getClassLoader();
@@ -36,13 +36,13 @@ public class ServiceLoaderContext implements ServiceContext {
     /**
      * @param <S>
      */
-    @ParametersAreNonnullByDefault
+    @NullMarked
     private static class DirectServiceDefinition<S> implements ServiceDefinition<S> {
 
         /**
          * The service.
          */
-        @Nonnull
+        @NonNull
         private final S service;
 
         /**
@@ -54,14 +54,14 @@ public class ServiceLoaderContext implements ServiceContext {
             this.service = service;
         }
 
-        @Nonnull
+        @NonNull
         @Override
         @SuppressWarnings("unchecked")
         public Class<? extends S> type() {
             return (Class<? extends S>) service.getClass();
         }
 
-        @Nonnull
+        @NonNull
         @Override
         public S get() {
             return service;

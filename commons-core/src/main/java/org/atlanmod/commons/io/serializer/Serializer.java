@@ -13,8 +13,8 @@ import org.atlanmod.commons.function.Converter;
 
 import java.io.IOException;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An object that is responsible for encoding and decoding the basic representation of {@link Object}s.
@@ -22,7 +22,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  * @param <T> the type of (de)serialized objects
  * @param <U> the type of the basic representation of the objects
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface Serializer<T, U> extends Converter<T, U> {
 
     /**
@@ -30,7 +30,7 @@ public interface Serializer<T, U> extends Converter<T, U> {
      *
      * @see #serialize(Object)
      */
-    @Nonnull
+    @NonNull
     @Override
     default U convert(T t) {
         try {
@@ -46,7 +46,7 @@ public interface Serializer<T, U> extends Converter<T, U> {
      *
      * @see #deserialize(Object)
      */
-    @Nonnull
+    @NonNull
     @Override
     default T revert(U data) {
         try {
@@ -66,7 +66,7 @@ public interface Serializer<T, U> extends Converter<T, U> {
      *
      * @throws IOException if an I/O error occurs during the serialization
      */
-    @Nonnull
+    @NonNull
     U serialize(T t) throws IOException;
 
     /**
@@ -78,6 +78,6 @@ public interface Serializer<T, U> extends Converter<T, U> {
      *
      * @throws IOException if an I/O error occurs during the deserialization
      */
-    @Nonnull
+    @NonNull
     T deserialize(U data) throws IOException;
 }

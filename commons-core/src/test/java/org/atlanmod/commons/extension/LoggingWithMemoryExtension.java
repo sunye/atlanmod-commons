@@ -10,8 +10,8 @@ package org.atlanmod.commons.extension;
 
 import org.junit.jupiter.api.extension.ExtensionContext;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import static java.util.Objects.nonNull;
 
@@ -19,13 +19,13 @@ import static java.util.Objects.nonNull;
  * A JUnit {@link org.junit.jupiter.api.extension.Extension} that logs each test-case calls, with memory usage
  * analysis.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public class LoggingWithMemoryExtension extends LoggingExtension {
 
     /**
      * The namespace of this extension.
      */
-    @Nonnull
+    //@NonNull
     private static final ExtensionContext.Namespace NS = ExtensionContext.Namespace.create("atlanmod.logging");
 
     @Override
@@ -35,7 +35,7 @@ public class LoggingWithMemoryExtension extends LoggingExtension {
         context.getStore(NS).put("memory.usage", MemoryUsage.now());
     }
 
-    @Nonnull
+    @NonNull
     @Override
     protected String additionalDetails(ExtensionContext context) {
         final MemoryUsage endUsage = MemoryUsage.now();

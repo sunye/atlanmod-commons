@@ -12,20 +12,20 @@ import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 import java.util.function.IntUnaryOperator;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * An object that automatically loads an {@code integer} by using a {@link IntSupplier} during the first call to {@link
  * #getAsInt()}.
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class LazyInt {
 
     /**
      * The function used to load the value.
      */
-    @Nonnull
+    @NonNull
     private final IntSupplier loadFunction;
 
     /**
@@ -54,7 +54,7 @@ public final class LazyInt {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static LazyInt of(int value) {
         return new LazyInt(() -> value);
     }
@@ -66,7 +66,7 @@ public final class LazyInt {
      *
      * @return a new lazy object
      */
-    @Nonnull
+    @NonNull
     public static LazyInt with(IntSupplier loadFunction) {
         return new LazyInt(loadFunction);
     }

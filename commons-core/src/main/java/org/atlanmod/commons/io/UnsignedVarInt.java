@@ -7,7 +7,7 @@
  */
 package org.atlanmod.commons.io;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import java.nio.ByteBuffer;
 import java.util.Objects;
 
@@ -94,6 +94,7 @@ public class UnsignedVarInt extends UnsignedNumber implements Comparable<Unsigne
      * @return `true` if the objects are the same; `false` otherwise.
      */
     @Override
+    @SuppressWarnings({"LeftCurly"})
     public boolean equals(Object obj) {
         //@formatter:off
         if (this == obj) {return true;}
@@ -148,7 +149,7 @@ public class UnsignedVarInt extends UnsignedNumber implements Comparable<Unsigne
      *
      * @return a {@code byte} array
      */
-    @Nonnull
+    @NonNull
     public byte[] toBytes() {
         if (value == 0) return new byte[] {0};
         int length = 0;

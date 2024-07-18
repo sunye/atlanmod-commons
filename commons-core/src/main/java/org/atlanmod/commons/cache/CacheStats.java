@@ -12,9 +12,9 @@ import java.time.Duration;
 import java.util.Objects;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.Immutable;
 
 import static org.atlanmod.commons.Guards.checkGreaterThanOrEqualTo;
@@ -23,7 +23,7 @@ import static org.atlanmod.commons.Guards.checkGreaterThanOrEqualTo;
  * Statistics about the performance of a {@link Cache}.
  */
 @Immutable
-@ParametersAreNonnullByDefault
+@NullMarked
 public final class CacheStats {
 
     /**
@@ -243,7 +243,7 @@ public final class CacheStats {
      *
      * @return the difference between this instance and {@code other}
      */
-    @Nonnull
+    @NonNull
     public CacheStats minus(CacheStats other) {
         return new CacheStats(
                 Math.max(0L, hitCount - other.hitCount),
@@ -261,7 +261,7 @@ public final class CacheStats {
      *
      * @return the sum of the statistics
      */
-    @Nonnull
+    @NonNull
     public CacheStats plus(CacheStats other) {
         return new CacheStats(
                 hitCount + other.hitCount,

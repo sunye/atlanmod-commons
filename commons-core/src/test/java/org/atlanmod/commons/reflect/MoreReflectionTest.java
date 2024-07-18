@@ -11,7 +11,7 @@ package org.atlanmod.commons.reflect;
 import org.atlanmod.commons.AbstractTest;
 import org.junit.jupiter.api.Test;
 
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 import java.io.File;
 import java.io.Serializable;
 import java.lang.reflect.Method;
@@ -22,7 +22,7 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
 
-@ParametersAreNonnullByDefault
+@NullMarked
 class MoreReflectionTest extends AbstractTest {
 
     @Test

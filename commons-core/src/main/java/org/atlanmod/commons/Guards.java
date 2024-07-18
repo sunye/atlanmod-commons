@@ -7,14 +7,15 @@
  */
 package org.atlanmod.commons;
 
+import com.google.errorprone.annotations.FormatMethod;
 import org.atlanmod.commons.annotation.Static;
 import org.atlanmod.commons.predicate.*;
 import org.jetbrains.annotations.Contract;
 
 import javax.annotation.Nonnegative;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.Objects;
@@ -36,7 +37,7 @@ import java.util.Objects;
  * @since 1.1.0
  */
 @Static
-@ParametersAreNonnullByDefault
+@NullMarked
 public class Guards {
 
     private final static PredicateContext CONTEXT = new GuardContext();
@@ -50,7 +51,7 @@ public class Guards {
     /**
      * An empty array representing logging without parameters.
      */
-    @Nonnull
+    @NonNull
     private static final Object[] NO_PARAMS = new Object[0];
 
     private Guards() {
@@ -68,7 +69,7 @@ public class Guards {
      */
     @Contract(value = "false -> fail", pure = true)
     public static void checkArgument(boolean expression) {
-        checkArgument(expression, NO_MESSAGE);
+        checkArgument(expression);
     }
 
     /**
@@ -115,7 +116,7 @@ public class Guards {
      */
     @Contract(value = "false -> fail", pure = true)
     public static void checkState(boolean expression) {
-        checkState(expression, NO_MESSAGE);
+        checkState(expression);
     }
 
     /**
@@ -163,10 +164,10 @@ public class Guards {
      *
      * @throws NullPointerException if {@code reference} is null
      */
-    @Nonnull
+    @NonNull
     @Contract(value = "null -> fail", pure = true)
     public static <T> T checkNotNull(@Nullable T reference) {
-        return checkNotNull(reference, NO_MESSAGE);
+        return checkNotNull(reference);
     }
 
     /**
@@ -179,7 +180,7 @@ public class Guards {
      *
      * @throws NullPointerException if {@code reference} is null
      */
-    @Nonnull
+    @NonNull
     @Contract(value = "null, _ -> fail", pure = true)
     public static <T> T checkNotNull(@Nullable T reference, String message) {
         return checkNotNull(reference, message, NO_PARAMS);
@@ -197,7 +198,7 @@ public class Guards {
      *
      * @throws NullPointerException if {@code reference} is null
      */
-    @Nonnull
+    @NonNull
     @Contract(value = "null, _, _ -> fail", pure = true)
     public static <T> T checkNotNull(@Nullable T reference, String pattern, Object... args) {
         if (null == reference) {
@@ -216,7 +217,7 @@ public class Guards {
      *
      * @throws NullPointerException if {@code collection} is null or contains at least one {@code null} element
      */
-    @Nonnull
+    @NonNull
     public static <C extends Collection<? extends T>, T> C checkNotContainsNull(C collection) {
         return checkNotContainsNull(collection, "the collection contains at least one null element");
     }
@@ -232,7 +233,7 @@ public class Guards {
      *
      * @throws NullPointerException if {@code collection} is null or contains at least one {@code null} element
      */
-    @Nonnull
+    @NonNull
     public static <C extends Collection<? extends T>, T> C checkNotContainsNull(C collection, String message) {
         return checkNotContainsNull(collection, message, NO_PARAMS);
     }
@@ -250,7 +251,7 @@ public class Guards {
      *
      * @throws NullPointerException if {@code collection} is null or contains at least one {@code null} element
      */
-    @Nonnull
+    @NonNull
     public static <C extends Collection<? extends T>, T> C checkNotContainsNull(C collection, String pattern, Object... args) {
         checkNotNull(collection, "collection");
 
@@ -275,7 +276,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code reference} is not instance of {@code type}
      */
-    @Nonnull
+    @NonNull
     public static <T> T checkInstanceOf(T reference, Class<?> type) {
         return checkInstanceOf(reference, type, "object must be instance of '%s', but was '%s'", type.getName(), reference.getClass());
     }
@@ -292,7 +293,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code reference} is not instance of {@code type}
      */
-    @Nonnull
+    @NonNull
     public static <T> T checkInstanceOf(T reference, Class<?> type, String message) {
         return checkInstanceOf(reference, type, message, NO_PARAMS);
     }
@@ -311,7 +312,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code reference} is not instance of {@code type}
      */
-    @Nonnull
+    @NonNull
     public static <T> T checkInstanceOf(T reference, Class<?> type, String pattern, Object... args) {
         checkNotNull(reference, "reference");
         checkNotNull(type, "type");
@@ -386,7 +387,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is less than or equal to {@code lowerBoundExclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkGreaterThan(C value, C lowerBoundExclusive) {
         return checkGreaterThan(value, lowerBoundExclusive, "value (%s) must be greater than %s", value, lowerBoundExclusive);
     }
@@ -403,7 +404,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is less than or equal to {@code lowerBoundExclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkGreaterThan(C value, C lowerBoundExclusive, String message) {
         return checkGreaterThan(value, lowerBoundExclusive, message, NO_PARAMS);
     }
@@ -422,7 +423,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is less than or equal to {@code lowerBoundExclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkGreaterThan(C value, C lowerBoundExclusive, String pattern, Object... args) {
         checkNotNull(value, "value");
         checkNotNull(lowerBoundExclusive, "lowerBoundExclusive");
@@ -444,7 +445,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is less than {@code lowerBoundInclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkGreaterThanOrEqualTo(C value, C lowerBoundInclusive) {
         return checkGreaterThanOrEqualTo(value, lowerBoundInclusive, "value (%s) must not be less than %s", value, lowerBoundInclusive);
     }
@@ -461,7 +462,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is less than {@code lowerBoundInclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkGreaterThanOrEqualTo(C value, C lowerBoundInclusive, String message) {
         return checkGreaterThanOrEqualTo(value, lowerBoundInclusive, message, NO_PARAMS);
     }
@@ -480,7 +481,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is less than {@code lowerBoundInclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkGreaterThanOrEqualTo(C value, C lowerBoundInclusive, String pattern, Object... args) {
         checkNotNull(value, "value");
         checkNotNull(lowerBoundInclusive, "lowerBoundInclusive");
@@ -502,7 +503,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is greater than or equal to {@code upperBoundExclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkLessThan(C value, C upperBoundExclusive) {
         return checkLessThan(value, upperBoundExclusive, "value (%s) must be less than %s", value, upperBoundExclusive);
     }
@@ -519,7 +520,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is greater than or equal to {@code upperBoundExclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkLessThan(C value, C upperBoundExclusive, String message) {
         return checkLessThan(value, upperBoundExclusive, message, NO_PARAMS);
     }
@@ -538,7 +539,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is greater than or equal to {@code upperBoundExclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkLessThan(C value, C upperBoundExclusive, String pattern, Object... args) {
         checkNotNull(value, "value");
         checkNotNull(upperBoundExclusive, "upperBoundExclusive");
@@ -560,7 +561,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is greater than {@code upperBoundInclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkLessThanOrEqualTo(C value, C upperBoundInclusive) {
         return checkLessThanOrEqualTo(value, upperBoundInclusive, "value (%s) must not be greater than %s", value, upperBoundInclusive);
     }
@@ -577,7 +578,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is greater than {@code upperBoundInclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkLessThanOrEqualTo(C value, C upperBoundInclusive, String message) {
         return checkLessThanOrEqualTo(value, upperBoundInclusive, message, NO_PARAMS);
     }
@@ -596,7 +597,7 @@ public class Guards {
      *
      * @throws IllegalArgumentException if {@code value} is greater than {@code upperBoundInclusive}
      */
-    @Nonnull
+    @NonNull
     public static <C extends Comparable<C>> C checkLessThanOrEqualTo(C value, C upperBoundInclusive, String pattern, Object... args) {
         checkNotNull(value, "value");
         checkNotNull(upperBoundInclusive, "upperBoundInclusive");
@@ -719,6 +720,7 @@ public class Guards {
         }
 
         @Override
+        @FormatMethod
         public void send(String pattern, Object... args) {
             throw new GuardException(String.format(pattern, args));
         }

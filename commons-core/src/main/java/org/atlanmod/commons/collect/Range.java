@@ -8,8 +8,8 @@
 
 package org.atlanmod.commons.collect;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import javax.annotation.concurrent.Immutable;
 
 import static org.atlanmod.commons.Guards.checkLessThanOrEqualTo;
@@ -21,7 +21,7 @@ import static org.atlanmod.commons.Guards.checkNotNull;
  * @param <C> the type of this range
  */
 @Immutable
-@ParametersAreNonnullByDefault
+@NullMarked
 @FunctionalInterface
 public interface Range<C extends Comparable<C>> {
 
@@ -38,7 +38,7 @@ public interface Range<C extends Comparable<C>> {
      * @throws NullPointerException     if any argument is {@code null}
      * @throws IllegalArgumentException if {@code lower} is greater than {@code upper}
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> open(C lower, C upper) {
         checkNotNull(lower, "lower");
         checkNotNull(upper, "upper");
@@ -59,7 +59,7 @@ public interface Range<C extends Comparable<C>> {
      * @throws NullPointerException     if any argument is {@code null}
      * @throws IllegalArgumentException if {@code lower} is greater than {@code upper}
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> closed(C lower, C upper) {
         checkNotNull(lower, "lower");
         checkNotNull(upper, "upper");
@@ -80,7 +80,7 @@ public interface Range<C extends Comparable<C>> {
      * @throws NullPointerException     if any argument is {@code null}
      * @throws IllegalArgumentException if {@code lower} is greater than {@code upper}
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> openClosed(C lower, C upper) {
         checkNotNull(lower, "lower");
         checkNotNull(upper, "upper");
@@ -101,7 +101,7 @@ public interface Range<C extends Comparable<C>> {
      * @throws NullPointerException     if any argument is {@code null}
      * @throws IllegalArgumentException if {@code lower} is greater than {@code upper}
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> closedOpen(C lower, C upper) {
         checkNotNull(lower, "lower");
         checkNotNull(upper, "upper");
@@ -120,7 +120,7 @@ public interface Range<C extends Comparable<C>> {
      * @throws NullPointerException if any argument is {@code null}
      * @see #closed(Comparable, Comparable)
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> singleton(C value) {
         return closed(value, value);
     }
@@ -135,7 +135,7 @@ public interface Range<C extends Comparable<C>> {
      *
      * @throws NullPointerException if any argument is {@code null}
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> atLeast(C lower) {
         checkNotNull(lower, "lower");
         return v -> v.compareTo(lower) >= 0;
@@ -151,7 +151,7 @@ public interface Range<C extends Comparable<C>> {
      *
      * @throws NullPointerException if any argument is {@code null}
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> atMost(C upper) {
         checkNotNull(upper, "upper");
         return v -> v.compareTo(upper) <= 0;
@@ -167,7 +167,7 @@ public interface Range<C extends Comparable<C>> {
      *
      * @throws NullPointerException if any argument is {@code null}
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> greaterThan(C lower) {
         checkNotNull(lower, "lower");
         return v -> v.compareTo(lower) > 0;
@@ -183,7 +183,7 @@ public interface Range<C extends Comparable<C>> {
      *
      * @throws NullPointerException if any argument is {@code null}
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> lessThan(C upper) {
         checkNotNull(upper, "upper");
         return v -> v.compareTo(upper) < 0;
@@ -196,7 +196,7 @@ public interface Range<C extends Comparable<C>> {
      *
      * @return a new range
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> all() {
         return v -> true;
     }
@@ -208,7 +208,7 @@ public interface Range<C extends Comparable<C>> {
      *
      * @return a new range
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> empty() {
         return v -> false;
     }
@@ -227,7 +227,7 @@ public interface Range<C extends Comparable<C>> {
      * @throws NullPointerException if any argument is {@code null}
      * @see Boolean#logicalAnd(boolean, boolean)
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> and(Range<C> r1, Range<C> r2) {
         checkNotNull(r1, "r1");
         checkNotNull(r2, "r2");
@@ -246,7 +246,7 @@ public interface Range<C extends Comparable<C>> {
      * @throws NullPointerException if any argument is {@code null}
      * @see Boolean#logicalOr(boolean, boolean)
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> or(Range<C> r1, Range<C> r2) {
         checkNotNull(r1, "r1");
         checkNotNull(r2, "r2");
@@ -265,7 +265,7 @@ public interface Range<C extends Comparable<C>> {
      * @throws NullPointerException if any argument is {@code null}
      * @see Boolean#logicalXor(boolean, boolean)
      */
-    @Nonnull
+    @NonNull
     static <C extends Comparable<C>> Range<C> xor(Range<C> r1, Range<C> r2) {
         checkNotNull(r1, "r1");
         checkNotNull(r2, "r2");

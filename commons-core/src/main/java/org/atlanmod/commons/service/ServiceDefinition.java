@@ -10,14 +10,14 @@ package org.atlanmod.commons.service;
 
 import java.util.function.Supplier;
 
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Represents a service definition.
  */
 // TODO Can be replace by `ServiceLoader.Provider` with Java 9
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface ServiceDefinition<T> extends Supplier<T> {
 
     /**
@@ -25,7 +25,7 @@ public interface ServiceDefinition<T> extends Supplier<T> {
      *
      * @return the service type
      */
-    @Nonnull
+    @NonNull
     Class<? extends T> type();
 
     /**
@@ -33,7 +33,7 @@ public interface ServiceDefinition<T> extends Supplier<T> {
      *
      * @return an instance of the service
      */
-    @Nonnull
+    @NonNull
     @Override
     T get();
 }
