@@ -69,7 +69,7 @@ public class Guards {
      */
     @Contract(value = "false -> fail", pure = true)
     public static void checkArgument(boolean expression) {
-        checkArgument(expression);
+        checkArgument(expression, NO_MESSAGE);
     }
 
     /**
@@ -116,7 +116,7 @@ public class Guards {
      */
     @Contract(value = "false -> fail", pure = true)
     public static void checkState(boolean expression) {
-        checkState(expression);
+        checkState(expression, NO_MESSAGE);
     }
 
     /**
@@ -167,7 +167,7 @@ public class Guards {
     @NonNull
     @Contract(value = "null -> fail", pure = true)
     public static <T> T checkNotNull(@Nullable T reference) {
-        return checkNotNull(reference);
+        return checkNotNull(reference, NO_MESSAGE);
     }
 
     /**
