@@ -61,7 +61,7 @@
         <module>commons-testing</module>
         <module>commons-modeling</module>
         <module>commons-assertions</module>
-        <module>commons-doc</module>
+        <!-- module>commons-doc</module -->
     </modules>
 
     <developers>
@@ -245,6 +245,19 @@
         </testResources>
 
         <plugins>
+
+            <plugin>
+                <groupId>se.kth.castor</groupId>
+                <artifactId>depclean-maven-plugin</artifactId>
+                <version>2.0.5</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>depclean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
 
             <plugin><!-- Generate 'test-jar's beside source 'jar's -->
                 <groupId>org.apache.maven.plugins</groupId>

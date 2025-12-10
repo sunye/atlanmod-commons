@@ -1,8 +1,6 @@
 package org.atlanmod.testing;
 
 import org.atlanmod.commons.annotation.Static;
-import org.atlanmod.commons.io.serializer.BinarySerializerFactory;
-import org.atlanmod.commons.reflect.MoreReflection;
 import org.atlanmod.testing.generator.*;
 
 import org.jspecify.annotations.NonNull;
@@ -47,13 +45,13 @@ public class Instantiator {
         return true;
     }
 
-    public <T> T instanciate(Class<T> klass) throws InvocationTargetException, InstantiationException, IllegalAccessException {
+    public <T> T instantiate(Class<T> klass) throws InvocationTargetException, InstantiationException, IllegalAccessException {
         if(!knownConstructors.containsKey(klass)) {
             this.registerClass(klass);
         }
         Constructor<T>[] availableConstructors = knownConstructors.get(klass);
         if (availableConstructors.length == 0) {
-            throw new RuntimeException("Cannot find a commpatible constructor");
+            throw new RuntimeException("Cannot find a compatible constructor");
         }
         Constructor<T> constructor = availableConstructors[1];
         Class<?>[] parameterTypes = constructor.getParameterTypes();
@@ -90,7 +88,6 @@ public class Instantiator {
                 Class<?> arrayType = type.getComponentType();
                 newgen = generators.get(arrayType);
                 if (newgen!=null) {
-                    //Creer le nouveau generateur d'array à partir de newgen et l'ajouter à generators
                     Generator newGenerator = createArrayGenerator(newgen, arrayType);
                     registerGenerator(newGenerator);
                     newgen = newGenerator;

@@ -38,23 +38,32 @@ public class SerializationVerifier<T extends Serializable> {
     public void check() throws IOException, ClassNotFoundException {
         Class[] argumentTypes = mapToClasses(arguments);
         Function<Object[], T> instantiator = MoreReflection.getInstantiator(type, argumentTypes);
-        Object object = instantiator.apply(arguments);
-        // serialiser object
+        Object expected = instantiator.apply(arguments);
+
+        ByteArrayOutputStream boos = serializeToByteArray(expected);
+        Object actual = deserializeFromByteArray(boos);
+        assertIsEqual(expected,actual);
+    }
+
+    private static Object deserializeFromByteArray(ByteArrayOutputStream boos) throws IOException, ClassNotFoundException {
+        ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(boos.toByteArray()));
+        Object deserialized = (Object) ois.readObject();
+        return deserialized;
+    }
+
+    private static ByteArrayOutputStream serializeToByteArray(Object object) throws IOException {
         ByteArrayOutputStream boos = new ByteArrayOutputStream();
         ObjectOutputStream oos = new ObjectOutputStream(boos);
         oos.writeObject(object);
-        //deserialiser object
-        ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(boos.toByteArray()));
-        Object object2 = (Object) ois.readObject();
-        assertIsEqual(object,object2);
+        return boos;
     }
 
-    public static void assertIsEqual(Object one, Object other) {
-        if (!one.equals(other)) {
+    public static void assertIsEqual(Object expected, Object actual) {
+        if (!expected.equals(actual)) {
             throw new AssertionError("Expecting objects to be equal");
-        } else if (!other.equals(one)) {
+        } else if (!actual.equals(expected)) {
             throw new AssertionError("Equals is supposed to be symmetric");
-        } else if (one.hashCode() != other.hashCode()) {
+        } else if (expected.hashCode() != actual.hashCode()) {
             throw new AssertionError("Equal objects must have the same hash code");
         }
     }

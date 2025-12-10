@@ -9,10 +9,10 @@ import static org.atlanmod.testing.Assertions.assertThat;
 class InstantiatorTest {
 
     @Test
-    void testInstanciate() throws InvocationTargetException, InstantiationException, IllegalAccessException {
+    void testInstantiate() throws InvocationTargetException, InstantiationException, IllegalAccessException {
         Instantiator instantiator = Instantiator.getInstance();
 
-        Person someone = instantiator.instanciate(Person.class);
+        Person someone = instantiator.instantiate(Person.class);
 
         assertThat(someone).isNotNull();
         assertThat(someone.getName()).isNotNull().isNotEmpty();
