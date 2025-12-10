@@ -27,6 +27,7 @@ import static org.assertj.core.api.Assertions.fail;
 class MoreReflectionTest extends AbstractTest {
 
     @Disabled("Problems with JDK 17")
+    
     @Test
     void getAllInterfaces() {
         assertImplements(Object.class);
