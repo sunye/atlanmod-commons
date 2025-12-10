@@ -360,9 +360,8 @@
                 </executions>
                 <configuration>
                     <rulesets>
-                        <ruleset>https://gl.univ-nantes.io/build/gl-ruleset.xml</ruleset>
-                        <!--ruleset>/category/java/bestpractices.xml</ruleset>
-                        <ruleset>/category/java/design.xml</ruleset-->
+                        <ruleset>/category/java/bestpractices.xml</ruleset>
+                        <ruleset>/category/java/design.xml</ruleset>
                     </rulesets>
                 </configuration>
             </plugin>
@@ -377,7 +376,6 @@
                     <failOnViolation>false</failOnViolation>
                     <linkXRef>false</linkXRef>
                     <logViolationsToConsole>true</logViolationsToConsole>
-                    <configLocation>https://gl.univ-nantes.io/build/gl-checkstyle.xml</configLocation>
                 </configuration>
                 <executions>
                     <execution>

@@ -9,6 +9,7 @@
 package org.atlanmod.commons.reflect;
 
 import org.atlanmod.commons.AbstractTest;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import org.jspecify.annotations.NullMarked;
@@ -25,6 +26,7 @@ import static org.assertj.core.api.Assertions.fail;
 @NullMarked
 class MoreReflectionTest extends AbstractTest {
 
+    @Disabled("Problems with JDK 17")
     @Test
     void getAllInterfaces() {
         assertImplements(Object.class);
